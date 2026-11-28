@@ -829,6 +829,7 @@ input[type='radio'] {
 
 /* ── Decrypted message ─────────────────────────────────────────────── */
 
+.recovered-text { white-space: pre-wrap; overflow-wrap: anywhere; }
 .decrypted-msg {
   background: color-mix(in srgb, var(--success) 10%, var(--surface));
   border: 1px solid var(--success);

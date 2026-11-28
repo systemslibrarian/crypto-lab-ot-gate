@@ -231,6 +231,16 @@ test('the privacy audit does not downgrade the choice-hiding claim the page make
   await expect(page.locator('#section-c')).toContainText('hidden from the sender unconditionally');
 });
 
+for (const choice of [0, 1] as const) {
+  test(`the chosen message keeps its exact UTF-8 text for b=${choice}`, async ({ page }) => {
+    const message = '\uFEFF  Café 🔐  ';
+    await page.goto('.');
+    await page.locator(`#m${choice}-input`).fill(message);
+    await runProtocol(page, choice);
+    expect(await page.locator('.decrypted-msg .recovered-text').textContent()).toBe(message);
+  });
+}
+
 test('an empty message is refused by name and no protocol runs', async ({ page }) => {
   await page.goto('.');
   await expect(page.locator('#btn-receiver-choose')).toBeDisabled();

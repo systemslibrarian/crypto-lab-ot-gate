@@ -155,7 +155,7 @@ async function aesDecrypt(
     ck,
     toAB(payload.ciphertext),
   );
-  return new TextDecoder().decode(pt);
+  return new TextDecoder('utf-8', { ignoreBOM: true }).decode(pt);
 }
 
 // ── Protocol steps ───────────────────────────────────────────────────

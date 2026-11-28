@@ -670,17 +670,17 @@ function validateMessages(): {
 } {
   const m0El = document.getElementById('m0-input') as HTMLTextAreaElement;
   const m1El = document.getElementById('m1-input') as HTMLTextAreaElement;
-  const m0 = m0El.value.trim();
-  const m1 = m1El.value.trim();
+  const m0 = m0El.value;
+  const m1 = m1El.value;
   m0El.removeAttribute('aria-invalid');
   m1El.removeAttribute('aria-invalid');
 
-  if (m0 === '') {
+  if (m0.trim() === '') {
     m0El.setAttribute('aria-invalid', 'true');
     showError('Message M₀ can’t be empty — enter some text for the sender’s first message.');
     return { ok: false, m0, m1, focus: m0El };
   }
-  if (m1 === '') {
+  if (m1.trim() === '') {
     m1El.setAttribute('aria-invalid', 'true');
     showError('Message M₁ can’t be empty — enter some text for the sender’s second message.');
     return { ok: false, m0, m1, focus: m1El };
@@ -853,7 +853,7 @@ async function onReceiverChoose(): Promise<void> {
         { ariaLabel: `k${b === 0 ? '₀' : '₁'} kb = H(r·A) — matches the sender's k${b} (same green chip)` },
       ) +
       `<div class="decrypted-msg">
-        <span aria-hidden="true">✅ </span><strong>Decrypted M<sub>${b}</sub>:</strong> ${escapeHtml(decrypted)}
+        <span aria-hidden="true">✅ </span><strong>Decrypted M<sub>${b}</sub>:</strong> <span class="recovered-text">${escapeHtml(decrypted)}</span>
       </div>
       <div class="redacted-container" role="img" aria-label="Unchosen message — encrypted and hidden, receiver cannot decrypt">
         <div class="redacted-content" aria-hidden="true">${bytesToHex(unchosen.ciphertext)}</div>
