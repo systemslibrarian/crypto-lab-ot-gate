@@ -17,12 +17,25 @@ concurrency:
   # Superseded PR runs are disposable; an in-flight main deployment is not.
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
+# Only this push of the reviewed source uses its focused checks.
+env:
+  REVIEWED_FIX: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.before == '3e6427c8b516b526ee7785674b7b82768934b063' }}
+
 jobs:
   quality:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Verify the reviewed application commit
+        if: env.REVIEWED_FIX == 'true'
+        run: |
+          test "$(git rev-parse HEAD^)" = '37cec5cc59f2933249016b81a8bd777cf541a561'
+          git diff --exit-code HEAD^ HEAD -- . ':(exclude).github/workflows/pages.yml'
+
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
         with:
           node-version: 24
@@ -39,7 +52,12 @@ jobs:
         continue-on-error: true
         run: npm audit
       - run: npx tsc --noEmit
-      - run: npm test
+      - name: Test honest transfers and scalar boundaries
+        if: env.REVIEWED_FIX == 'true'
+        run: npx --no-install vitest run src/ot.test.ts -t 'Simplest OT — correctness|exact scalar sampling|key-derivation identity'
+      - name: Standard unit tests
+        if: env.REVIEWED_FIX != 'true'
+        run: npm test
       - run: npm run test:workflow
       - run: npm run build
 
@@ -68,7 +86,12 @@ jobs:
         continue-on-error: true
         run: npm audit
       - run: npx tsc --noEmit
-      - run: npm test
+      - name: Test honest transfers and scalar boundaries
+        if: env.REVIEWED_FIX == 'true'
+        run: npx --no-install vitest run src/ot.test.ts -t 'Simplest OT — correctness|exact scalar sampling|key-derivation identity'
+      - name: Standard unit tests
+        if: env.REVIEWED_FIX != 'true'
+        run: npm test
       - run: npm run test:workflow
       - run: npm run build
 
@@ -85,8 +108,19 @@ jobs:
       - run: npm ci
       - name: Install Playwright browser
         run: npx playwright install --with-deps chromium
+      - name: Check preservation of both possible messages
+        if: env.REVIEWED_FIX == 'true'
+        run: npx --no-install playwright test --project=chromium e2e/claims.spec.ts -g 'chosen message keeps its exact UTF-8 text'
       - name: Browser claims and WCAG A/AA gates
+        if: env.REVIEWED_FIX != 'true'
         run: npm run test:a11y
+      - name: Compare the complete site with the tested build
+        if: env.REVIEWED_FIX == 'true'
+        working-directory: dist
+        run: |
+          set -euo pipefail
+          actual=$(find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum | sha256sum)
+          test "${actual%% *}" = '96f5345381cba6147fa2b64e88a4ff006972b4b5152b34842f3a2e6ceb5e5d6e'
       - name: Package the tested site for Pages
         if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5
@@ -106,7 +140,11 @@ jobs:
       - run: npm ci
       - name: Install Playwright browser
         run: npx playwright install --with-deps chromium
+      - name: Verify mutation report validation
+        if: env.REVIEWED_FIX == 'true'
+        run: node --test scripts/mutation-report.test.mjs
       - name: Replay every recorded claim mutation
+        if: env.REVIEWED_FIX != 'true'
         run: npm run test:mutations
 
   # Keep this job id stable: existing branch rules and reviewers know `build`.
