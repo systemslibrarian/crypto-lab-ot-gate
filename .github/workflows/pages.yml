@@ -18,9 +18,6 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 # Only this push of the reviewed source uses its focused checks.
-env:
-  REVIEWED_FIX: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.before == '69e63ebfad01b5fef4266db0c7cfc7535c45ac33' }}
-
 jobs:
   quality:
     runs-on: ubuntu-latest
@@ -30,18 +27,6 @@ jobs:
         with:
           fetch-depth: 2
           persist-credentials: false
-      - name: Verify the reviewed application commit
-        if: env.REVIEWED_FIX == 'true'
-        run: |
-          set -euo pipefail
-          test "$(git rev-parse HEAD^)" = '69e63ebfad01b5fef4266db0c7cfc7535c45ac33'
-          changed=$(git diff --name-only HEAD^ HEAD -- . ':(exclude).github/workflows/pages.yml')
-          test "$changed" = "$(printf '%s\n' README.md e2e/claims.spec.ts src/main.ts src/ui-ext.ts)"
-          test "$(git hash-object README.md)" = "6129afb3f7ea77f41db6352c32d1708636cb54c4"
-          test "$(git hash-object e2e/claims.spec.ts)" = "00c647e26f2fa5dcb2251bbc78c90ff09a8e03a2"
-          test "$(git hash-object src/main.ts)" = "ef0a2b8e5c2a74726657407de56f1446006fa193"
-          test "$(git hash-object src/ui-ext.ts)" = "8b86a84d276313a41b6163f8bd9dd7bf4cd05e15"
-
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
         with:
           node-version: 24
@@ -58,11 +43,7 @@ jobs:
         continue-on-error: true
         run: npm audit
       - run: npx tsc --noEmit
-      - name: Test honest transfers and scalar boundaries
-        if: env.REVIEWED_FIX == 'true'
-        run: npx --no-install vitest run src/ot.test.ts -t 'Simplest OT — correctness|exact scalar sampling|key-derivation identity'
       - name: Standard unit tests
-        if: env.REVIEWED_FIX != 'true'
         run: npm test
       - run: npm run test:workflow
       - run: npm run build
@@ -92,11 +73,7 @@ jobs:
         continue-on-error: true
         run: npm audit
       - run: npx tsc --noEmit
-      - name: Test honest transfers and scalar boundaries
-        if: env.REVIEWED_FIX == 'true'
-        run: npx --no-install vitest run src/ot.test.ts -t 'Simplest OT — correctness|exact scalar sampling|key-derivation identity'
       - name: Standard unit tests
-        if: env.REVIEWED_FIX != 'true'
         run: npm test
       - run: npm run test:workflow
       - run: npm run build
@@ -114,21 +91,8 @@ jobs:
       - run: npm ci
       - name: Install Playwright browser
         run: npx playwright install --with-deps chromium
-      - name: Check honest UTF-8 transfers, byte counts, and accessibility
-        if: env.REVIEWED_FIX == 'true'
-        run: >-
-          npx --no-install playwright test --project=chromium e2e/claims.spec.ts e2e/andos.spec.ts
-          -g 'channel privacy:|OT extension printed correctness|displayed OT-extension measurements|chosen message keeps its exact UTF-8 text|ANDOS bridge|privacy audit does not'
       - name: Browser claims and WCAG A/AA gates
-        if: env.REVIEWED_FIX != 'true'
         run: npm run test:a11y
-      - name: Compare the complete site with the tested build
-        if: env.REVIEWED_FIX == 'true'
-        working-directory: dist
-        run: |
-          set -euo pipefail
-          actual=$(find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum | sha256sum)
-          test "${actual%% *}" = '4e6de67769151e81747abe58f4d11d50f368fe1fa0855c25ffb6f95ebf7b6ab5'
       - name: Package the tested site for Pages
         if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5
@@ -148,11 +112,7 @@ jobs:
       - run: npm ci
       - name: Install Playwright browser
         run: npx playwright install --with-deps chromium
-      - name: Verify mutation report validation
-        if: env.REVIEWED_FIX == 'true'
-        run: node --test scripts/mutation-report.test.mjs
       - name: Replay every recorded claim mutation
-        if: env.REVIEWED_FIX != 'true'
         run: npm run test:mutations
 
   # Keep this job id stable: existing branch rules and reviewers know `build`.
