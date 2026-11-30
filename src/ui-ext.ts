@@ -223,7 +223,7 @@ function renderMetrics(run: PendingRun): void {
   const projection = perBasePrinted * transferCount;
   el('#ext-online-count').textContent = number.format(transferCount);
   el('#ext-online-ms').textContent = run.elapsedMs.toFixed(3);
-  el('#ext-online-bytes').textContent = number.format(transferCount * 16);
+  el('#ext-online-bytes').textContent = number.format(run.receiver.pRows.length);
   el('#ext-hash-calls').textContent = number.format(transferCount * 3);
   el('#ext-index-range').textContent = `${number.format(run.receiver.firstIndex)}–${number.format(run.receiver.firstIndex + run.receiver.count - 1)}`;
   el('#ext-index-range').dataset.firstIndex = String(run.receiver.firstIndex);
@@ -371,8 +371,8 @@ async function checkRun(): Promise<void> {
       showVerdict(
         '#ext-wrong-verdict',
         result.wrongMessageRejectedCount === result.count
-          ? `✓ ${number.format(result.wrongMessageRejectedCount)} / ${number.format(result.count)} WRONG-MESSAGE CHECKS REJECTED`
-          : `✗ ${number.format(result.count - result.wrongMessageRejectedCount)} WRONG MESSAGES OPENED`,
+          ? `✓ ${number.format(result.wrongMessageRejectedCount)} / ${number.format(result.count)} OTHER CANDIDATES DIFFERED FROM THEIR FIXTURES`
+          : `✗ ${number.format(result.count - result.wrongMessageRejectedCount)} OTHER CANDIDATES MATCHED THEIR FIXTURES`,
         result.wrongMessageRejectedCount === result.count ? 'success' : 'failure',
       );
       status('Step 4 complete — every verdict was counted from the produced arrays.');
@@ -491,10 +491,11 @@ export function extensionPanel(): string {
         <dl class="ext-counters">
           <div><dt>Extended OTs</dt><dd id="ext-online-count">—</dd></div>
           <div><dt>Measured online time (ms)</dt><dd id="ext-online-ms">—</dd></div>
-          <div><dt>Online message bytes</dt><dd id="ext-online-bytes">—</dd></div>
+          <div><dt>Receiver correction bytes</dt><dd id="ext-online-bytes">—</dd></div>
           <div><dt>Protocol hash calls</dt><dd id="ext-hash-calls">—</dd></div>
           <div><dt>Fresh transfer indices</dt><dd id="ext-index-range">—</dd></div>
         </dl>
+        <p class="note">This counter covers the correction rows sent by the receiver. Each transfer uses a 16-byte correction row and two 16-byte masked sender payloads (48 bytes total before framing or base OT).</p>
         <div id="ext-matrix" class="ext-matrix"><p class="ext-placeholder">Run the extension to draw the first 16 rows and columns.</p></div>
       </section>
 
@@ -503,8 +504,9 @@ export function extensionPanel(): string {
         <button id="ext-check" class="btn" type="button" disabled>Check all N</button>
         <div id="ext-run-output" class="ext-run-output" aria-live="polite">
           <p>Chosen messages correct: <strong id="ext-correct-count">—</strong></p>
-          <p>Wrong-message checks rejected: <strong id="ext-wrong-count">—</strong></p>
+          <p>Other candidates that differed from their known messages: <strong id="ext-wrong-count">—</strong></p>
           <div id="ext-verdict" class="ext-verdict" data-verdict="chosen-correct" hidden></div>
+          <p class="note">The simulator compares these XOR-unmasked bytes with known fixtures. The AES-GCM base transfer above checks an authentication tag.</p>
           <div id="ext-wrong-verdict" class="ext-verdict" data-verdict="wrong-rejected" hidden></div>
         </div>
       </section>

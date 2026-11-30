@@ -1,5 +1,6 @@
 import { expect, test, type Locator, type Page } from '@playwright/test';
 import { createHash } from 'node:crypto';
+import { scan } from './gate';
 
 /**
  * Functional gate for the claims this page makes on screen.
@@ -192,7 +193,7 @@ test('nothing labelled "never transmitted" reaches the other side', async ({ pag
   await expect(msgs).toHaveCount(3);
   await expect(msgs.nth(0).locator('.direction')).toHaveText('A → Receiver');
   await expect(msgs.nth(1).locator('.direction')).toHaveText('B → Sender');
-  await expect(msgs.nth(2).locator('.direction')).toHaveText('(E₀, E₁) → Receiver');
+  await expect(msgs.nth(2).locator('.direction')).toContainText('(E₀, E₁) → Receiver. Ciphertext previews, IVs omitted.');
   expect(A.startsWith(((await msgs.nth(0).locator('.payload').textContent()) ?? '').replace('…', ''))).toBe(
     true,
   );
@@ -240,6 +241,22 @@ for (const choice of [0, 1] as const) {
     expect(await page.locator('.decrypted-msg .recovered-text').textContent()).toBe(message);
   });
 }
+
+test('channel privacy: the ciphertext preview exposes UTF-8 byte lengths', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 850 });
+  await page.goto('.');
+  const left = 'cat';
+  const right = 'é🔐';
+  await page.locator('#m0-input').fill(left);
+  await page.locator('#m1-input').fill(right);
+  await runProtocol(page, 0);
+  await expect(page.locator('.decrypted-msg .recovered-text')).toHaveText(left);
+  const preview = page.locator('#demo-channel .channel-msg .direction').last();
+  await expect(preview).toContainText('Ciphertext previews, IVs omitted.');
+  await expect(preview).toContainText(`Payloads: ${Buffer.byteLength(left)} and ${Buffer.byteLength(right)} UTF-8 bytes`);
+  await expect(page.locator('#privacy-audit')).toContainText('unchosen message’s UTF-8 byte length');
+  await scan(page, 'honest transfer and channel preview at 390px');
+});
 
 test('an empty message is refused by name and no protocol runs', async ({ page }) => {
   await page.goto('.');
@@ -575,6 +592,7 @@ async function extendAndCheck(page: Page): Promise<void> {
 }
 
 test('OT extension printed correctness is derived from every produced transfer', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 850 });
   await setupExtensionBase(page);
   await forceAlternatingChoices(page);
   await extendAndCheck(page);
@@ -588,6 +606,9 @@ test('OT extension printed correctness is derived from every produced transfer',
   await expect(page.locator('#ext-verdict')).toHaveClass(/success/);
   await expect(page.locator('#ext-verdict')).toContainText('ALL 1,000 CHOSEN MESSAGES RECOVERED');
   await expect(page.locator('#ext-wrong-verdict')).toHaveClass(/success/);
+  await expect(page.locator('#ext-wrong-verdict')).toContainText('OTHER CANDIDATES DIFFERED FROM THEIR FIXTURES');
+  await expect(page.locator('#ext-online-bytes').locator('..')).toContainText('Receiver correction bytes');
+  await scan(page, 'honest OT extension at 390px');
 });
 
 test('sender q row uses r AND p, preserving the book identity', async ({ page }) => {

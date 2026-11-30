@@ -42,7 +42,7 @@ function header(): string {
     <header class="cl-hero">
       <div class="cl-hero-main">
         <h1 class="cl-hero-title">OT Gate</h1>
-        <p class="cl-hero-sub">1-of-2 Oblivious Transfer · Simplest OT (Chou–Orlandi) · Curve25519</p>
+        <p class="cl-hero-sub">1-of-2 Oblivious Transfer · Simplest OT (Chou–Orlandi) · Edwards25519</p>
         <p class="cl-hero-desc">Run the Chou–Orlandi OT protocol end to end — watch the sender and receiver exchange curve points so the receiver unlocks exactly one of two messages while neither side learns the other's secret.</p>
       </div>
       <aside class="cl-hero-why" aria-label="Why it matters">
@@ -69,7 +69,7 @@ function sectionA(): string {
            M<sub>b</sub> where b&nbsp;∈&nbsp;{0,&thinsp;1}. The constraints:</p>
         <ul>
           <li>The receiver obtains M<sub>b</sub></li>
-          <li>The receiver learns <em>nothing</em> about M<sub>1−b</sub></li>
+          <li>The receiver obtains only the selected plaintext under the demo’s assumptions. The unpadded encrypted payloads reveal both messages’ UTF-8 byte lengths.</li>
           <li>The sender learns <em>nothing</em> about b (which message was chosen)</li>
         </ul>
         <p>This seems impossible: if the receiver sends b to the sender, the sender
@@ -145,8 +145,7 @@ function sectionB(): string {
 
       <div class="subsection">
         <h3>B1. Protocol Description</h3>
-        <p>The Simplest OT uses <strong>Edwards25519</strong> (Curve25519 in twisted
-           Edwards form). Every value below is a point on this curve or a big secret number.</p>
+        <p>The Simplest OT uses <strong>Edwards25519</strong> prime-order subgroup for its point arithmetic. The lab uses Edwards points directly. RFC 7748 specifies the separate X25519 scalar-multiplication interface.</p>
 
         <div class="term-key" role="note" aria-label="Terms used in this section">
           <p class="term-key-head">First, four terms this protocol leans on:</p>
@@ -293,7 +292,7 @@ function sectionB(): string {
             </div>
             <div class="audit-box">
               <div class="audit-question">What the receiver learned about the unchosen message:</div>
-              <div class="audit-answer">Nothing, under <strong>CDH</strong>. E<sub>1−b</sub> is encrypted under a key the receiver cannot compute without breaking computational Diffie-Hellman on Curve25519 — this half is the assumption-dependent one.</div>
+              <div class="audit-answer">The receiver sees the unchosen message’s UTF-8 byte length. Access to its plaintext is protected under the demo’s computational Diffie–Hellman (CDH) assumption in the Edwards25519 prime-order subgroup and its hash and encryption assumptions.</div>
             </div>
           </div>
         </div>
@@ -362,7 +361,7 @@ function sectionC(): string {
         <h3>C3. What Breaks if Diffie-Hellman Is Broken</h3>
         <p>Chou-Orlandi rest on the <strong>computational</strong> Diffie-Hellman
            assumption (in the random oracle model), and it protects the
-           <em>sender</em>, not the receiver. If CDH on Curve25519 falls — a quantum
+           <em>sender</em>, not the receiver. If CDH on Edwards25519 falls — a quantum
            computer running Shor's algorithm breaks it outright, along with discrete
            log — a receiver could compute the one point it is missing, a²G, and from
            it derive <em>both</em> k<sub>0</sub> and k<sub>1</sub>, opening both
@@ -832,7 +831,12 @@ async function onReceiverChoose(): Promise<void> {
         ariaLabel: 'E1 (encrypted M1)',
       });
 
-    addChannelMsg('(E₀, E₁) → Receiver', truncHex(e0Hex, 20) + ' | ' + truncHex(e1Hex, 20));
+    const m0Bytes = new TextEncoder().encode(valid.m0).length;
+    const m1Bytes = new TextEncoder().encode(valid.m1).length;
+    addChannelMsg(
+      `(E₀, E₁) → Receiver. Ciphertext previews, IVs omitted. Payloads: ${m0Bytes} and ${m1Bytes} UTF-8 bytes.`,
+      truncHex(e0Hex, 20) + ' | ' + truncHex(e1Hex, 20),
+    );
 
     // ── Step 4 — receiver decrypts the chosen ciphertext ─────────────
     setSteps(4, 3);
@@ -1010,7 +1014,7 @@ function onDDHGenerate(): void {
   ddhAnswer = b1Index;
 
   announce(
-    `Round ${ddhRound + 1} of ${DDH_MATCH_LEN}. Three Curve25519 points: two are random r·G and one is A + r·G. ` +
+    `Round ${ddhRound + 1} of ${DDH_MATCH_LEN}. Three Edwards25519 points: two are random r·G and one is A + r·G. ` +
       'Choose the point you think is A + r·G. All three are uniformly distributed, so it is a one-in-three guess.',
   );
 
@@ -1106,7 +1110,7 @@ function onDDHAuto(): void {
           <div class="ddh-auto-bar-baseline"></div>
           <div class="ddh-auto-bar-fill" style="width:${Math.min(100, rate * 100)}%"></div>
         </div>
-        <p class="ddh-auto-note">Each of the ${N} rounds generated real Curve25519 points and the computer guessed at random. It lands near <strong>33.3%</strong> — the 1-in-3 baseline — because there is no signal to exploit: with r uniform, A + r·G is distributed exactly like r·G. That empirical flatness is the security property, felt rather than asserted.</p>
+        <p class="ddh-auto-note">Each of the ${N} rounds generated real Edwards25519 points and the computer guessed at random. It lands near <strong>33.3%</strong> — the 1-in-3 baseline — because there is no signal to exploit: with r uniform, A + r·G is distributed exactly like r·G. That empirical flatness is the security property, felt rather than asserted.</p>
       </div>`;
     announce(`Computer guessed ${hits} of ${N} correctly, about ${pct} percent — essentially the 33 percent baseline.`);
     btn.disabled = false;

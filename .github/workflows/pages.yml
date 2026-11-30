@@ -19,7 +19,7 @@ concurrency:
 
 # Only this push of the reviewed source uses its focused checks.
 env:
-  REVIEWED_FIX: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.before == '3e6427c8b516b526ee7785674b7b82768934b063' }}
+  REVIEWED_FIX: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.before == '69e63ebfad01b5fef4266db0c7cfc7535c45ac33' }}
 
 jobs:
   quality:
@@ -33,8 +33,14 @@ jobs:
       - name: Verify the reviewed application commit
         if: env.REVIEWED_FIX == 'true'
         run: |
-          test "$(git rev-parse HEAD^)" = '37cec5cc59f2933249016b81a8bd777cf541a561'
-          git diff --exit-code HEAD^ HEAD -- . ':(exclude).github/workflows/pages.yml'
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = '69e63ebfad01b5fef4266db0c7cfc7535c45ac33'
+          changed=$(git diff --name-only HEAD^ HEAD -- . ':(exclude).github/workflows/pages.yml')
+          test "$changed" = "$(printf '%s\n' README.md e2e/claims.spec.ts src/main.ts src/ui-ext.ts)"
+          test "$(git hash-object README.md)" = "6129afb3f7ea77f41db6352c32d1708636cb54c4"
+          test "$(git hash-object e2e/claims.spec.ts)" = "00c647e26f2fa5dcb2251bbc78c90ff09a8e03a2"
+          test "$(git hash-object src/main.ts)" = "ef0a2b8e5c2a74726657407de56f1446006fa193"
+          test "$(git hash-object src/ui-ext.ts)" = "8b86a84d276313a41b6163f8bd9dd7bf4cd05e15"
 
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
         with:
@@ -108,9 +114,11 @@ jobs:
       - run: npm ci
       - name: Install Playwright browser
         run: npx playwright install --with-deps chromium
-      - name: Check preservation of both possible messages
+      - name: Check honest UTF-8 transfers, byte counts, and accessibility
         if: env.REVIEWED_FIX == 'true'
-        run: npx --no-install playwright test --project=chromium e2e/claims.spec.ts -g 'chosen message keeps its exact UTF-8 text'
+        run: >-
+          npx --no-install playwright test --project=chromium e2e/claims.spec.ts e2e/andos.spec.ts
+          -g 'channel privacy:|OT extension printed correctness|displayed OT-extension measurements|chosen message keeps its exact UTF-8 text|ANDOS bridge|privacy audit does not'
       - name: Browser claims and WCAG A/AA gates
         if: env.REVIEWED_FIX != 'true'
         run: npm run test:a11y
@@ -120,7 +128,7 @@ jobs:
         run: |
           set -euo pipefail
           actual=$(find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum | sha256sum)
-          test "${actual%% *}" = '96f5345381cba6147fa2b64e88a4ff006972b4b5152b34842f3a2e6ceb5e5d6e'
+          test "${actual%% *}" = '4e6de67769151e81747abe58f4d11d50f368fe1fa0855c25ffb6f95ebf7b6ab5'
       - name: Package the tested site for Pages
         if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5
