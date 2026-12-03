@@ -538,8 +538,8 @@ test('the 1000-round simulation reports the rate its own hit count implies', asy
     `${((hits / rounds) * 100).toFixed(1)}%`,
   );
 
-  // A blind guess at 1 of 3 has σ ≈ 14.9 over 1000 rounds; ±90 is six sigma.
-  // Outside that band the point generation is not producing a uniform placement.
+  // A blind guess has mean 1/3 and σ ≈ 14.9 hits over 1,000 rounds.
+  // This loose check catches a broken counter or guess, not point leakage.
   expect(hits, 'the measured hit rate must sit on the 1-in-3 baseline').toBeGreaterThan(243);
   expect(hits).toBeLessThan(423);
 
@@ -555,6 +555,34 @@ test('the 1000-round simulation reports the rate its own hit count implies', asy
 
   await expect(page.locator('#btn-ddh-auto')).toBeEnabled();
   await expect(page.locator('#sr-status')).toContainText(`guessed ${hits} of ${rounds} correctly`);
+});
+
+test('choice-hiding distinguishes the random-guess baseline from the subgroup argument', async ({ page }) => {
+  await page.goto('.');
+  const lesson = page.locator('#section-c');
+  await expect(lesson).toContainText('a short match can finish above or below it by chance');
+  await page.locator('#btn-ddh-auto').click();
+  const result = page.locator('.ddh-auto-note');
+  await expect(result).toContainText('The computer ignores the points');
+  await expect(result).toContainText('adding A permutes the subgroup');
+  await scan(page, 'choice-hiding argument and random-guess baseline');
+});
+
+test('reset discards an outstanding choice-hiding simulation', async ({ page }) => {
+  await page.clock.install();
+  await page.goto('.');
+  await page.locator('#btn-ddh').click();
+  await page.locator('#ddh-results .ddh-point').first().click();
+  await expect(page.locator('#btn-ddh-reset')).toBeVisible();
+  await page.evaluate(() => {
+    document.querySelector<HTMLButtonElement>('#btn-ddh-auto')!.click();
+    document.querySelector<HTMLButtonElement>('#btn-ddh-reset')!.click();
+  });
+  await page.clock.runFor(100);
+  await expect(page.locator('#ddh-auto')).toBeEmpty();
+  await expect(page.locator('#ddh-round')).toHaveText('0');
+  await expect(page.locator('#btn-ddh-auto')).toBeEnabled();
+  await expect(page.locator('#sr-status')).toContainText('Match reset');
 });
 
 // ---------------------------------------------------------------- D1 executable OT extension

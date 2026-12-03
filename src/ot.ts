@@ -289,12 +289,9 @@ export function generateDDHPoints(): {
 }
 
 /**
- * Simulate `rounds` independent DDH challenges and let a strategy that always
- * guesses index 0 play each one. Because the A+rG point is placed at a uniformly
- * random index by the CSPRNG shuffle, ANY fixed or adaptive strategy is right
- * exactly 1/3 of the time — there is no signal to exploit. We run REAL point
- * generation each round (not a coin flip) so the ~33% is an empirical property
- * of the actual curve arithmetic, not a hardcoded number.
+ * Deal `rounds` choice-hiding rounds. The simulation guesses independently
+ * of the points, so its expected hit rate is one in three. Choice hiding
+ * follows from uniform subgroup sampling and translation by A.
  */
 export function simulateDDHGuesses(rounds: number): {
   rounds: number;
@@ -304,8 +301,7 @@ export function simulateDDHGuesses(rounds: number): {
   let hits = 0;
   for (let i = 0; i < rounds; i += 1) {
     const { b1Index } = generateDDHPoints();
-    // Strategy: always pick a fresh CSPRNG index. Any strategy scores the same
-    // under DDH; we pick randomly to underline "no better than a guess".
+    // Pick a fresh random index independently of the displayed points.
     if (randomIndex(3) === b1Index) hits += 1;
   }
   return { rounds, hits, rate: hits / rounds };

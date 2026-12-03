@@ -320,13 +320,14 @@ function sectionC(): string {
 
       <div class="subsection">
         <h3>C2. Choice-Hiding Visualizer</h3>
-        <p>Three Ed25519 points are generated. Two are random (r·G) and one is of
-           the form A&nbsp;+&nbsp;r·G (the b=1 case). Try to pick out the odd one.
-           One guess feels like a gotcha — so play a <strong>10-round match</strong>
-           and watch your accuracy. You cannot beat the dashed 1-in-3 line, and not
-           because some problem is merely <em>hard</em>: r is uniform, so A&nbsp;+&nbsp;r·G
-           is a uniform curve point exactly like r·G. The choice bit is hidden from
-           the sender unconditionally.</p>
+        <p>Each round shows three Edwards25519 points. Two have the form r·G
+           and one has the form A&nbsp;+&nbsp;r·G (the b=1 case), with a fresh independent
+           uniform r for each point. Try to identify the shifted point in a
+           <strong>10-round match</strong>. The dashed line is the expected
+           one-in-three hit rate, and a short match can finish above or below it by chance.
+           For an A in the prime-order subgroup, adding A permutes the subgroup.
+           That gives r·G and A&nbsp;+&nbsp;r·G identical distributions. Under these
+           conditions, the receiver's choice is hidden from the sender unconditionally.</p>
 
         <!-- Running tally across the 10-round match -->
         <div class="ddh-scoreboard" role="group" aria-label="Choice-hiding match scoreboard">
@@ -971,12 +972,12 @@ async function onCorrectnessCheck(): Promise<void> {
 //  Section C2 — DDH visualizer
 // ═══════════════════════════════════════════════════════════════════════
 
-// DDH match state. A "match" is a run of up to 10 rounds; we track the running
-// tally so the learner watches their accuracy converge on the 1-in-3 baseline.
+// A match tracks up to 10 rounds against the expected 1-in-3 baseline.
 const DDH_MATCH_LEN = 10;
 let ddhAnswer: number | null = null; // A+r·G index of the CURRENT round, or null
 let ddhRound = 0; // rounds played so far this match
 let ddhHits = 0; // correct guesses so far this match
+let ddhAutoTimer: number | undefined;
 
 // Refresh the scoreboard + bar from the current tally.
 function updateDDHScore(): void {
@@ -995,6 +996,9 @@ function updateDDHScore(): void {
 }
 
 function resetDDHMatch(): void {
+  window.clearTimeout(ddhAutoTimer);
+  ddhAutoTimer = undefined;
+  ($('#btn-ddh-auto') as HTMLButtonElement).disabled = false;
   ddhAnswer = null;
   ddhRound = 0;
   ddhHits = 0;
@@ -1068,7 +1072,7 @@ function onDDHGuess(idx: number): void {
     ? `<strong>Correct — Point ${answer + 1}</strong> was A + r·G.`
     : `<strong>Not quite — Point ${answer + 1}</strong> was A + r·G.`;
   const tally = matchDone
-    ? ` Match over: <strong>${ddhHits}/${DDH_MATCH_LEN} = ${pct}%</strong>. Notice how it hugs the dashed 1-in-3 line — no strategy beats a blind guess here, however much computing power you bring, and that is exactly what hides the receiver's choice b from the sender.`
+    ? ` Match over: <strong>${ddhHits}/${DDH_MATCH_LEN} = ${pct}%</strong>. Compare your score with the expected one-in-three hit rate. Chance can put a ten-round score on either side of the line.`
     : ` Running: <strong>${ddhHits}/${ddhRound} = ${pct}%</strong>. Deal the next round.`;
   fb.innerHTML = verdict + tally;
 
@@ -1086,8 +1090,7 @@ function onDDHGuess(idx: number): void {
   );
 }
 
-// "Let the computer guess 1000×": run 1000 REAL DDH challenges and let a random
-// strategy play each. The ~33% hit rate is measured, not hardcoded.
+// Deal 1,000 rounds and measure the hit rate of independent random guesses.
 function onDDHAuto(): void {
   const btn = $('#btn-ddh-auto') as HTMLButtonElement;
   const out = $('#ddh-auto');
@@ -1096,7 +1099,8 @@ function onDDHAuto(): void {
     '<p class="check-status"><span class="spinner" aria-hidden="true"></span> Running 1000 real challenges…</p>';
 
   // Defer so the spinner paints before the (fast but non-trivial) point math.
-  window.setTimeout(() => {
+  ddhAutoTimer = window.setTimeout(() => {
+    ddhAutoTimer = undefined;
     const N = 1000;
     const { hits, rate } = simulateDDHGuesses(N);
     const pct = (rate * 100).toFixed(1);
@@ -1106,13 +1110,13 @@ function onDDHAuto(): void {
           <span class="ddh-auto-num">${pct}%</span>
           <span class="ddh-auto-cap">${hits} hits in ${N} real challenges</span>
         </div>
-        <div class="ddh-auto-bar" role="img" aria-label="Computer hit rate ${pct} percent, essentially on the 33 percent baseline">
+        <div class="ddh-auto-bar" role="img" aria-label="Computer hit rate ${pct} percent. Expected random-guess rate 33.3 percent.">
           <div class="ddh-auto-bar-baseline"></div>
           <div class="ddh-auto-bar-fill" style="width:${Math.min(100, rate * 100)}%"></div>
         </div>
-        <p class="ddh-auto-note">Each of the ${N} rounds generated real Edwards25519 points and the computer guessed at random. It lands near <strong>33.3%</strong> — the 1-in-3 baseline — because there is no signal to exploit: with r uniform, A + r·G is distributed exactly like r·G. That empirical flatness is the security property, felt rather than asserted.</p>
+        <p class="ddh-auto-note">The computer ignores the points and guesses at random, so its expected hit rate is <strong>33.3%</strong> even if a point could be recognized. The case for choice hiding comes from the math: adding A permutes the subgroup, so the two point distributions are equal when r is uniform.</p>
       </div>`;
-    announce(`Computer guessed ${hits} of ${N} correctly, about ${pct} percent — essentially the 33 percent baseline.`);
+    announce(`Computer guessed ${hits} of ${N} correctly, ${pct} percent. Expected random-guess rate: 33.3 percent.`);
     btn.disabled = false;
   }, 30);
 }

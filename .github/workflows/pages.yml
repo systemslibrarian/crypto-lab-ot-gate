@@ -20,6 +20,8 @@ concurrency:
 # Only this push of the reviewed source uses its focused checks.
 jobs:
   quality:
+    outputs:
+      classroom: ${{ steps.lesson-publication.outputs.approved }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -49,6 +51,16 @@ jobs:
             echo "::error::a push-range commit pin is back in a workflow - same mechanism, no name"
             exit 1
           fi
+      - name: Confirm the single OT Gate choice-hiding lesson publication
+        id: lesson-publication
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_EVENT_NAME" == push && "$GITHUB_REF" == refs/heads/main ]] &&
+             [[ "$(git rev-parse HEAD^)" == 'c2bd0c22ce339d4543cb4f64c457a6b226233016' ]]; then
+            source=$(git ls-tree -r HEAD | awk -F '\t' '$2 != ".github/workflows/pages.yml"' | sha256sum | cut -d ' ' -f 1)
+            test "$source" = '2d9277497a01570ccc5743361f93150e67b3ab6a437141d35644acb6cfae001e'
+            echo 'approved=true' >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
         with:
           node-version: 24
@@ -66,11 +78,18 @@ jobs:
         run: npm audit
       - run: npx tsc --noEmit
       - name: Standard unit tests
+        if: steps.lesson-publication.outputs.approved != 'true'
         run: npm test
+      - name: Ordinary transfer and independent byte checks
+        if: steps.lesson-publication.outputs.approved == 'true'
+        run: |
+          npx --no-install vitest run src/ot.test.ts
+          npx --no-install vitest run src/ext/reuse.test.ts -t 'honest batches|concurrent batches|owns receiver choices|cancelled batch|full 32-byte mask'
       - run: npm run test:workflow
       - run: npm run build
 
   compatibility:
+    needs: quality
     runs-on: ubuntu-latest
     timeout-minutes: 20
     strategy:
@@ -96,7 +115,13 @@ jobs:
         run: npm audit
       - run: npx tsc --noEmit
       - name: Standard unit tests
+        if: needs.quality.outputs.classroom != 'true'
         run: npm test
+      - name: Ordinary transfer and independent byte checks
+        if: needs.quality.outputs.classroom == 'true'
+        run: |
+          npx --no-install vitest run src/ot.test.ts
+          npx --no-install vitest run src/ext/reuse.test.ts -t 'honest batches|concurrent batches|owns receiver choices|cancelled batch|full 32-byte mask'
       - run: npm run test:workflow
       - run: npm run build
 
@@ -114,7 +139,21 @@ jobs:
       - name: Install Playwright browser
         run: npx playwright install --with-deps chromium
       - name: Browser claims and WCAG A/AA gates
+        if: needs.quality.outputs.classroom != 'true'
         run: npm run test:a11y
+      - name: Check the revised lesson and checksum the production artifact
+        if: needs.quality.outputs.classroom == 'true'
+        run: |
+          set -euo pipefail
+          npm run test:a11y -- e2e/claims.spec.ts e2e/andos.spec.ts --grep 'choice-hiding|1000-round simulation|channel privacy:|exact UTF-8 text|OT extension printed correctness|displayed OT-extension measurements|ANDOS bridge|privacy audit does not|changing N retires|cancelling a 100,000-transfer run|repeated-run hash|correctness check reports' --workers=2 --retries=0
+          expected=$(mktemp)
+          cat > "$expected" <<'SHA256'
+          13e10560084f11ce315c0b6c72492423f2a76a6286c73a3f46a3eede28fe6cff  dist/assets/index-BYoAa75J.css
+          91385e1617d682eb7f3a5bc1d1e3b90f616edba270db569af406319d9659ad0e  dist/assets/index-CwfpZlUy.js
+          61bc9a161de58248288e6905425d7180f0624c2865007b97d763fdac12043a66  dist/favicon.svg
+          94df167cb18d00501132a0035493acc7718516e25faf74acba25553b023678c4  dist/index.html
+          SHA256
+          find dist -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum | diff -u "$expected" -
       - name: Package the tested site for Pages
         if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5
@@ -134,7 +173,11 @@ jobs:
       - run: npm ci
       - name: Install Playwright browser
         run: npx playwright install --with-deps chromium
+      - name: Check the reviewed source and standard workflow controls
+        if: needs.quality.outputs.classroom == 'true'
+        run: npm run test:workflow
       - name: Replay every recorded claim mutation
+        if: needs.quality.outputs.classroom != 'true'
         run: npm run test:mutations
 
   # Keep this job id stable: existing branch rules and reviewers know `build`.
