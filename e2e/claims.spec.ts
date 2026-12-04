@@ -109,7 +109,7 @@ for (const b of [0, 1] as const) {
       'the hidden blob must be the unchosen ciphertext',
     ).toBe(eOther);
     await expect(receiver.locator('.redacted-label')).toContainText(
-      'Hidden — receiver cannot decrypt',
+      'Unchosen ciphertext rejected in this run',
     );
 
     // The failure verdict the page reserves for a broken protocol must be absent.
@@ -218,7 +218,7 @@ test('the privacy audit does not downgrade the choice-hiding claim the page make
   await runProtocol(page, 0);
 
   const audit = await page.locator('#privacy-audit').innerText();
-  expect(audit).toContain("What the sender learned about the receiver's choice:");
+  expect(audit).toContain("Choice privacy in the subgroup model:");
   expect(audit, 'choice hiding is unconditional, not computational').not.toMatch(
     /computationally indistinguishable/i,
   );
@@ -851,3 +851,36 @@ test('returning from malicious mode discards the compromised base setup before a
   await expect(page.locator('#ext-verdict')).toHaveClass(/success/);
   await expect(page.locator('#ext-correct-count')).toHaveText('1,000');
 });
+
+for (const failure of ['chosen mismatch', 'unexpected unchosen open'] as const) {
+  test(`ordinary walkthrough withholds completion on a simulated ${failure}`, async ({ page }) => {
+    await page.addInitScript((mode) => {
+      let opens = 0;
+      // Supply only inert test results. No altered ciphertext is opened here.
+      crypto.subtle.decrypt = async () => {
+        const chosen = ++opens === 1;
+        if (!chosen && mode === 'chosen mismatch') {
+          throw new DOMException('Synthetic authentication failure', 'OperationError');
+        }
+        const text = chosen && mode === 'unexpected unchosen open'
+          ? 'The treasure is buried under the oak tree'
+          : 'Synthetic placeholder';
+        return new TextEncoder().encode(text).buffer as ArrayBuffer;
+      };
+    }, failure);
+    await page.goto('.');
+    await page.locator('#btn-sender-init').click();
+    await expect(page.locator('#btn-receiver-choose')).toBeEnabled();
+    await page.locator('#choice-0').check();
+    await page.locator('#btn-receiver-choose').click();
+    await expect(page.locator('#demo-error')).toBeVisible();
+    await expect(page.locator('#demo-error')).toContainText(
+      failure === 'chosen mismatch' ? 'Chosen plaintext did not match' : 'Unchosen ciphertext unexpectedly opened',
+    );
+    await expect(page.locator('#demo-status')).not.toHaveClass(/complete/);
+    await expect(page.locator('#privacy-audit')).toBeHidden();
+    await expect(page.locator('#sr-status')).toContainText('Transfer check failed');
+    await expect(page.locator('#receiver-output')).not.toContainText('Synthetic placeholder');
+    await expect(page.locator('#btn-sender-init')).toBeEnabled();
+  });
+}

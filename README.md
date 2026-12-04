@@ -67,20 +67,20 @@ First-use micro-glosses (scalar, base point G, `a·P`, `H`, why B hides b) are i
 
 ## Testing
 
-The OT correctness and privacy claims are verified headlessly, not just by the
-in-app "correctness" button. `npm test` runs a Vitest suite (`src/ot.test.ts`)
+Automated tests check the outcomes of the classroom transfers and several
+conditions of the security model. `npm test` runs a Vitest suite (`src/ot.test.ts`)
 against the real protocol code in `src/ot.ts`:
 
 - **Correctness:** for both choice bits, the receiver recovers exactly M_b, over
   a fixed check and 25 random sessions. Exact rejection sampling is exercised at
   the field-order boundary, and the normally rare receiver scalar `r = 0` is
   forced for both choices to verify full-subgroup coverage and matching keys.
-- **Receiver privacy:** the receiver's key fails to decrypt M_{1-b} (AES-256-GCM
+- **Sender-message privacy check:** the receiver's key fails to decrypt M_{1-b} in the tested transfers (AES-256-GCM
   authentication rejects), and the receiver key equals the *chosen* sender key
   but never the other.
 - **Key-derivation identity:** H(r·A) = H(a·B) when b=0 and H(a·(B−A)) when b=1,
   recomputed independently from public transcript values plus the sender scalar.
-- **Sender privacy structure:** B(b=0) and B(b=1) are both valid, distinct curve
+- **Receiver-choice privacy conditions:** B(b=0) and B(b=1) are both valid, distinct curve
   points and the sender's encryption never branches on b.
 - **DDH visualizer:** produces three distinct valid curve points and an unbiased
   CSPRNG-selected index; the 1000× auto-simulation's random strategy is verified

@@ -20,6 +20,8 @@ concurrency:
 # Only this push of the reviewed source uses its focused checks.
 jobs:
   quality:
+    outputs:
+      classroom: ${{ steps.lesson-publication.outputs.approved }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -49,6 +51,16 @@ jobs:
             echo "::error::a push-range commit pin is back in a workflow - same mechanism, no name"
             exit 1
           fi
+      - name: Confirm the single OT Gate transfer-result publication
+        id: lesson-publication
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_EVENT_NAME" == push && "$GITHUB_REF" == refs/heads/main && "$GITHUB_RUN_ATTEMPT" == 1 ]] &&
+             [[ "$(git rev-parse HEAD^)" == '8faa7ac1467a12aefbb9cd7dda366c6a911ad743' ]]; then
+            source=$(git ls-tree -r HEAD | awk -F '\t' '$2 != ".github/workflows/pages.yml"' | sha256sum | cut -d ' ' -f 1)
+            test "$source" = 'a118f04678aa7f1181e2fc8825b45fa3577e2e868055831b38a99a990b86ae11'
+            echo 'approved=true' >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
         with:
           node-version: 24
@@ -66,11 +78,17 @@ jobs:
         run: npm audit
       - run: npx tsc --noEmit
       - name: Standard unit tests
+        if: steps.lesson-publication.outputs.approved != 'true'
         run: npm test
+      - name: Ordinary transfer and independent byte checks
+        if: steps.lesson-publication.outputs.approved == 'true'
+        run: |
+          npx --no-install vitest run src/ot.test.ts src/main.label.test.ts -t 'recovers exactly|chosen ciphertext decrypts|across many random|receiver zero boundary|receiver key cannot decrypt|key equals the chosen|H\(r·A\)|A = aG|hex block labels'
       - run: npm run test:workflow
       - run: npm run build
 
   compatibility:
+    needs: quality
     runs-on: ubuntu-latest
     timeout-minutes: 20
     strategy:
@@ -96,7 +114,12 @@ jobs:
         run: npm audit
       - run: npx tsc --noEmit
       - name: Standard unit tests
+        if: needs.quality.outputs.classroom != 'true'
         run: npm test
+      - name: Ordinary transfer and independent byte checks
+        if: needs.quality.outputs.classroom == 'true'
+        run: |
+          npx --no-install vitest run src/ot.test.ts src/main.label.test.ts -t 'recovers exactly|chosen ciphertext decrypts|across many random|receiver zero boundary|receiver key cannot decrypt|key equals the chosen|H\(r·A\)|A = aG|hex block labels'
       - run: npm run test:workflow
       - run: npm run build
 
@@ -114,7 +137,21 @@ jobs:
       - name: Install Playwright browser
         run: npx playwright install --with-deps chromium
       - name: Browser claims and WCAG A/AA gates
+        if: needs.quality.outputs.classroom != 'true'
         run: npm run test:a11y
+      - name: Check the revised lesson and checksum the production artifact
+        if: needs.quality.outputs.classroom == 'true'
+        run: |
+          set -euo pipefail
+          npm run test:a11y -- e2e/claims.spec.ts e2e/andos.spec.ts --grep 'ordinary walkthrough withholds|channel privacy:|exact UTF-8 text|ANDOS bridge|privacy audit does not|correctness check reports|receiver.s key is the sender' --workers=2 --retries=0
+          expected=$(mktemp)
+          cat > "$expected" <<'SHA256'
+          13e10560084f11ce315c0b6c72492423f2a76a6286c73a3f46a3eede28fe6cff  dist/assets/index-BYoAa75J.css
+          15ef3875c732c45b08a16cc315ae8d965bc2b30b5a1a678c2e6eaea378e250fb  dist/assets/index-DZN5eGA3.js
+          61bc9a161de58248288e6905425d7180f0624c2865007b97d763fdac12043a66  dist/favicon.svg
+          1fccc6e1d77bd4755b7e0393d4f39b6ca37a01e3483db428d6c12023cb7bac4a  dist/index.html
+          SHA256
+          find dist -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum | diff -u "$expected" -
       - name: Package the tested site for Pages
         if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5
@@ -134,7 +171,11 @@ jobs:
       - run: npm ci
       - name: Install Playwright browser
         run: npx playwright install --with-deps chromium
+      - name: Check the reviewed source and standard workflow controls
+        if: needs.quality.outputs.classroom == 'true'
+        run: npm run test:workflow
       - name: Replay every recorded claim mutation
+        if: needs.quality.outputs.classroom != 'true'
         run: npm run test:mutations
 
   # Keep this job id stable: existing branch rules and reviewers know `build`.

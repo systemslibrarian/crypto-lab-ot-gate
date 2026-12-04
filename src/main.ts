@@ -287,11 +287,11 @@ function sectionB(): string {
                  distribution — there is nothing for computing power to attack.
                  The receiver's side is the half that rests on an assumption. -->
             <div class="audit-box">
-              <div class="audit-question">What the sender learned about the receiver's choice:</div>
-              <div class="audit-answer">Nothing, unconditionally. With <em>r</em> uniform, B&nbsp;=&nbsp;rG and B&nbsp;=&nbsp;A+rG are <strong>perfectly indistinguishable</strong> — identical distributions, not merely hard to tell apart — so no amount of computing power helps.</div>
+              <div class="audit-question">Choice privacy in the subgroup model:</div>
+              <div class="audit-answer">For a sender point in the prime-order subgroup and an independent uniform <em>r</em>, B&nbsp;=&nbsp;rG and B&nbsp;=&nbsp;A+rG are <strong>perfectly indistinguishable</strong> — identical distributions, not merely hard to tell apart — so no amount of computing power helps.</div>
             </div>
             <div class="audit-box">
-              <div class="audit-question">What the receiver learned about the unchosen message:</div>
+              <div class="audit-question">Unchosen-message privacy in the model:</div>
               <div class="audit-answer">The receiver sees the unchosen message’s UTF-8 byte length. Access to its plaintext is protected under the demo’s computational Diffie–Hellman (CDH) assumption in the Edwards25519 prime-order subgroup and its hash and encryption assumptions.</div>
             </div>
           </div>
@@ -850,6 +850,19 @@ async function onReceiverChoose(): Promise<void> {
 
     const decrypted = await receiverDecrypt(receiver.keyBytes, chosen);
     const otherResult = await tryDecrypt(receiver.keyBytes, unchosen);
+    const expected = b === 0 ? valid.m0 : valid.m1;
+    if (decrypted !== expected || otherResult !== null) {
+      const result = decrypted !== expected
+        ? 'Chosen plaintext did not match the message selected for this run.'
+        : 'Unchosen ciphertext unexpectedly opened with the receiver key.';
+      showError(result);
+      setSteps(0, 3);
+      highlightPanel(null);
+      narrate('Transfer check failed. Reset to run a fresh transfer.');
+      senderBtn.textContent = 'Reset & Re-initialize';
+      senderBtn.disabled = false;
+      return;
+    }
 
     $('#receiver-output').innerHTML +=
       hexBlock(
@@ -860,18 +873,16 @@ async function onReceiverChoose(): Promise<void> {
       `<div class="decrypted-msg">
         <span aria-hidden="true">✅ </span><strong>Decrypted M<sub>${b}</sub>:</strong> <span class="recovered-text">${escapeHtml(decrypted)}</span>
       </div>
-      <div class="redacted-container" role="img" aria-label="Unchosen message — encrypted and hidden, receiver cannot decrypt">
+      <div class="redacted-container" role="img" aria-label="Unchosen ciphertext rejected under the receiver key in this run">
         <div class="redacted-content" aria-hidden="true">${bytesToHex(unchosen.ciphertext)}</div>
-        <div class="redacted-label"><span aria-hidden="true">🔒 </span>Hidden — receiver cannot decrypt</div>
-      </div>
-      ${otherResult !== null ? '<p style="color:var(--warning)">⚠ Unexpected: unchosen message was decryptable!</p>' : ''}`;
+        <div class="redacted-label"><span aria-hidden="true">🔒 </span>Unchosen ciphertext rejected in this run</div>
+      </div>`;
 
     // ── Done ─────────────────────────────────────────────────────────
     setSteps(0, 4);
     highlightPanel(null);
     narrate(
-      `Done — the receiver read M${b} (“${decrypted}”). The other message stayed locked, ` +
-        `and the sender never learned which one you chose.`,
+      `Transfer checks passed for this run — the receiver read M${b}. Opening the other ciphertext with the receiver key failed.`,
       true,
     );
 
@@ -889,7 +900,7 @@ async function onReceiverChoose(): Promise<void> {
     const audit = $('#privacy-audit');
     audit.hidden = false;
     $('#sender-sees').innerHTML =
-      `Sender sees <code>B = ${truncHex(receiver.BHex, 32)}</code>. Cannot determine if b=0 or b=1.`;
+      `Sender sees <code>B = ${truncHex(receiver.BHex, 32)}</code>. The point has the same distribution for both choices under the subgroup conditions below.`;
 
     // Re-enable sender button for reset, keep receiver disabled until next init
     senderBtn.textContent = 'Reset & Re-initialize';
@@ -918,7 +929,7 @@ function correctnessRow(
         <div class="result-head"><strong>Choice b=${b}</strong> — receiver decrypted "<code>${escapeHtml(decrypted)}</code>"</div>
         <ul class="result-checks">
           <li class="${decryptOk ? 'ok' : 'bad'}">${decryptOk ? 'Chosen message M' + b + ' decrypted correctly' : 'Decryption did not match M' + b}</li>
-          <li class="${otherFailed ? 'ok' : 'bad'}">${otherFailed ? 'Unchosen message could not be decrypted' : 'Unchosen message was unexpectedly decryptable'}</li>
+          <li class="${otherFailed ? 'ok' : 'bad'}">${otherFailed ? 'Unchosen ciphertext rejected under the receiver key' : 'Unchosen message was unexpectedly decryptable'}</li>
         </ul>
       </div>
     </div>`;
@@ -948,7 +959,7 @@ async function onCorrectnessCheck(): Promise<void> {
         <span class="result-icon" aria-hidden="true">${allOk ? '✅' : '❌'}</span>
         <span>${
           allOk
-            ? 'All checks passed — each choice decrypts to the right message, and the other message stays locked.'
+            ? 'All checks passed in these runs. Each chosen plaintext matched, and each unchosen ciphertext rejected the receiver key.'
             : 'A check failed — see the details below.'
         }</span>
       </div>
