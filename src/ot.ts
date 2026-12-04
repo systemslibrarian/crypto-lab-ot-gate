@@ -222,15 +222,19 @@ export async function receiverDecrypt(
   return aesDecrypt(keyBytes, payload);
 }
 
-/** Try decrypting — returns null on failure (used for privacy proof) */
+/** Check a generated ciphertext under the receiver key. Other browser errors abort the check. */
 export async function tryDecrypt(
   keyBytes: Uint8Array,
   payload: EncryptedPayload,
 ): Promise<string | null> {
   try {
     return await aesDecrypt(keyBytes, payload);
-  } catch {
-    return null;
+  } catch (error) {
+    // Web Crypto reports AES-GCM authentication failure as OperationError.
+    if (error instanceof DOMException && error.name === 'OperationError') {
+      return null;
+    }
+    throw error;
   }
 }
 
