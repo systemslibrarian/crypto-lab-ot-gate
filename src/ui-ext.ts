@@ -512,8 +512,9 @@ export function extensionPanel(): string {
       </section>
 
       <section id="ext-comparison" class="ext-comparison" aria-labelledby="ext-compare-heading" hidden>
-        <h5 id="ext-compare-heading">Measured comparison from this run</h5>
-        <div class="table-wrapper" tabindex="0" role="region" aria-label="Measured OT extension comparison, scrollable table"><table><thead><tr><th scope="col">Measurement</th><th scope="col">Result (ms)</th></tr></thead><tbody>
+        <h5 id="ext-compare-heading">Browser measurements and projected base-OT time</h5>
+        <p class="note">Extension time starts after the base setup is ready. The base-only projection multiplies the measured time per base OT by the transfer count. These are local browser calculations with both roles on one device.</p>
+        <div class="table-wrapper" tabindex="0" role="region" aria-label="OT extension timings and projection, scrollable table"><table><thead><tr><th scope="col">Quantity</th><th scope="col">Result (ms)</th></tr></thead><tbody>
           <tr><td>Measured base-OT rate</td><td><span id="ext-measured-base-rate">—</span> per OT</td></tr>
           <tr><td>Measured extension time</td><td id="ext-measured-extension">—</td></tr>
           <tr><td>Projection from this run: N base OTs</td><td><span id="ext-projection" data-verdict="projection">—</span></td></tr>

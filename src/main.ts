@@ -43,11 +43,11 @@ function header(): string {
       <div class="cl-hero-main">
         <h1 class="cl-hero-title">OT Gate</h1>
         <p class="cl-hero-sub">1-of-2 Oblivious Transfer · Simplest OT (Chou–Orlandi) · Edwards25519</p>
-        <p class="cl-hero-desc">Run the Chou–Orlandi OT protocol end to end — watch the sender and receiver exchange curve points so the receiver unlocks exactly one of two messages while neither side learns the other's secret.</p>
+        <p class="cl-hero-desc">Run a classroom adaptation of Chou–Orlandi OT. Follow the curve-point exchange, read the chosen message, and see the UTF-8 byte lengths exposed by both ciphertexts.</p>
       </div>
       <aside class="cl-hero-why" aria-label="Why it matters">
         <span class="cl-hero-why-label">WHY IT MATTERS</span>
-        <p class="cl-hero-why-text">Oblivious transfer is complete for secure two-party computation: with it alone you can build private set intersection, secure auctions, and password checks that leak nothing. Get OT right and the whole MPC stack stands on solid ground.</p>
+        <p class="cl-hero-why-text">Oblivious transfer is a building block for secure two-party computation. An application must also define what its outputs reveal and meet the security assumptions of its full protocol.</p>
       </aside>
     </header>
   </div>`;

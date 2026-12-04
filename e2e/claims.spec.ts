@@ -688,6 +688,10 @@ test('displayed OT-extension measurements are recomputed from printed inputs', a
   await setupExtensionBase(page);
   await extendAndCheck(page);
 
+  const compare = page.locator('#ext-comparison');
+  await expect(compare).toContainText('Extension time starts after the base setup is ready');
+  await expect(compare).toContainText('base-only projection');
+  await expect(compare).toContainText('both roles on one device');
   const n = countText(await page.locator('#ext-online-count').textContent());
   const bytes = countText(await page.locator('#ext-online-bytes').textContent());
   const hashes = countText(await page.locator('#ext-hash-calls').textContent());
