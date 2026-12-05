@@ -6,6 +6,7 @@ import {
 import {
   createMessagePairs,
   maskMessages,
+  MESSAGE_BYTES,
   randomChoices,
   receiverMessage,
   receiverOutputs,
@@ -212,8 +213,9 @@ function renderMatrix(receiver: ReceiverMessageState, sender: SenderOutputState,
       <p>SHA-256(uint32 big-endian index ‖ one-byte choice ‖ 16-byte u row). The index advances across runs.</p>
       <p>Index: <code id="ext-hash-index">${receiver.firstIndex}</code> · Choice: <code id="ext-hash-choice">${receiver.choices[0]}</code></p>
       <p>u: <code id="ext-hash-u">${hex(rowAt(receiver.uRows, 0))}</code></p>
-      <p>Receiver pad: <code id="ext-hash-receiver">${hex(receiverMasks.subarray(0, 32))}</code></p>
-      <p>Sender's selected pad: <code id="ext-hash-sender">${hex(chosenPad.subarray(0, 32))}</code></p>
+      <p>Only the first ${MESSAGE_BYTES} bytes of each 32-byte digest mask the ${MESSAGE_BYTES}-byte payload.</p>
+      <p>Receiver digest: <code id="ext-hash-receiver">${hex(receiverMasks.subarray(0, 32))}</code></p>
+      <p>Sender's selected digest: <code id="ext-hash-sender">${hex(chosenPad.subarray(0, 32))}</code></p>
     </details>`}`;
 }
 
@@ -344,6 +346,8 @@ function showVerdict(selector: string, text: string, kind: 'success' | 'failure'
 async function checkRun(): Promise<void> {
   if (!pending || !baseSetup) return;
   const run = pending;
+  clearVerdicts();
+  setError('');
   const token = ++generation;
   controller = new AbortController();
   setRunning(true);
@@ -361,12 +365,13 @@ async function checkRun(): Promise<void> {
       if (token !== generation) return;
       el('#ext-correct-count').textContent = number.format(result.correctCount);
       el('#ext-wrong-count').textContent = number.format(result.wrongMessageRejectedCount);
+      const allChosenCorrect = result.correctCount === result.count;
       showVerdict(
         '#ext-verdict',
-        result.allCorrect
+        allChosenCorrect
           ? `✓ ALL ${number.format(result.count)} CHOSEN MESSAGES RECOVERED`
           : `✗ ${number.format(result.count - result.correctCount)} CHOSEN MESSAGES FAILED`,
-        result.allCorrect ? 'success' : 'failure',
+        allChosenCorrect ? 'success' : 'failure',
       );
       showVerdict(
         '#ext-wrong-verdict',
