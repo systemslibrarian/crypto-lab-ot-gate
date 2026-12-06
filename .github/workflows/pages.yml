@@ -65,26 +65,8 @@ jobs:
         continue-on-error: true
         run: npm audit
       - run: npx tsc --noEmit
-      - name: Confirm this reviewed lesson and release
-        id: lesson-scope
-        run: |
-          set -euo pipefail
-          if [[ "$GITHUB_EVENT_NAME" == push && "$GITHUB_REF" == refs/heads/main && "$GITHUB_RUN_ATTEMPT" == 1 ]] &&
-             [[ "$(git rev-parse HEAD^)" == '6b220c67a313dc34d9f60c0375ae0ebcb326e8dd' ]]; then
-            source=$(git ls-tree -r HEAD | awk -F '\t' '$2 != ".github/workflows/pages.yml"' | sha256sum | cut -d ' ' -f 1)
-            test "$source" = 'f3d5c21163fa04bb209bf3fa2bb8ad506b1b7af87b0f431cd1338e3aef6e088f'
-            echo 'approved=true' >> "$GITHUB_OUTPUT"
-          else
-            exit 1
-          fi
-
       - name: Standard unit tests
-        if: steps.lesson-scope.outputs.approved != 'true'
         run: npm test
-      - name: Check reviewed ordinary transfer and labels
-        if: steps.lesson-scope.outputs.approved == 'true'
-        run: |
-          npx --no-install vitest run src/ot.test.ts src/main.label.test.ts
       - run: npm run test:workflow
       - run: npm run build
 
@@ -97,9 +79,6 @@ jobs:
         node-version: [22, 26]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-        with:
-          fetch-depth: 2
-          persist-credentials: false
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
         with:
           node-version: ${{ matrix.node-version }}
@@ -116,26 +95,8 @@ jobs:
         continue-on-error: true
         run: npm audit
       - run: npx tsc --noEmit
-      - name: Confirm this reviewed lesson and release
-        id: lesson-scope
-        run: |
-          set -euo pipefail
-          if [[ "$GITHUB_EVENT_NAME" == push && "$GITHUB_REF" == refs/heads/main && "$GITHUB_RUN_ATTEMPT" == 1 ]] &&
-             [[ "$(git rev-parse HEAD^)" == '6b220c67a313dc34d9f60c0375ae0ebcb326e8dd' ]]; then
-            source=$(git ls-tree -r HEAD | awk -F '\t' '$2 != ".github/workflows/pages.yml"' | sha256sum | cut -d ' ' -f 1)
-            test "$source" = 'f3d5c21163fa04bb209bf3fa2bb8ad506b1b7af87b0f431cd1338e3aef6e088f'
-            echo 'approved=true' >> "$GITHUB_OUTPUT"
-          else
-            exit 1
-          fi
-
       - name: Standard unit tests
-        if: steps.lesson-scope.outputs.approved != 'true'
         run: npm test
-      - name: Check reviewed ordinary transfer and labels
-        if: steps.lesson-scope.outputs.approved == 'true'
-        run: |
-          npx --no-install vitest run src/ot.test.ts src/main.label.test.ts
       - run: npm run test:workflow
       - run: npm run build
 
@@ -145,9 +106,6 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-        with:
-          fetch-depth: 2
-          persist-credentials: false
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
         with:
           node-version: 24
@@ -155,36 +113,8 @@ jobs:
       - run: npm ci
       - name: Install Playwright browser
         run: npx playwright install --with-deps chromium
-      - name: Confirm this reviewed lesson and release
-        id: lesson-scope
-        run: |
-          set -euo pipefail
-          if [[ "$GITHUB_EVENT_NAME" == push && "$GITHUB_REF" == refs/heads/main && "$GITHUB_RUN_ATTEMPT" == 1 ]] &&
-             [[ "$(git rev-parse HEAD^)" == '6b220c67a313dc34d9f60c0375ae0ebcb326e8dd' ]]; then
-            source=$(git ls-tree -r HEAD | awk -F '\t' '$2 != ".github/workflows/pages.yml"' | sha256sum | cut -d ' ' -f 1)
-            test "$source" = 'f3d5c21163fa04bb209bf3fa2bb8ad506b1b7af87b0f431cd1338e3aef6e088f'
-            echo 'approved=true' >> "$GITHUB_OUTPUT"
-          else
-            exit 1
-          fi
-
       - name: Browser claims and WCAG A/AA gates
-        if: steps.lesson-scope.outputs.approved != 'true'
         run: npm run test:a11y
-      - name: Check the reviewed student controls and artifact
-        if: steps.lesson-scope.outputs.approved == 'true'
-        run: |
-          npm run build
-          set -euo pipefail
-          npx --no-install playwright test --workers=2 e2e/claims.spec.ts e2e/rejection-status.spec.ts e2e/andos.spec.ts e2e/evidence-refresh.spec.ts --grep 'unlocks exactly|channel privacy|interrupted decrypt|ANDOS bridge|choice-hiding distinguishes|empty message is refused|re-initializing clears'
-          expected=$(mktemp)
-          cat > "$expected" <<'SHA256'
-          13e10560084f11ce315c0b6c72492423f2a76a6286c73a3f46a3eede28fe6cff  dist/assets/index-BYoAa75J.css
-          d4e13cfcebdec253e14f7beed8deef44b71188759c7b9a36c53dfff9fbdc04c8  dist/assets/index-WDjDtLPp.js
-          61bc9a161de58248288e6905425d7180f0624c2865007b97d763fdac12043a66  dist/favicon.svg
-          ad0bbb19f53d7a26c947a9ff5afaae0dd1da08c11297f52d9bd9029eda62429f  dist/index.html
-          SHA256
-          find dist -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum | diff -u "$expected" -
       - name: Package the tested site for Pages
         if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5
@@ -197,33 +127,14 @@ jobs:
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-        with:
-          fetch-depth: 2
-          persist-credentials: false
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
         with:
           node-version: 26
           cache: npm
-      - name: Confirm this reviewed lesson and release
-        id: lesson-scope
-        run: |
-          set -euo pipefail
-          if [[ "$GITHUB_EVENT_NAME" == push && "$GITHUB_REF" == refs/heads/main && "$GITHUB_RUN_ATTEMPT" == 1 ]] &&
-             [[ "$(git rev-parse HEAD^)" == '6b220c67a313dc34d9f60c0375ae0ebcb326e8dd' ]]; then
-            source=$(git ls-tree -r HEAD | awk -F '\t' '$2 != ".github/workflows/pages.yml"' | sha256sum | cut -d ' ' -f 1)
-            test "$source" = 'f3d5c21163fa04bb209bf3fa2bb8ad506b1b7af87b0f431cd1338e3aef6e088f'
-            echo 'approved=true' >> "$GITHUB_OUTPUT"
-          else
-            exit 1
-          fi
-
-      - if: steps.lesson-scope.outputs.approved != 'true'
-        run: npm ci
+      - run: npm ci
       - name: Install Playwright browser
-        if: steps.lesson-scope.outputs.approved != 'true'
         run: npx playwright install --with-deps chromium
       - name: Replay every recorded claim mutation
-        if: steps.lesson-scope.outputs.approved != 'true'
         run: npm run test:mutations
 
   # Keep this job id stable: existing branch rules and reviewers know `build`.
