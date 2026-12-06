@@ -145,7 +145,7 @@ function sectionB(): string {
 
       <div class="subsection">
         <h3>B1. Protocol Description</h3>
-        <p>The Simplest OT uses <strong>Edwards25519</strong> prime-order subgroup for its point arithmetic. The lab uses Edwards points directly. RFC 7748 specifies the separate X25519 scalar-multiplication interface.</p>
+        <p>Chou and Orlandi describe Simplest OT over a prime-order group. This lab instantiates it with the prime-order subgroup of <strong>Edwards25519</strong> and works directly with Edwards points. RFC 7748 specifies the separate X25519 interface.</p>
 
         <div class="term-key" role="note" aria-label="Terms used in this section">
           <p class="term-key-head">First, four terms this protocol leans on:</p>
@@ -360,15 +360,14 @@ function sectionC(): string {
 
       <div class="subsection">
         <h3>C3. What Breaks if Diffie-Hellman Is Broken</h3>
-        <p>Chou-Orlandi rest on the <strong>computational</strong> Diffie-Hellman
-           assumption (in the random oracle model), and it protects the
-           <em>sender</em>, not the receiver. If CDH on Edwards25519 falls — a quantum
-           computer running Shor's algorithm breaks it outright, along with discrete
-           log — a receiver could compute the one point it is missing, a²G, and from
-           it derive <em>both</em> k<sub>0</sub> and k<sub>1</sub>, opening both
-           messages. The choice bit stays hidden either way: that half of the
-           protocol never depended on an assumption. OT protocols based on elliptic
-           curves are <strong>not post-quantum secure</strong>.</p>
+        <p>The reference protocol’s sender-security argument uses the
+           <strong>computational Diffie–Hellman</strong> assumption in the random-oracle
+           model. Losing that assumption threatens the confidentiality of the sender’s
+           messages. With a sender point in the prime-order subgroup and a fresh uniform
+           receiver scalar, both choices give the same distribution for the point the
+           receiver sends. This argument covers that protocol message. The surrounding
+           implementation still needs input validation and side-channel review.
+           This Edwards25519 adaptation is classical.</p>
         <p class="warning-note">Post-quantum OT exists under lattice-based (LWE) or
            code-based assumptions, but it is not yet standardized and involves
            significantly larger parameters.</p>
