@@ -208,6 +208,23 @@ test('nothing labelled "never transmitted" reaches the other side', async ({ pag
   expect(B.startsWith(quoted![1])).toBe(true);
 });
 
+test('the walkthrough distinguishes the private choice from the transmitted point', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 850 });
+  for (const b of [0, 1] as const) {
+    await page.goto('.');
+    await runProtocol(page, b);
+    await expect(page.locator('#demo-role-boundary')).toContainText('key-match colors are learner annotations');
+    await expect(page.locator('#receiver-private-choice')).toContainText(`private choice: b = ${b}`);
+    await expect(page.locator('#receiver-output').getByRole('button', {
+      name: 'Copy B (sent to sender) value', exact: true,
+    })).toBeVisible();
+    const sentPoint = page.locator('#demo-channel .channel-msg').nth(1);
+    await expect(sentPoint.locator('.direction')).toHaveText('B → Sender');
+    await expect(sentPoint).not.toContainText(/choice|b\s*=/i);
+  }
+  await scan(page, 'receiver choice and transmitted point');
+});
+
 test('the privacy audit does not downgrade the choice-hiding claim the page makes elsewhere', async ({
   page,
 }) => {
@@ -392,7 +409,7 @@ test('every copy button names its own block in plain words, with no markup', asy
     'Copy E0 (encrypted M0) value',
     'Copy E1 (encrypted M1) value',
     'Copy r — receiver private scalar (never transmitted) value',
-    'Copy B (sent to sender) — choice b=0 value',
+    'Copy B (sent to sender) value',
     "Copy k₀ kb = H(r·A) — matches the sender's k0 (same green chip) value",
   ]);
   // No accessible name may carry markup: that is what the deleted strip was for.

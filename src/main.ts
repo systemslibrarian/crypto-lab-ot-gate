@@ -232,6 +232,8 @@ function sectionB(): string {
 
         <p id="demo-error" class="demo-error" role="alert" hidden></p>
 
+        <p id="demo-role-boundary" class="note">This walkthrough shows both roles to you. The receiver keeps its choice bit private and sends only B to the sender. The key-match colors are learner annotations that use both roles’ values.</p>
+
         <div class="ot-demo">
           <!-- Sender panel -->
           <div class="demo-sender">
@@ -798,9 +800,10 @@ async function onReceiverChoose(): Promise<void> {
     const receiver = receiverChoose(currentSender.ABytes, b);
     // Display receiver output
     $('#receiver-output').innerHTML =
+      `<p class="note" id="receiver-private-choice">Receiver’s private choice: b = ${b}. The channel carries B.</p>` +
       hexBlock('r — receiver private scalar (never transmitted)', bigintToHex(receiver.r), {
         private: true,
-      }) + hexBlock(`B (sent to sender) — choice b=${b}`, receiver.BHex);
+      }) + hexBlock('B (sent to sender)', receiver.BHex);
 
     await delay(250);
     addChannelMsg('B → Sender', receiver.BHex);
