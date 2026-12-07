@@ -82,9 +82,7 @@ against the real protocol code in `src/ot.ts`:
   recomputed independently from public transcript values plus the sender scalar.
 - **Receiver-choice privacy conditions:** B(b=0) and B(b=1) are both valid, distinct curve
   points and the sender's encryption never branches on b.
-- **DDH visualizer:** produces three distinct valid curve points and an unbiased
-  CSPRNG-selected index; the 1000× auto-simulation's random strategy is verified
-  to land near the 1-in-3 baseline over real challenges (never a trivial 0 or 1).
+- **Choice-hiding visualizer:** samples three valid curve points independently, so values can repeat. The quiz scores which slot used the shifted rule. The slot is selected by the CSPRNG and independent guesses have a one-in-three expected hit rate.
 - **Key reconciliation:** the receiver's `r·A` and the sender's `a·B` /
   `a·(B−A)` are asserted byte-identical (the point both parties reach), the
   reconciled key equals the receiver's actual protocol key, and the unchosen key

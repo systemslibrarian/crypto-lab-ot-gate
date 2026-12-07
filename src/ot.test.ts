@@ -205,12 +205,11 @@ describe('key-derivation identity (why OT works)', () => {
   });
 });
 
-describe('DDH visualizer', () => {
-  it('produces 3 distinct valid curve points with a b1Index that names the DH point', () => {
+describe('choice-hiding visualizer', () => {
+  it('produces three valid curve points and a slot for the shifted sample', () => {
     for (let i = 0; i < 20; i += 1) {
       const { points, b1Index, AHex } = generateDDHPoints();
       expect(points).toHaveLength(3);
-      expect(new Set(points).size).toBe(3);
       expect(b1Index).toBeGreaterThanOrEqual(0);
       expect(b1Index).toBeLessThan(3);
       for (const p of points) {
@@ -221,6 +220,27 @@ describe('DDH visualizer', () => {
       const flagged = Point.fromHex(points[b1Index]);
       expect(() => flagged.subtract(APoint)).not.toThrow();
     }
+  });
+
+  it('scores the shifted slot even when all three sampled points agree', () => {
+    const scalars = [1n, 2n, 2n, 1n].map(scalarBytes);
+    const randomValues = globalThis.crypto.getRandomValues.bind(globalThis.crypto);
+    vi.spyOn(globalThis.crypto, 'getRandomValues').mockImplementation(((array: Uint8Array | Uint32Array) => {
+      if (array instanceof Uint32Array) {
+        array[0] = 1;
+      } else if (array instanceof Uint8Array && array.length === 32) {
+        const sample = scalars.shift();
+        if (!sample) throw new Error('unexpected visualizer scalar sample');
+        array.set(sample);
+      } else {
+        return randomValues(array);
+      }
+      return array;
+    }) as typeof globalThis.crypto.getRandomValues);
+    const { points, b1Index } = generateDDHPoints();
+    expect(points).toEqual(Array(3).fill(G.multiply(2n).toHex()));
+    expect(b1Index).toBe(1);
+    expect(scalars).toHaveLength(0);
   });
 
   it('b1Index takes every value over many draws (CSPRNG shuffle is unbiased-ish)', () => {

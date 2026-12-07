@@ -443,6 +443,7 @@ test('the choice-hiding match scoreboard is the sum of its own rounds', async ({
   test.slow();
   await page.goto('.');
 
+  await expect(page.locator('#section-c')).toContainText('Equal point values can appear in different slots');
   await expect(page.locator('#ddh-round')).toHaveText('0');
   await expect(page.locator('#ddh-hits')).toHaveText('0');
   await expect(page.locator('#ddh-acc')).toHaveText('—');
@@ -456,6 +457,7 @@ test('the choice-hiding match scoreboard is the sum of its own rounds', async ({
     await expect(page.locator('#ddh-results .ddh-point.is-b1')).toHaveCount(0);
     await expect(page.locator('#btn-ddh')).toBeDisabled();
     await expect(page.locator('.ddh-prompt')).toContainText(`Round ${round}`);
+    await expect(page.locator('.ddh-prompt')).toContainText('which slot used');
 
     await page.locator('#ddh-results .ddh-point').first().click();
 
