@@ -225,7 +225,7 @@ describe('choice-hiding visualizer', () => {
   it('scores the shifted slot even when all three sampled points agree', () => {
     const scalars = [1n, 2n, 2n, 1n].map(scalarBytes);
     const randomValues = globalThis.crypto.getRandomValues.bind(globalThis.crypto);
-    vi.spyOn(globalThis.crypto, 'getRandomValues').mockImplementation(((array: Uint8Array | Uint32Array) => {
+    vi.spyOn(globalThis.crypto, 'getRandomValues').mockImplementation(((array: Uint8Array<ArrayBuffer> | Uint32Array<ArrayBuffer>) => {
       if (array instanceof Uint32Array) {
         array[0] = 1;
       } else if (array instanceof Uint8Array && array.length === 32) {
