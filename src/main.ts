@@ -1020,6 +1020,7 @@ function resetDDHMatch(): void {
   ($('#btn-ddh') as HTMLButtonElement).disabled = false;
   $('#btn-ddh-reset').hidden = true;
   announce('Match reset. Deal a round to start again.');
+  $('#btn-ddh').focus();
 }
 
 function onDDHGenerate(): void {
@@ -1051,6 +1052,7 @@ function onDDHGenerate(): void {
         .join('')}
     </div>
     <div id="ddh-feedback" class="ddh-feedback" role="status" aria-live="polite"></div>`;
+  out.querySelector<HTMLButtonElement>('.ddh-point')?.focus();
 }
 
 function onDDHGuess(idx: number): void {
@@ -1099,6 +1101,7 @@ function onDDHGuess(idx: number): void {
   announce(
     `${correct ? 'Correct' : 'Wrong'}. ${matchDone ? 'Match complete' : `Running score`}: ${ddhHits} of ${ddhRound}, ${pct} percent, versus a 33 percent baseline.`,
   );
+  $(matchDone ? '#btn-ddh-reset' : '#btn-ddh').focus();
 }
 
 // Deal 1,000 rounds and measure the hit rate of independent random guesses.
