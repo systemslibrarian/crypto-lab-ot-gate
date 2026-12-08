@@ -194,8 +194,8 @@ function sectionB(): string {
               B−A&nbsp;=&nbsp;(A+rG)−A&nbsp;=&nbsp;rG, then multiplies by a to get
               a·(B−A)&nbsp;=&nbsp;<strong>arG</strong> — the very same shared point the
               receiver reaches via r·A. So k<sub>1</sub>&nbsp;=&nbsp;H(arG) matches and
-              M<sub>1</sub> unlocks. ✅ The subtraction is what quietly selects
-              <em>which</em> of the sender's two keys the receiver can reach.</li>
+              M<sub>1</sub> unlocks. ✅ The subtraction determines which of the sender's two keys
+              matches the receiver's derived key.</li>
           <li><strong>Why the sender stays blind:</strong> B&nbsp;=&nbsp;rG (b=0) and
               B&nbsp;=&nbsp;A+rG (b=1) are ${gloss('perfectly indistinguishable', 'A fresh uniform r makes each choice produce the same point distribution. The point gives the sender no additional evidence about the choice. For a choice drawn uniformly from n options, the best guess based on this point succeeds with probability 1/n (Chou–Orlandi, Lemma 1).')}
               — no computational assumption required, so long as A really is a
@@ -203,8 +203,8 @@ function sectionB(): string {
               Try to break it yourself in the game below (Section&nbsp;C2).</li>
         </ul>
 
-        <p class="note"><strong>Simplification in this demo.</strong> Keys here are
-           H(a·B) and H(r·A) — the shared point alone. Chou-Orlandi instead salt the
+        <p class="note"><strong>Simplification in this demo.</strong> The sender hashes a·B for k<sub>0</sub> and a·(B−A) for k<sub>1</sub>.
+           The receiver hashes r·A. Each key uses only its corresponding point. Chou-Orlandi instead salt the
            hash with the transcript: H is typed
            (G&nbsp;×&nbsp;G)&nbsp;×&nbsp;G&nbsp;→&nbsp;{0,1}<sup>κ</sup>, and both sides
            feed it the public keys, so k<sub>j</sub>&nbsp;=&nbsp;H<sub>(A,B)</sub>(a·B&nbsp;−&nbsp;j·aA)
@@ -627,7 +627,7 @@ function renderReconcile(rec: ReturnType<typeof reconcileKeys>): void {
       <div class="reconcile-key key-bad">
         ${chip('k' + (rec.b === 0 ? '₁' : '₀'), 'key-nomatch')}
         <span class="reconcile-frag" aria-hidden="true">${frag(rec.otherKeyHex)}</span>
-        <span class="reconcile-note">— the sender's OTHER key. Lands on a different point, so the receiver can't reach it. That's what keeps M<sub>${rec.b === 0 ? 1 : 0}</sub> hidden.</span>
+        <span class="reconcile-note">— the sender's OTHER key. The demonstrated receiver derives only the chosen key. Different points alone do not establish secrecy. See the <a href="#privacy-audit">Privacy Audit</a> for the assumptions behind access to the unchosen plaintext.</span>
       </div>
     </div>`;
 

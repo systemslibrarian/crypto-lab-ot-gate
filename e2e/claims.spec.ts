@@ -159,11 +159,15 @@ test('the two independent routes to the shared point land on the same point', as
   const kb = await hexByLabel(page.locator('#receiver-output'), /kb = H\(r·A\)/);
   const k0 = await hexByLabel(page.locator('#sender-output'), /k0 = H\(a·B\)/);
   await expect(panel.locator('.key-ok .reconcile-frag')).toHaveText(frag(kb));
-  // ...and the other key, the one the receiver can never reach, is the other one.
+  // The panel shows the other sender key and limits what this comparison establishes.
   await expect(panel.locator('.key-bad .reconcile-frag')).toHaveText(frag(k0));
   expect(frag(kb)).not.toBe(frag(k0));
   await expect(panel.locator('.key-ok')).toContainText("Receiver's k");
   await expect(panel.locator('.key-bad')).toContainText("the sender's OTHER key");
+  await expect(panel.locator('.key-bad')).toContainText('The demonstrated receiver derives only the chosen key.');
+  await expect(panel.locator('.key-bad')).toContainText('Different points alone do not establish secrecy.');
+  await expect(panel.locator('.key-bad').getByRole('link', { name: 'Privacy Audit' })).toHaveAttribute('href', '#privacy-audit');
+  await scan(page, 'key reconciliation with privacy-scope link');
 });
 
 test('nothing labelled "never transmitted" reaches the other side', async ({ page }) => {
