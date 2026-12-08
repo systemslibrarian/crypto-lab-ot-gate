@@ -1,6 +1,15 @@
 import { expect, test } from '@playwright/test';
 import { scan } from './gate';
 
+test('choice privacy distinguishes evidence from the uniform guessing baseline', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 850 });
+  await page.goto('./#section-b');
+  const section = page.locator('#section-b');
+  await expect(section).toContainText('The point gives the sender no additional evidence about the choice.');
+  await expect(section).toContainText('For a choice drawn uniformly from n options');
+  await expect(section.locator('.audit-answer').first()).toContainText('A sender with prior information about the choice can still use that information.');
+});
+
 test('choice-hiding match keeps the next action reachable by keyboard', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 850 });
   await page.goto('./#section-c');

@@ -197,7 +197,7 @@ function sectionB(): string {
               M<sub>1</sub> unlocks. ✅ The subtraction is what quietly selects
               <em>which</em> of the sender's two keys the receiver can reach.</li>
           <li><strong>Why the sender stays blind:</strong> B&nbsp;=&nbsp;rG (b=0) and
-              B&nbsp;=&nbsp;A+rG (b=1) are ${gloss('perfectly indistinguishable', 'r is a fresh uniform scalar, so rG and A+rG are both uniform over the group — the distributions are identical, not merely hard to tell apart. Chou-Orlandi prove that even a computationally unbounded sender guesses the choice with probability only 1/n (Lemma 1).')}
+              B&nbsp;=&nbsp;A+rG (b=1) are ${gloss('perfectly indistinguishable', 'A fresh uniform r makes each choice produce the same point distribution. The point gives the sender no additional evidence about the choice. For a choice drawn uniformly from n options, the best guess based on this point succeeds with probability 1/n (Chou–Orlandi, Lemma 1).')}
               — no computational assumption required, so long as A really is a
               prime-order point (see the subgroup caveat in the README).
               Try to break it yourself in the game below (Section&nbsp;C2).</li>
@@ -290,7 +290,7 @@ function sectionB(): string {
                  The receiver's side is the half that rests on an assumption. -->
             <div class="audit-box">
               <div class="audit-question">Choice privacy in the subgroup model:</div>
-              <div class="audit-answer">For a sender point in the prime-order subgroup and an independent uniform <em>r</em>, B&nbsp;=&nbsp;rG and B&nbsp;=&nbsp;A+rG are <strong>perfectly indistinguishable</strong> — identical distributions, not merely hard to tell apart — so no amount of computing power helps.</div>
+              <div class="audit-answer">For a sender point in the prime-order subgroup and an independent uniform <em>r</em>, B&nbsp;=&nbsp;rG and B&nbsp;=&nbsp;A+rG are <strong>perfectly indistinguishable</strong>: either choice gives exactly the same point distribution. A sender with prior information about the choice can still use that information.</div>
             </div>
             <div class="audit-box">
               <div class="audit-question">Unchosen-message privacy in the model:</div>
