@@ -18,7 +18,7 @@ SHA-256 pad (the page uses 16 bytes).
 
 [Section E](https://systemslibrarian.github.io/crypto-lab-ot-gate/#andos) links this two-message private-choice experiment to Brassard, Crépeau and Robert’s [All-or-Nothing Disclosure of Secrets](https://doi.org/10.1007/3-540-47721-7_17) (CRYPTO ’86; proceedings 1987). The historical goal is private selection of one of a sender’s secrets while protecting the others. It is distinct from an all-or-nothing transform and from mutual fair exchange.
 
-Choose one of two fictional archive capsules. The existing `runFullOT` computes fresh Edwards25519 values and AES-GCM ciphertexts; the selected message decrypts and the receiver’s key is also tried against the unselected ciphertext. The UI permits one selection per teaching session, with explicit reset. Reset creates a fresh transfer and can reveal another message; this is not an enforced payment or lifetime-access policy.
+Choose one of two fictional archive capsules. The existing `runFullOT` computes fresh Edwards25519 values and AES-GCM ciphertexts; the panel checks that the decrypted plaintext matches the selected capsule and tries the receiver’s key against the unselected ciphertext. The UI permits one selection per teaching session, with explicit reset. Reset creates a fresh transfer and can reveal another message; this is not an enforced payment or lifetime-access policy.
 
 This extension does not implement the original ANDOS construction or general 1-out-of-n OT. It retains the existing simplified KDF and validation limits below. Authentication rejection under one supplied key is an execution check, not a proof against all adversaries. Both parties and all secrets remain observable to the local simulator.
 
