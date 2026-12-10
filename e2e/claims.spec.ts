@@ -715,6 +715,11 @@ test('displayed OT-extension measurements are recomputed from printed inputs', a
   await setupExtensionBase(page);
   await extendAndCheck(page);
 
+  const roles = page.locator('.ext-lead');
+  await expect(roles).toContainText('one AES-CTR column per key (256 columns)');
+  await expect(roles).toContainText('one selected key per base OT and expands 128 columns');
+  await expect(roles).toContainText('the receiver derives its chosen pad');
+
   const compare = page.locator('#ext-comparison');
   await expect(compare).toContainText('Extension time starts after the base setup is ready');
   await expect(compare).toContainText('base-only projection');

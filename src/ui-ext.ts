@@ -460,7 +460,7 @@ export function extensionPanel(): string {
     <div id="ot-extension" class="ext-lab" role="region" aria-labelledby="ext-heading">
       <div class="ext-lead">
         <h4 id="ext-heading">Run the extension: 128 curve OTs → N symmetric-key OTs</h4>
-        <p>Do the expensive public-key work once. Then expand two AES columns per base key, turn columns into transfer rows, and hash each row into the two pads. The roles reverse: the extension <strong>sender</strong> holds the base-OT choices <em>r</em>, while the extension <strong>receiver</strong> holds both keys.</p>
+        <p>The roles reverse during base OT. The extension <strong>receiver</strong> holds both keys from each base OT and expands one AES-CTR column per key (256 columns). The extension <strong>sender</strong> holds one selected key per base OT and expands 128 columns. After transposing columns into transfer rows, the sender derives two pads per transfer and the receiver derives its chosen pad.</p>
         <p class="note">Both parties run in this one browser tab, so the page can see every secret. This is the book's semi-honest (honest-but-curious) construction, not a production boundary.</p>
       </div>
 
