@@ -11,6 +11,7 @@ export function setupAndos(): void {
   const reset = document.querySelector<HTMLButtonElement>('#andos-reset')!;
   const status = document.getElementById('andos-result')!;
   const points = document.getElementById('andos-transcript')!;
+  status.tabIndex = -1;
   let busy = false;
   let used = false;
 
@@ -21,9 +22,11 @@ export function setupAndos(): void {
 
   async function choose(choice: 0 | 1): Promise<void> {
     if (busy || used) return;
+    const selected = choice === 0 ? north : south;
     busy = true;
-    updateControls();
     status.textContent = 'Computing a fresh transfer and checking both ciphertexts…';
+    if (document.activeElement === selected) status.focus();
+    updateControls();
     try {
       const result = await runFullOT(capsules[0], capsules[1], choice);
       used = true;
@@ -47,6 +50,7 @@ export function setupAndos(): void {
     } finally {
       busy = false;
       updateControls();
+      if (document.activeElement === status) (used ? reset : selected).focus();
     }
   }
 
@@ -54,10 +58,12 @@ export function setupAndos(): void {
   south.onclick = () => void choose(1);
   reset.onclick = () => {
     if (busy) return;
+    const resetHadFocus = document.activeElement === reset;
     used = false;
     status.textContent = 'New teaching session. Choose one capsule; a fresh transfer can disclose another message.';
     points.textContent = 'No exchange yet.';
     updateControls();
+    if (resetHadFocus) north.focus();
   };
   updateControls();
 }

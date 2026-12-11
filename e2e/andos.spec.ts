@@ -37,3 +37,53 @@ test('ANDOS withholds a success result when the selected plaintext does not matc
  await expect(status).toContainText('South archive: fictional access phrase AMBER-42');
  await expect(status).toContainText('authentication rejected');
 });
+
+test('ANDOS moves keyboard focus through choice, result, and reset', async ({ page }) => {
+  await page.goto('./#andos');
+  const north = page.locator('#andos-zero');
+  const south = page.locator('#andos-one');
+  const reset = page.locator('#andos-reset');
+  const status = page.locator('#andos-result');
+
+  await north.focus();
+  await page.keyboard.press('Enter');
+  await expect(status).toContainText('CEDAR-17');
+  await expect(reset).toBeFocused();
+
+  await page.keyboard.press('Enter');
+  await expect(north).toBeFocused();
+  await expect(page.locator('#andos-transcript')).toHaveText('No exchange yet.');
+  await expect(status).toContainText('New teaching session');
+
+  await page.keyboard.press('Tab');
+  await expect(south).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(status).toContainText('AMBER-42');
+  await expect(reset).toBeFocused();
+});
+
+test('ANDOS leaves focus alone after a learner tabs away during a transfer', async ({ page }) => {
+  await page.goto('./#andos');
+  await page.evaluate(() => {
+    const encrypt = crypto.subtle.encrypt.bind(crypto.subtle);
+    crypto.subtle.encrypt = async (...args) => {
+      crypto.subtle.encrypt = encrypt;
+      await new Promise<void>((resolve) => {
+        document.addEventListener('continue-classroom-transfer', () => resolve(), { once: true });
+      });
+      return encrypt(...args);
+    };
+  });
+  const status = page.locator('#andos-result');
+  const inspect = page.locator('#andos summary');
+  await page.locator('#andos-zero').focus();
+  await page.keyboard.press('Enter');
+  await expect(status).toBeFocused();
+  await expect(status).toContainText('Computing a fresh transfer');
+  await page.keyboard.press('Tab');
+  await expect(inspect).toBeFocused();
+
+  await page.evaluate(() => document.dispatchEvent(new Event('continue-classroom-transfer')));
+  await expect(status).toContainText('CEDAR-17');
+  await expect(inspect).toBeFocused();
+});
