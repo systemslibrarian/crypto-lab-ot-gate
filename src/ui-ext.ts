@@ -227,7 +227,7 @@ function renderMatrix(receiver: ReceiverMessageState, sender: SenderOutputState,
       <table class="ext-matrix-table"><thead><tr><th scope="col">row</th>${heads}</tr></thead><tbody>${rows}</tbody></table>
     </div>
     ${brokenMode ? '' : `<details class="ext-hash-work"><summary>Inspect the first transfer's hash</summary>
-      <p>SHA-256(uint32 big-endian index ‖ one-byte choice ‖ 16-byte u row). The index advances across runs.</p>
+      <p>SHA-256(uint32 big-endian index ‖ one-byte choice ‖ 16-byte u row). The index belongs to the current base-OT setup.</p>
       <p>Index: <code id="ext-hash-index">${receiver.firstIndex}</code> · Choice: <code id="ext-hash-choice">${receiver.choices[0]}</code></p>
       <p>u: <code id="ext-hash-u">${hex(rowAt(receiver.uRows, 0))}</code></p>
       <p>Only the first ${MESSAGE_BYTES} bytes of each 32-byte digest mask the ${MESSAGE_BYTES}-byte payload.</p>
@@ -518,8 +518,9 @@ export function extensionPanel(): string {
           <div><dt>Measured online time (ms)</dt><dd id="ext-online-ms">—</dd></div>
           <div><dt>Receiver correction bytes</dt><dd id="ext-online-bytes">—</dd></div>
           <div><dt>Protocol hash calls</dt><dd id="ext-hash-calls">—</dd></div>
-          <div><dt>Fresh transfer indices</dt><dd id="ext-index-range">—</dd></div>
+          <div><dt>Transfer indices in this base setup</dt><dd id="ext-index-range">—</dd></div>
         </dl>
+        <p class="note" id="ext-index-scope">A fresh base setup starts at index 1. Each later batch using that setup starts at the next AES block boundary. A 1,000-transfer run starting at 1 ends at 1,000, and the next batch starts at 1,025. Those 24 skipped positions are unused padding.</p>
         <p class="note">This counter covers the correction rows sent by the receiver. Each transfer uses a 16-byte correction row and two 16-byte masked sender payloads (48 bytes total before framing or base OT).</p>
         <div id="ext-matrix" class="ext-matrix"><p class="ext-placeholder">Run the extension to draw the first 16 rows and columns.</p></div>
       </section>

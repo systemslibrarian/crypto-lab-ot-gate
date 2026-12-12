@@ -798,6 +798,8 @@ test('fresh base setup retires the prior extension verdict by name', async ({ pa
     timeout: 30_000,
   });
   await expect(page.locator('#ext-base-count')).toHaveText('128');
+  await extendAndCheck(page);
+  await expect(page.locator('#ext-index-range')).toHaveText('1–1,000');
 });
 
 test('cancelling a 100,000-transfer run clears partial counters and leaves no stale success', async ({
@@ -820,10 +822,12 @@ test('repeated extension runs use new PRF positions under the same base setup', 
   const secret = await page.locator('#ext-sender-r').getAttribute('data-bits');
   await extendAndCheck(page);
   const firstIndex = Number(await page.locator('#ext-index-range').getAttribute('data-first-index'));
+  expect(firstIndex).toBe(1);
   const firstMatrix = await page.locator('.ext-matrix-cell').allTextContents();
   await extendAndCheck(page);
   const nextIndex = Number(await page.locator('#ext-index-range').getAttribute('data-first-index'));
-  expect(nextIndex).toBeGreaterThan(firstIndex + 999);
+  expect(nextIndex).toBe(firstIndex + Math.ceil(1000 / 128) * 128);
+  await expect(page.locator('#ext-index-scope')).toContainText('Those 24 skipped positions are unused padding.');
   expect(await page.locator('#ext-sender-r').getAttribute('data-bits')).toBe(secret);
   const nextMatrix = await page.locator('.ext-matrix-cell').allTextContents();
   // Extract only the public p bit. Keeping choices and base keys unchanged
