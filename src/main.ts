@@ -288,12 +288,8 @@ function sectionB(): string {
           <h3>Privacy Audit</h3>
           <div id="sender-sees" class="note" style="margin-bottom:0.75rem"></div>
           <div class="audit-grid">
-            <!-- The two halves are NOT symmetric, and this panel used to flatten
-                 them: it called choice hiding "computationally indistinguishable",
-                 contradicting B1, C2 and C3 on this same page, which all say it
-                 holds unconditionally. r is uniform, so rG and A+rG are the same
-                 distribution — there is nothing for computing power to attack.
-                 The receiver's side is the half that rests on an assumption. -->
+            <!-- The subgroup translation argument concerns the transmitted receiver point.
+                 Unchosen-message privacy depends on the cryptographic assumptions. -->
             <div class="audit-box">
               <div class="audit-question">Choice privacy in the subgroup model:</div>
               <div class="audit-answer">For a sender point in the prime-order subgroup and an independent uniform <em>r</em>, B&nbsp;=&nbsp;rG and B&nbsp;=&nbsp;A+rG are <strong>perfectly indistinguishable</strong>: either choice gives exactly the same point distribution. A sender with prior information about the choice can still use that information.</div>
@@ -336,7 +332,7 @@ function sectionC(): string {
            one-in-three hit rate, and a short match can finish above or below it by chance.
            For an A in the prime-order subgroup, adding A permutes the subgroup.
            That gives r·G and A&nbsp;+&nbsp;r·G identical distributions. Under these
-           conditions, the receiver's choice is hidden from the sender unconditionally.</p>
+           conditions, the received point alone reveals no information about the choice.</p>
 
         <!-- Running tally across the 10-round match -->
         <div class="ddh-scoreboard" role="group" aria-label="Choice-hiding match scoreboard">
@@ -377,9 +373,11 @@ function sectionC(): string {
            receiver scalar, both choices give the same distribution for the point the
            receiver sends. This argument covers that protocol message. The surrounding
            implementation still needs group validation, authenticated encryption with a
-           unique IV under each key, and side-channel review. X25519 all-zero checks are
-           interface-specific; this Edwards construction instead validates its own point
-           and subgroup boundary.
+           unique IV under each key, and side-channel review. The ordinary transfer uses
+           locally generated subgroup points. Its point decoder checks the encoding and
+           curve membership. The ordinary transfer does not perform a separate subgroup
+           membership check or reject the identity. A real protocol needs checks
+           appropriate to its group and interface. X25519 is a separate interface.
            This Edwards25519 adaptation is classical.</p>
         <p class="warning-note">Post-quantum OT exists under lattice-based (LWE) or
            code-based assumptions, but it is not yet standardized and involves

@@ -232,25 +232,27 @@ test('the walkthrough distinguishes the private choice from the transmitted poin
 test('the privacy audit does not downgrade the choice-hiding claim the page makes elsewhere', async ({
   page,
 }) => {
-  // B1, C2 and C3 all say the choice bit is hidden *unconditionally* — r is
-  // uniform, so rG and A+rG are identically distributed. The audit box must not
-  // contradict that by calling it merely computational.
+  // Under the subgroup assumptions, the point distributions are identical.
+  // Keep this claim separate from implementation checks.
   await page.goto('.');
   await runProtocol(page, 0);
 
   const audit = await page.locator('#privacy-audit').innerText();
   expect(audit).toContain("Choice privacy in the subgroup model:");
-  expect(audit, 'choice hiding is unconditional, not computational').not.toMatch(
+  expect(audit, 'the subgroup point distributions are identical').not.toMatch(
     /computationally indistinguishable/i,
   );
-  expect(audit).toMatch(/perfectly indistinguishable|identical distributions|unconditional/i);
+  expect(audit).toMatch(/perfectly indistinguishable|identical distributions/i);
 
   // The asymmetry must survive: the receiver's side IS the computational half.
   expect(audit).toMatch(/CDH|computational Diffie-Hellman/i);
 
   // And the page's other statements of it are still there to agree with.
   await expect(page.locator('#section-b')).toContainText('perfectly indistinguishable');
-  await expect(page.locator('#section-c')).toContainText('hidden from the sender unconditionally');
+  const proof = page.locator('#section-c');
+  await expect(proof).toContainText('the received point alone reveals no information about the choice');
+  await expect(proof).toContainText('Its point decoder checks the encoding and curve membership');
+  await expect(proof).toContainText('does not perform a separate subgroup membership check or reject the identity');
 });
 
 for (const choice of [0, 1] as const) {
