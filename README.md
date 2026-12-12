@@ -141,6 +141,12 @@ tests, browser/startup failures, signals and runner errors are rejected. Node
 regression fixtures exercise those rejections; any nonzero exit alone is
 insufficient.
 
+The December 2026 Challenge rollout's clean local gate contains 60 Vitest
+tests, 6 mutation-report rejection tests, 8 workflow-policy tests, 4 native
+Python-kit tests, and 54 production-browser tests. The Challenge's 11
+win-critical source mutations and the pre-existing extension's 10 source
+mutations are also required to be killed and restored.
+
 ## How to Run Locally
 
 ```bash
