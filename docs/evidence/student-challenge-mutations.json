@@ -1,0 +1,350 @@
+{
+  "schema": 1,
+  "generatedUtc": "2026-12-12T12:34:51.055Z",
+  "baselineCommit": "acdeb40b07c6cd30f1bd8344dcdfd3e465544009",
+  "source": "src/challenge/ot-game.ts",
+  "baseline": {
+    "command": "npm run build",
+    "status": 0,
+    "output": "\n> crypto-lab-ot-gate@0.0.0 build\n> tsc --noEmit && vite build\n\nvite v8.3.4 building client environment for production...\ntransforming...\n✓ 55 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/pyodide/pyodide-lock.json       0.11 kB │ gzip:     0.11 kB\ndist/index.html                      6.45 kB │ gzip:     2.66 kB\ndist/ot-gate-python-kit.zip         17.65 kB\ndist/pyodide/pyodide.mjs            17.72 kB\ndist/pyodide/pyodide.asm.mjs     1,250.25 kB\ndist/pyodide/python_stdlib.zip   2,545.55 kB\ndist/pyodide/pyodide.asm.wasm    9,597.89 kB │ gzip: 3,613.49 kB\ndist/assets/index-Dk8fK2vV.css      51.27 kB │ gzip:     9.71 kB\ndist/assets/runtime-Duse52ex.js     26.33 kB │ gzip:     9.42 kB │ map:  34.44 kB\ndist/assets/index-D2g1u9NO.js      193.41 kB │ gzip:    65.06 kB │ map: 638.08 kB\n\n✓ built in 172ms\n",
+    "entry": "index-D2g1u9NO.js",
+    "sha256": "1a696a83e527fff9bdd25e2155f48ec4d3a9b1b4db7d2799b4a7da0400534093",
+    "test": {
+      "command": "/Users/gmcas/repos/crypto-lab-ot-gate/node_modules/.bin/vitest run src/challenge/ot-game.test.ts -t OT Gate Challenge contract --reporter=dot",
+      "status": 0,
+      "output": "\n RUN  v5.0.4 /Users/gmcas/repos/crypto-lab-ot-gate\n\n········\n\n Test Files  1 passed (1)\n      Tests  8 passed (8)\n   Start at  07:34:51\n   Duration  101ms (tests 58%, import 28%, transform 10%, worker 4%)\n\n"
+    }
+  },
+  "mutations": [
+    {
+      "id": "accept-unknown-mode",
+      "from": "  if (mode !== 'honest' && mode !== 'malicious-sender') throw new TypeError('Unknown OT Challenge mode.');",
+      "to": "  if (mode !== 'honest' && mode !== 'malicious-sender' && false) throw new TypeError('Unknown OT Challenge mode.');",
+      "owner": "validates construction modes and hidden choice bits",
+      "mutatedBuild": {
+        "command": "npm run build",
+        "status": 0,
+        "output": "\n> crypto-lab-ot-gate@0.0.0 build\n> tsc --noEmit && vite build\n\nvite v8.3.4 building client environment for production...\ntransforming...\n✓ 55 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/pyodide/pyodide-lock.json       0.11 kB │ gzip:     0.11 kB\ndist/index.html                      6.45 kB │ gzip:     2.66 kB\ndist/ot-gate-python-kit.zip         17.65 kB\ndist/pyodide/pyodide.mjs            17.72 kB\ndist/pyodide/pyodide.asm.mjs     1,250.25 kB\ndist/pyodide/python_stdlib.zip   2,545.55 kB\ndist/pyodide/pyodide.asm.wasm    9,597.89 kB │ gzip: 3,613.49 kB\ndist/assets/index-Dk8fK2vV.css      51.27 kB │ gzip:     9.71 kB\ndist/assets/runtime-CU7rMnRs.js     26.33 kB │ gzip:     9.42 kB │ map:  34.44 kB\ndist/assets/index-qi-glr2V.js      193.32 kB │ gzip:    65.03 kB │ map: 638.04 kB\n\n✓ built in 145ms\n",
+        "entry": "index-qi-glr2V.js",
+        "sha256": "a78bdc48f58bc31e27431e249dff867b4b7da6da1debfb142fec61b2e861a2c8"
+      },
+      "test": {
+        "command": "/Users/gmcas/repos/crypto-lab-ot-gate/node_modules/.bin/vitest run src/challenge/ot-game.test.ts -t validates construction modes and hidden choice bits --reporter=dot",
+        "status": 1,
+        "output": "\n RUN  v5.0.4 /Users/gmcas/repos/crypto-lab-ot-gate\n\n-x------\n\n Test Files  1 failed (1)\n      Tests  1 failed | 7 skipped (8)\n   Start at  07:34:52\n   Duration  95ms (tests 45%, import 38%, transform 11%, worker 5%)\n\n\n⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯\n\n FAIL  src/challenge/ot-game.test.ts > OT Gate Challenge contract > validates construction modes and hidden choice bits\nAssertionError: expected [Function] to throw an error\n\n- Expected:\nnull\n\n+ Received:\nundefined\n\n ❯ src/challenge/ot-game.test.ts:23:71\n     21|\n     22|   it('validates construction modes and hidden choice bits', () => {\n     23|     expect(() => buildMessageView('unknown' as 'honest', 0, 7n, 11n)).…\n       |                                                                       ^\n     24|     expect(() => buildMessageView('honest', 2 as 0, 7n, 11n)).toThrow(…\n     25|   });\n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯\n\n"
+      },
+      "restoredBuild": {
+        "command": "npm run build",
+        "status": 0,
+        "output": "\n> crypto-lab-ot-gate@0.0.0 build\n> tsc --noEmit && vite build\n\nvite v8.3.4 building client environment for production...\ntransforming...\n✓ 55 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/pyodide/pyodide-lock.json       0.11 kB │ gzip:     0.11 kB\ndist/index.html                      6.45 kB │ gzip:     2.66 kB\ndist/ot-gate-python-kit.zip         17.65 kB\ndist/pyodide/pyodide.mjs            17.72 kB\ndist/pyodide/pyodide.asm.mjs     1,250.25 kB\ndist/pyodide/python_stdlib.zip   2,545.55 kB\ndist/pyodide/pyodide.asm.wasm    9,597.89 kB │ gzip: 3,613.49 kB\ndist/assets/index-Dk8fK2vV.css      51.27 kB │ gzip:     9.71 kB\ndist/assets/runtime-Duse52ex.js     26.33 kB │ gzip:     9.42 kB │ map:  34.44 kB\ndist/assets/index-D2g1u9NO.js      193.41 kB │ gzip:    65.06 kB │ map: 638.08 kB\n\n✓ built in 142ms\n",
+        "entry": "index-D2g1u9NO.js",
+        "sha256": "1a696a83e527fff9bdd25e2155f48ec4d3a9b1b4db7d2799b4a7da0400534093"
+      },
+      "restoredTest": {
+        "command": "/Users/gmcas/repos/crypto-lab-ot-gate/node_modules/.bin/vitest run src/challenge/ot-game.test.ts -t validates construction modes and hidden choice bits --reporter=dot",
+        "status": 0,
+        "output": "\n RUN  v5.0.4 /Users/gmcas/repos/crypto-lab-ot-gate\n\n-·------\n\n Test Files  1 passed (1)\n      Tests  1 passed | 7 skipped (8)\n   Start at  07:34:53\n   Duration  77ms (import 65%, transform 19%, worker 8%, tests 8%)\n\n"
+      }
+    },
+    {
+      "id": "accept-non-bit-choice",
+      "from": "  if (bit !== 0 && bit !== 1) throw new TypeError('The hidden choice must be 0 or 1.');",
+      "to": "  if (bit !== 0 && bit !== 1 && false) throw new TypeError('The hidden choice must be 0 or 1.');",
+      "owner": "validates construction modes and hidden choice bits",
+      "mutatedBuild": {
+        "command": "npm run build",
+        "status": 0,
+        "output": "\n> crypto-lab-ot-gate@0.0.0 build\n> tsc --noEmit && vite build\n\nvite v8.3.4 building client environment for production...\ntransforming...\n✓ 55 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/pyodide/pyodide-lock.json       0.11 kB │ gzip:     0.11 kB\ndist/index.html                      6.45 kB │ gzip:     2.66 kB\ndist/ot-gate-python-kit.zip         17.65 kB\ndist/pyodide/pyodide.mjs            17.72 kB\ndist/pyodide/pyodide.asm.mjs     1,250.25 kB\ndist/pyodide/python_stdlib.zip   2,545.55 kB\ndist/pyodide/pyodide.asm.wasm    9,597.89 kB │ gzip: 3,613.49 kB\ndist/assets/index-Dk8fK2vV.css      51.27 kB │ gzip:     9.71 kB\ndist/assets/runtime-BVYPiKpH.js     26.33 kB │ gzip:     9.42 kB │ map:  34.44 kB\ndist/assets/index-DVI33uaS.js      193.34 kB │ gzip:    65.04 kB │ map: 638.04 kB\n\n✓ built in 142ms\n",
+        "entry": "index-DVI33uaS.js",
+        "sha256": "72555f64d7589647099ba1d67e5145a21c70777c81d6092db230e51f3211d5ff"
+      },
+      "test": {
+        "command": "/Users/gmcas/repos/crypto-lab-ot-gate/node_modules/.bin/vitest run src/challenge/ot-game.test.ts -t validates construction modes and hidden choice bits --reporter=dot",
+        "status": 1,
+        "output": "\n RUN  v5.0.4 /Users/gmcas/repos/crypto-lab-ot-gate\n\n-x------\n\n Test Files  1 failed (1)\n      Tests  1 failed | 7 skipped (8)\n   Start at  07:34:53\n   Duration  92ms (tests 47%, import 37%, transform 12%, worker 4%)\n\n\n⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯\n\n FAIL  src/challenge/ot-game.test.ts > OT Gate Challenge contract > validates construction modes and hidden choice bits\nAssertionError: expected [Function] to throw an error\n\n- Expected:\nnull\n\n+ Received:\nundefined\n\n ❯ src/challenge/ot-game.test.ts:24:63\n     22|   it('validates construction modes and hidden choice bits', () => {\n     23|     expect(() => buildMessageView('unknown' as 'honest', 0, 7n, 11n)).…\n     24|     expect(() => buildMessageView('honest', 2 as 0, 7n, 11n)).toThrow(…\n       |                                                               ^\n     25|   });\n     26|\n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯\n\n"
+      },
+      "restoredBuild": {
+        "command": "npm run build",
+        "status": 0,
+        "output": "\n> crypto-lab-ot-gate@0.0.0 build\n> tsc --noEmit && vite build\n\nvite v8.3.4 building client environment for production...\ntransforming...\n✓ 55 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/pyodide/pyodide-lock.json       0.11 kB │ gzip:     0.11 kB\ndist/index.html                      6.45 kB │ gzip:     2.66 kB\ndist/ot-gate-python-kit.zip         17.65 kB\ndist/pyodide/pyodide.mjs            17.72 kB\ndist/pyodide/pyodide.asm.mjs     1,250.25 kB\ndist/pyodide/python_stdlib.zip   2,545.55 kB\ndist/pyodide/pyodide.asm.wasm    9,597.89 kB │ gzip: 3,613.49 kB\ndist/assets/index-Dk8fK2vV.css      51.27 kB │ gzip:     9.71 kB\ndist/assets/runtime-Duse52ex.js     26.33 kB │ gzip:     9.42 kB │ map:  34.44 kB\ndist/assets/index-D2g1u9NO.js      193.41 kB │ gzip:    65.06 kB │ map: 638.08 kB\n\n✓ built in 143ms\n",
+        "entry": "index-D2g1u9NO.js",
+        "sha256": "1a696a83e527fff9bdd25e2155f48ec4d3a9b1b4db7d2799b4a7da0400534093"
+      },
+      "restoredTest": {
+        "command": "/Users/gmcas/repos/crypto-lab-ot-gate/node_modules/.bin/vitest run src/challenge/ot-game.test.ts -t validates construction modes and hidden choice bits --reporter=dot",
+        "status": 0,
+        "output": "\n RUN  v5.0.4 /Users/gmcas/repos/crypto-lab-ot-gate\n\n-·------\n\n Test Files  1 passed (1)\n      Tests  1 passed | 7 skipped (8)\n   Start at  07:34:54\n   Duration  76ms (import 66%, transform 19%, tests 8%, worker 7%)\n\n"
+      }
+    },
+    {
+      "id": "reverse-sender-world",
+      "from": "  const A = mode === 'honest' ? G.multiply(senderScalar) : TORSION;",
+      "to": "  const A = mode !== 'honest' ? G.multiply(senderScalar) : TORSION;",
+      "owner": "honest sender messages are torsion-free for both hidden choices",
+      "mutatedBuild": {
+        "command": "npm run build",
+        "status": 0,
+        "output": "\n> crypto-lab-ot-gate@0.0.0 build\n> tsc --noEmit && vite build\n\nvite v8.3.4 building client environment for production...\ntransforming...\n✓ 55 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/pyodide/pyodide-lock.json       0.11 kB │ gzip:     0.11 kB\ndist/index.html                      6.45 kB │ gzip:     2.66 kB\ndist/ot-gate-python-kit.zip         17.65 kB\ndist/pyodide/pyodide.mjs            17.72 kB\ndist/pyodide/pyodide.asm.mjs     1,250.25 kB\ndist/pyodide/python_stdlib.zip   2,545.55 kB\ndist/pyodide/pyodide.asm.wasm    9,597.89 kB │ gzip: 3,613.49 kB\ndist/assets/index-Dk8fK2vV.css      51.27 kB │ gzip:     9.71 kB\ndist/assets/runtime-Utij9wjP.js     26.33 kB │ gzip:     9.42 kB │ map:  34.44 kB\ndist/assets/index-DV0V7vwU.js      193.41 kB │ gzip:    65.06 kB │ map: 638.08 kB\n\n✓ built in 143ms\n",
+        "entry": "index-DV0V7vwU.js",
+        "sha256": "10b8072e01e3b15782a6e9293f44dce78d30b8b13d989451b3bc57b6c6b60f87"
+      },
+      "test": {
+        "command": "/Users/gmcas/repos/crypto-lab-ot-gate/node_modules/.bin/vitest run src/challenge/ot-game.test.ts -t honest sender messages are torsion-free for both hidden choices --reporter=dot",
+        "status": 1,
+        "output": "\n RUN  v5.0.4 /Users/gmcas/repos/crypto-lab-ot-gate\n\n---x----\n\n Test Files  1 failed (1)\n      Tests  1 failed | 7 skipped (8)\n   Start at  07:34:55\n   Duration  95ms (tests 45%, import 34%, transform 17%, worker 4%)\n\n\n⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯\n\n FAIL  src/challenge/ot-game.test.ts > OT Gate Challenge contract > honest sender messages are torsion-free for both hidden choices\nAssertionError: expected false to be true // Object.is equality\n\n- Expected\n+ Received\n\n- true\n+ false\n\n ❯ src/challenge/ot-game.test.ts:35:55\n     33|     for (const bit of [0, 1] as const) {\n     34|       const view = buildMessageView('honest', bit, 7n, 11n);\n     35|       expect(Point.fromBytes(view.A).isTorsionFree()).toBe(true);\n       |                                                       ^\n     36|       expect(Point.fromBytes(view.B).isTorsionFree()).toBe(true);\n     37|     }\n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯\n\n"
+      },
+      "restoredBuild": {
+        "command": "npm run build",
+        "status": 0,
+        "output": "\n> crypto-lab-ot-gate@0.0.0 build\n> tsc --noEmit && vite build\n\nvite v8.3.4 building client environment for production...\ntransforming...\n✓ 55 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/pyodide/pyodide-lock.json       0.11 kB │ gzip:     0.11 kB\ndist/index.html                      6.45 kB │ gzip:     2.66 kB\ndist/ot-gate-python-kit.zip         17.65 kB\ndist/pyodide/pyodide.mjs            17.72 kB\ndist/pyodide/pyodide.asm.mjs     1,250.25 kB\ndist/pyodide/python_stdlib.zip   2,545.55 kB\ndist/pyodide/pyodide.asm.wasm    9,597.89 kB │ gzip: 3,613.49 kB\ndist/assets/index-Dk8fK2vV.css      51.27 kB │ gzip:     9.71 kB\ndist/assets/runtime-Duse52ex.js     26.33 kB │ gzip:     9.42 kB │ map:  34.44 kB\ndist/assets/index-D2g1u9NO.js      193.41 kB │ gzip:    65.06 kB │ map: 638.08 kB\n\n✓ built in 144ms\n",
+        "entry": "index-D2g1u9NO.js",
+        "sha256": "1a696a83e527fff9bdd25e2155f48ec4d3a9b1b4db7d2799b4a7da0400534093"
+      },
+      "restoredTest": {
+        "command": "/Users/gmcas/repos/crypto-lab-ot-gate/node_modules/.bin/vitest run src/challenge/ot-game.test.ts -t honest sender messages are torsion-free for both hidden choices --reporter=dot",
+        "status": 0,
+        "output": "\n RUN  v5.0.4 /Users/gmcas/repos/crypto-lab-ot-gate\n\n---·----\n\n Test Files  1 passed (1)\n      Tests  1 passed | 7 skipped (8)\n   Start at  07:34:55\n   Duration  92ms (tests 49%, import 36%, transform 11%, worker 4%)\n\n"
+      }
+    },
+    {
+      "id": "reverse-hidden-choice-point",
+      "from": "  const B = bit === 0 ? rG : A.add(rG);",
+      "to": "  const B = bit === 0 ? A.add(rG) : rG;",
+      "owner": "reproduces the shared browser and native-Python fixtures",
+      "mutatedBuild": {
+        "command": "npm run build",
+        "status": 0,
+        "output": "\n> crypto-lab-ot-gate@0.0.0 build\n> tsc --noEmit && vite build\n\nvite v8.3.4 building client environment for production...\ntransforming...\n✓ 55 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/pyodide/pyodide-lock.json       0.11 kB │ gzip:     0.11 kB\ndist/index.html                      6.45 kB │ gzip:     2.67 kB\ndist/ot-gate-python-kit.zip         17.65 kB\ndist/pyodide/pyodide.mjs            17.72 kB\ndist/pyodide/pyodide.asm.mjs     1,250.25 kB\ndist/pyodide/python_stdlib.zip   2,545.55 kB\ndist/pyodide/pyodide.asm.wasm    9,597.89 kB │ gzip: 3,613.49 kB\ndist/assets/index-Dk8fK2vV.css      51.27 kB │ gzip:     9.71 kB\ndist/assets/runtime-DLWV2W1C.js     26.33 kB │ gzip:     9.43 kB │ map:  34.44 kB\ndist/assets/index-Bc3Uw-jJ.js      193.41 kB │ gzip:    65.06 kB │ map: 638.08 kB\n\n✓ built in 145ms\n",
+        "entry": "index-Bc3Uw-jJ.js",
+        "sha256": "9d85b806d02ad46d96b0c354c30febf93674080e7ebff1279cb2b650832a5877"
+      },
+      "test": {
+        "command": "/Users/gmcas/repos/crypto-lab-ot-gate/node_modules/.bin/vitest run src/challenge/ot-game.test.ts -t reproduces the shared browser and native-Python fixtures --reporter=dot",
+        "status": 1,
+        "output": "\n RUN  v5.0.4 /Users/gmcas/repos/crypto-lab-ot-gate\n\nx-------\n\n Test Files  1 failed (1)\n      Tests  1 failed | 7 skipped (8)\n   Start at  07:34:56\n   Duration  93ms (tests 44%, import 35%, transform 17%, worker 4%)\n\n\n⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯\n\n FAIL  src/challenge/ot-game.test.ts > OT Gate Challenge contract > reproduces the shared browser and native-Python fixtures\nAssertionError: honest-choice-zero: expected { mode: 'honest', …(2) } to deeply equal { mode: 'honest', …(2) }\n\n- Expected\n+ Received\n\n  {\n    \"A\": \"b862409fb5c4c4123df2abf7462b88f041ad36dd6864ce872fd5472be363c5b1\",\n-   \"B\": \"1337036ac32d8f30d4589c3c1c595812ce0fff40e37c6f5a97ab213f318290ad\",\n+   \"B\": \"4ab075e0903e4e35b096d4d64e0e81bca5c3968aeae8e87d98d80b7e8426112e\",\n    \"mode\": \"honest\",\n  }\n\n ❯ src/challenge/ot-game.test.ts:18:85\n     16|         BigInt(fixture.receiver_scalar),\n     17|       );\n     18|       expect({ mode: view.mode, A: toHex(view.A), B: toHex(view.B) }, …\n       |                                                                                     ^\n     19|     }\n     20|   });\n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯\n\n"
+      },
+      "restoredBuild": {
+        "command": "npm run build",
+        "status": 0,
+        "output": "\n> crypto-lab-ot-gate@0.0.0 build\n> tsc --noEmit && vite build\n\nvite v8.3.4 building client environment for production...\ntransforming...\n✓ 55 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/pyodide/pyodide-lock.json       0.11 kB │ gzip:     0.11 kB\ndist/index.html                      6.45 kB │ gzip:     2.66 kB\ndist/ot-gate-python-kit.zip         17.65 kB\ndist/pyodide/pyodide.mjs            17.72 kB\ndist/pyodide/pyodide.asm.mjs     1,250.25 kB\ndist/pyodide/python_stdlib.zip   2,545.55 kB\ndist/pyodide/pyodide.asm.wasm    9,597.89 kB │ gzip: 3,613.49 kB\ndist/assets/index-Dk8fK2vV.css      51.27 kB │ gzip:     9.71 kB\ndist/assets/runtime-Duse52ex.js     26.33 kB │ gzip:     9.42 kB │ map:  34.44 kB\ndist/assets/index-D2g1u9NO.js      193.41 kB │ gzip:    65.06 kB │ map: 638.08 kB\n\n✓ built in 143ms\n",
+        "entry": "index-D2g1u9NO.js",
+        "sha256": "1a696a83e527fff9bdd25e2155f48ec4d3a9b1b4db7d2799b4a7da0400534093"
+      },
+      "restoredTest": {
+        "command": "/Users/gmcas/repos/crypto-lab-ot-gate/node_modules/.bin/vitest run src/challenge/ot-game.test.ts -t reproduces the shared browser and native-Python fixtures --reporter=dot",
+        "status": 0,
+        "output": "\n RUN  v5.0.4 /Users/gmcas/repos/crypto-lab-ot-gate\n\n·-------\n\n Test Files  1 passed (1)\n      Tests  1 passed | 7 skipped (8)\n   Start at  07:34:57\n   Duration  88ms (tests 45%, import 39%, transform 11%, worker 4%)\n\n"
+      }
+    },
+    {
+      "id": "collapse-fair-bit",
+      "from": "  return (target[0]! & 1) as 0 | 1;",
+      "to": "  return (target[0]! & 0) as 0 | 1;",
+      "owner": "samples both fair-bit outcomes from the low random bit",
+      "mutatedBuild": {
+        "command": "npm run build",
+        "status": 0,
+        "output": "\n> crypto-lab-ot-gate@0.0.0 build\n> tsc --noEmit && vite build\n\nvite v8.3.4 building client environment for production...\ntransforming...\n✓ 55 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/pyodide/pyodide-lock.json       0.11 kB │ gzip:     0.11 kB\ndist/index.html                      6.45 kB │ gzip:     2.66 kB\ndist/ot-gate-python-kit.zip         17.65 kB\ndist/pyodide/pyodide.mjs            17.72 kB\ndist/pyodide/pyodide.asm.mjs     1,250.25 kB\ndist/pyodide/python_stdlib.zip   2,545.55 kB\ndist/pyodide/pyodide.asm.wasm    9,597.89 kB │ gzip: 3,613.49 kB\ndist/assets/index-Dk8fK2vV.css      51.27 kB │ gzip:     9.71 kB\ndist/assets/runtime-Cht65Cdq.js     26.33 kB │ gzip:     9.42 kB │ map:  34.44 kB\ndist/assets/index-DSzxptLH.js      193.41 kB │ gzip:    65.06 kB │ map: 638.08 kB\n\n✓ built in 143ms\n",
+        "entry": "index-DSzxptLH.js",
+        "sha256": "656e505787912d77d5b7c56d10e0f6b6cd76d23d71b2f6aa341d9a7553e3f8f6"
+      },
+      "test": {
+        "command": "/Users/gmcas/repos/crypto-lab-ot-gate/node_modules/.bin/vitest run src/challenge/ot-game.test.ts -t samples both fair-bit outcomes from the low random bit --reporter=dot",
+        "status": 1,
+        "output": "\n RUN  v5.0.4 /Users/gmcas/repos/crypto-lab-ot-gate\n\n--x-----\n\n Test Files  1 failed (1)\n      Tests  1 failed | 7 skipped (8)\n   Start at  07:34:57\n   Duration  86ms (import 54%, transform 26%, tests 15%, worker 6%)\n\n\n⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯\n\n FAIL  src/challenge/ot-game.test.ts > OT Gate Challenge contract > samples both fair-bit outcomes from the low random bit\nAssertionError: expected +0 to be 1 // Object.is equality\n\n- Expected\n+ Received\n\n- 1\n+ 0\n\n ❯ src/challenge/ot-game.test.ts:29:74\n     27|   it('samples both fair-bit outcomes from the low random bit', () => {\n     28|     expect(sampleFairBit((target) => { target[0] = 2; return target; }…\n     29|     expect(sampleFairBit((target) => { target[0] = 3; return target; }…\n       |                                                                          ^\n     30|   });\n     31|\n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯\n\n"
+      },
+      "restoredBuild": {
+        "command": "npm run build",
+        "status": 0,
+        "output": "\n> crypto-lab-ot-gate@0.0.0 build\n> tsc --noEmit && vite build\n\nvite v8.3.4 building client environment for production...\ntransforming...\n✓ 55 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/pyodide/pyodide-lock.json       0.11 kB │ gzip:     0.11 kB\ndist/index.html                      6.45 kB │ gzip:     2.66 kB\ndist/ot-gate-python-kit.zip         17.65 kB\ndist/pyodide/pyodide.mjs            17.72 kB\ndist/pyodide/pyodide.asm.mjs     1,250.25 kB\ndist/pyodide/python_stdlib.zip   2,545.55 kB\ndist/pyodide/pyodide.asm.wasm    9,597.89 kB │ gzip: 3,613.49 kB\ndist/assets/index-Dk8fK2vV.css      51.27 kB │ gzip:     9.71 kB\ndist/assets/runtime-Duse52ex.js     26.33 kB │ gzip:     9.42 kB │ map:  34.44 kB\ndist/assets/index-D2g1u9NO.js      193.41 kB │ gzip:    65.06 kB │ map: 638.08 kB\n\n✓ built in 152ms\n",
+        "entry": "index-D2g1u9NO.js",
+        "sha256": "1a696a83e527fff9bdd25e2155f48ec4d3a9b1b4db7d2799b4a7da0400534093"
+      },
+      "restoredTest": {
+        "command": "/Users/gmcas/repos/crypto-lab-ot-gate/node_modules/.bin/vitest run src/challenge/ot-game.test.ts -t samples both fair-bit outcomes from the low random bit --reporter=dot",
+        "status": 0,
+        "output": "\n RUN  v5.0.4 /Users/gmcas/repos/crypto-lab-ot-gate\n\n--·-----\n\n Test Files  1 passed (1)\n      Tests  1 passed | 7 skipped (8)\n   Start at  07:34:58\n   Duration  76ms (import 66%, transform 20%, worker 7%, tests 7%)\n\n"
+      }
+    },
+    {
+      "id": "accept-non-bit-result",
+      "from": "  if (raw === 0 || raw === 1) return raw;",
+      "to": "  if (raw === 0 || raw === 1 || raw === 2) return raw as 0 | 1;",
+      "owner": "validates the query budget and result type fail-closed",
+      "mutatedBuild": {
+        "command": "npm run build",
+        "status": 0,
+        "output": "\n> crypto-lab-ot-gate@0.0.0 build\n> tsc --noEmit && vite build\n\nvite v8.3.4 building client environment for production...\ntransforming...\n✓ 55 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/pyodide/pyodide-lock.json       0.11 kB │ gzip:     0.11 kB\ndist/index.html                      6.45 kB │ gzip:     2.66 kB\ndist/ot-gate-python-kit.zip         17.65 kB\ndist/pyodide/pyodide.mjs            17.72 kB\ndist/pyodide/pyodide.asm.mjs     1,250.25 kB\ndist/pyodide/python_stdlib.zip   2,545.55 kB\ndist/pyodide/pyodide.asm.wasm    9,597.89 kB │ gzip: 3,613.49 kB\ndist/assets/index-Dk8fK2vV.css      51.27 kB │ gzip:     9.71 kB\ndist/assets/runtime-BlwkeS1c.js     26.33 kB │ gzip:     9.42 kB │ map:  34.44 kB\ndist/assets/index-DY4uDOPS.js      193.42 kB │ gzip:    65.06 kB │ map: 638.11 kB\n\n✓ built in 145ms\n",
+        "entry": "index-DY4uDOPS.js",
+        "sha256": "633a8e0a3b0ab3756b3363afd5a988e60a783bde86dc193e2144e23118e7f6da"
+      },
+      "test": {
+        "command": "/Users/gmcas/repos/crypto-lab-ot-gate/node_modules/.bin/vitest run src/challenge/ot-game.test.ts -t validates the query budget and result type fail-closed --reporter=dot",
+        "status": 1,
+        "output": "\n RUN  v5.0.4 /Users/gmcas/repos/crypto-lab-ot-gate\n\n------x-\n\n Test Files  1 failed (1)\n      Tests  1 failed | 7 skipped (8)\n   Start at  07:34:59\n   Duration  101ms (tests 50%, import 35%, transform 11%, worker 4%)\n\n\n⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯\n\n FAIL  src/challenge/ot-game.test.ts > OT Gate Challenge contract > validates the query budget and result type fail-closed\nAssertionError: expected [Function] to throw an error\n\n- Expected:\nnull\n\n+ Received:\nundefined\n\n ❯ src/challenge/ot-game.test.ts:69:69\n     67|     await expect(repeated.oracles.message(null)).rejects.toThrow(/one …\n     68|     for (const answer of [true, false, -1, 2, '0', null]) {\n     69|       expect(() => createOtChallenge('honest').parseResult(answer)).to…\n       |                                                                     ^\n     70|     }\n     71|   });\n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯\n\n"
+      },
+      "restoredBuild": {
+        "command": "npm run build",
+        "status": 0,
+        "output": "\n> crypto-lab-ot-gate@0.0.0 build\n> tsc --noEmit && vite build\n\nvite v8.3.4 building client environment for production...\ntransforming...\n✓ 55 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/pyodide/pyodide-lock.json       0.11 kB │ gzip:     0.11 kB\ndist/index.html                      6.45 kB │ gzip:     2.66 kB\ndist/ot-gate-python-kit.zip         17.65 kB\ndist/pyodide/pyodide.mjs            17.72 kB\ndist/pyodide/pyodide.asm.mjs     1,250.25 kB\ndist/pyodide/python_stdlib.zip   2,545.55 kB\ndist/pyodide/pyodide.asm.wasm    9,597.89 kB │ gzip: 3,613.49 kB\ndist/assets/index-Dk8fK2vV.css      51.27 kB │ gzip:     9.71 kB\ndist/assets/runtime-Duse52ex.js     26.33 kB │ gzip:     9.42 kB │ map:  34.44 kB\ndist/assets/index-D2g1u9NO.js      193.41 kB │ gzip:    65.06 kB │ map: 638.08 kB\n\n✓ built in 144ms\n",
+        "entry": "index-D2g1u9NO.js",
+        "sha256": "1a696a83e527fff9bdd25e2155f48ec4d3a9b1b4db7d2799b4a7da0400534093"
+      },
+      "restoredTest": {
+        "command": "/Users/gmcas/repos/crypto-lab-ot-gate/node_modules/.bin/vitest run src/challenge/ot-game.test.ts -t validates the query budget and result type fail-closed --reporter=dot",
+        "status": 0,
+        "output": "\n RUN  v5.0.4 /Users/gmcas/repos/crypto-lab-ot-gate\n\n------·-\n\n Test Files  1 passed (1)\n      Tests  1 passed | 7 skipped (8)\n   Start at  07:34:59\n   Duration  92ms (tests 49%, import 36%, transform 11%, worker 4%)\n\n"
+      }
+    },
+    {
+      "id": "accept-oracle-argument",
+      "from": "        if (argument !== null) return fail(new TypeError('Call message(None).'));",
+      "to": "        if (argument !== null && false) return fail(new TypeError('Call message(None).'));",
+      "owner": "validates the query budget and result type fail-closed",
+      "mutatedBuild": {
+        "command": "npm run build",
+        "status": 0,
+        "output": "\n> crypto-lab-ot-gate@0.0.0 build\n> tsc --noEmit && vite build\n\nvite v8.3.4 building client environment for production...\ntransforming...\n✓ 55 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/pyodide/pyodide-lock.json       0.11 kB │ gzip:     0.11 kB\ndist/index.html                      6.45 kB │ gzip:     2.66 kB\ndist/ot-gate-python-kit.zip         17.65 kB\ndist/pyodide/pyodide.mjs            17.72 kB\ndist/pyodide/pyodide.asm.mjs     1,250.25 kB\ndist/pyodide/python_stdlib.zip   2,545.55 kB\ndist/pyodide/pyodide.asm.wasm    9,597.89 kB │ gzip: 3,613.49 kB\ndist/assets/index-Dk8fK2vV.css      51.27 kB │ gzip:     9.71 kB\ndist/assets/runtime-BSGo2TK_.js     26.33 kB │ gzip:     9.43 kB │ map:  34.44 kB\ndist/assets/index-V6BdgpB5.js      193.36 kB │ gzip:    65.04 kB │ map: 638.05 kB\n\n✓ built in 142ms\n",
+        "entry": "index-V6BdgpB5.js",
+        "sha256": "07ea2008f280dc1a8fec129c8925fa9ceb5df4cf423ef7a01ef756ffb6e795e3"
+      },
+      "test": {
+        "command": "/Users/gmcas/repos/crypto-lab-ot-gate/node_modules/.bin/vitest run src/challenge/ot-game.test.ts -t validates the query budget and result type fail-closed --reporter=dot",
+        "status": 1,
+        "output": "\n RUN  v5.0.4 /Users/gmcas/repos/crypto-lab-ot-gate\n\n------x-\n\n Test Files  1 failed (1)\n      Tests  1 failed | 7 skipped (8)\n   Start at  07:35:00\n   Duration  97ms (tests 45%, import 34%, transform 17%, worker 4%)\n\n\n⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯\n\n FAIL  src/challenge/ot-game.test.ts > OT Gate Challenge contract > validates the query budget and result type fail-closed\nAssertionError: promise resolved \"{ mode: 'honest', …(2) }\" instead of rejecting\n\n- Expected\n+ Received\n\n- Error {\n-   \"message\": \"rejected promise\",\n+ {\n+   \"A\": Uint8Array [\n+     29,\n+     146,\n+     94,\n+     103,\n+     112,\n+     51,\n+     12,\n+     72,\n+     206,\n+     43,\n+     73,\n+     111,\n+     205,\n+     6,\n+     53,\n+     206,\n+     253,\n+     185,\n+     94,\n+     128,\n+     44,\n+     184,\n+     208,\n+     152,\n+     222,\n+     42,\n+     195,\n+     106,\n+     111,\n+     209,\n+     221,\n+     104,\n+   ],\n+   \"B\": Uint8Array [\n+     178,\n+     131,\n+     249,\n+     125,\n+     70,\n+     79,\n+     209,\n+     2,\n+     188,\n+     221,\n+     21,\n+     119,\n+     141,\n+     219,\n+     189,\n+     244,\n+     28,\n+     156,\n+     85,\n+     27,\n+     227,\n+     17,\n+     49,\n+     3,\n+     153,\n+     239,\n+     183,\n+     55,\n+     93,\n+     126,\n+     56,\n+     71,\n+   ],\n+   \"mode\": \"honest\",\n  }\n\n ❯ src/challenge/ot-game.test.ts:63:47\n     61|   it('validates the query budget and result type fail-closed', async (…\n     62|     const malformed = createOtChallenge('honest');\n     63|     await expect(malformed.oracles.message(0)).rejects.toThrow(/messag…\n       |                                               ^\n     64|     await expect(malformed.oracles.message(null)).rejects.toThrow(/mes…\n     65|     const repeated = createOtChallenge('honest');\n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯\n\n"
+      },
+      "restoredBuild": {
+        "command": "npm run build",
+        "status": 0,
+        "output": "\n> crypto-lab-ot-gate@0.0.0 build\n> tsc --noEmit && vite build\n\nvite v8.3.4 building client environment for production...\ntransforming...\n✓ 55 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/pyodide/pyodide-lock.json       0.11 kB │ gzip:     0.11 kB\ndist/index.html                      6.45 kB │ gzip:     2.66 kB\ndist/ot-gate-python-kit.zip         17.65 kB\ndist/pyodide/pyodide.mjs            17.72 kB\ndist/pyodide/pyodide.asm.mjs     1,250.25 kB\ndist/pyodide/python_stdlib.zip   2,545.55 kB\ndist/pyodide/pyodide.asm.wasm    9,597.89 kB │ gzip: 3,613.49 kB\ndist/assets/index-Dk8fK2vV.css      51.27 kB │ gzip:     9.71 kB\ndist/assets/runtime-Duse52ex.js     26.33 kB │ gzip:     9.42 kB │ map:  34.44 kB\ndist/assets/index-D2g1u9NO.js      193.41 kB │ gzip:    65.06 kB │ map: 638.08 kB\n\n✓ built in 157ms\n",
+        "entry": "index-D2g1u9NO.js",
+        "sha256": "1a696a83e527fff9bdd25e2155f48ec4d3a9b1b4db7d2799b4a7da0400534093"
+      },
+      "restoredTest": {
+        "command": "/Users/gmcas/repos/crypto-lab-ot-gate/node_modules/.bin/vitest run src/challenge/ot-game.test.ts -t validates the query budget and result type fail-closed --reporter=dot",
+        "status": 0,
+        "output": "\n RUN  v5.0.4 /Users/gmcas/repos/crypto-lab-ot-gate\n\n------·-\n\n Test Files  1 passed (1)\n      Tests  1 passed | 7 skipped (8)\n   Start at  07:35:01\n   Duration  94ms (tests 51%, import 35%, transform 10%, worker 4%)\n\n"
+      }
+    },
+    {
+      "id": "remove-query-budget",
+      "from": "        if (queried) return fail(new Error('This game allows one message(None) call.'));",
+      "to": "        if (queried && false) return fail(new Error('This game allows one message(None) call.'));",
+      "owner": "validates the query budget and result type fail-closed",
+      "mutatedBuild": {
+        "command": "npm run build",
+        "status": 0,
+        "output": "\n> crypto-lab-ot-gate@0.0.0 build\n> tsc --noEmit && vite build\n\nvite v8.3.4 building client environment for production...\ntransforming...\n✓ 55 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/pyodide/pyodide-lock.json       0.11 kB │ gzip:     0.11 kB\ndist/index.html                      6.45 kB │ gzip:     2.66 kB\ndist/ot-gate-python-kit.zip         17.65 kB\ndist/pyodide/pyodide.mjs            17.72 kB\ndist/pyodide/pyodide.asm.mjs     1,250.25 kB\ndist/pyodide/python_stdlib.zip   2,545.55 kB\ndist/pyodide/pyodide.asm.wasm    9,597.89 kB │ gzip: 3,613.49 kB\ndist/assets/index-Dk8fK2vV.css      51.27 kB │ gzip:     9.71 kB\ndist/assets/runtime-CGKJtYtb.js     26.33 kB │ gzip:     9.42 kB │ map:  34.44 kB\ndist/assets/index-Bo5EOjF1.js      193.34 kB │ gzip:    65.04 kB │ map: 638.02 kB\n\n✓ built in 148ms\n",
+        "entry": "index-Bo5EOjF1.js",
+        "sha256": "c99920c8a0e0c88917fd23ab5ec67ed6b491514931f0600c2bee1dcb2156264a"
+      },
+      "test": {
+        "command": "/Users/gmcas/repos/crypto-lab-ot-gate/node_modules/.bin/vitest run src/challenge/ot-game.test.ts -t validates the query budget and result type fail-closed --reporter=dot",
+        "status": 1,
+        "output": "\n RUN  v5.0.4 /Users/gmcas/repos/crypto-lab-ot-gate\n\n------x-\n\n Test Files  1 failed (1)\n      Tests  1 failed | 7 skipped (8)\n   Start at  07:35:01\n   Duration  96ms (tests 47%, import 33%, transform 17%, worker 4%)\n\n\n⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯\n\n FAIL  src/challenge/ot-game.test.ts > OT Gate Challenge contract > validates the query budget and result type fail-closed\nAssertionError: promise resolved \"{ mode: 'honest', …(2) }\" instead of rejecting\n\n- Expected\n+ Received\n\n- Error {\n-   \"message\": \"rejected promise\",\n+ {\n+   \"A\": Uint8Array [\n+     97,\n+     10,\n+     214,\n+     182,\n+     31,\n+     115,\n+     39,\n+     245,\n+     211,\n+     30,\n+     38,\n+     89,\n+     6,\n+     11,\n+     135,\n+     34,\n+     129,\n+     208,\n+     203,\n+     168,\n+     158,\n+     24,\n+     155,\n+     103,\n+     225,\n+     82,\n+     250,\n+     188,\n+     60,\n+     68,\n+     15,\n+     145,\n+   ],\n+   \"B\": Uint8Array [\n+     212,\n+     81,\n+     126,\n+     176,\n+     32,\n+     147,\n+     174,\n+     49,\n+     203,\n+     192,\n+     251,\n+     52,\n+     249,\n+     155,\n+     162,\n+     251,\n+     44,\n+     58,\n+     92,\n+     74,\n+     167,\n+     72,\n+     96,\n+     233,\n+     169,\n+     14,\n+     145,\n+     81,\n+     15,\n+     82,\n+     3,\n+     40,\n+   ],\n+   \"mode\": \"honest\",\n  }\n\n ❯ src/challenge/ot-game.test.ts:67:49\n     65|     const repeated = createOtChallenge('honest');\n     66|     await repeated.oracles.message(null);\n     67|     await expect(repeated.oracles.message(null)).rejects.toThrow(/one …\n       |                                                 ^\n     68|     for (const answer of [true, false, -1, 2, '0', null]) {\n     69|       expect(() => createOtChallenge('honest').parseResult(answer)).to…\n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯\n\n"
+      },
+      "restoredBuild": {
+        "command": "npm run build",
+        "status": 0,
+        "output": "\n> crypto-lab-ot-gate@0.0.0 build\n> tsc --noEmit && vite build\n\nvite v8.3.4 building client environment for production...\ntransforming...\n✓ 55 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/pyodide/pyodide-lock.json       0.11 kB │ gzip:     0.11 kB\ndist/index.html                      6.45 kB │ gzip:     2.66 kB\ndist/ot-gate-python-kit.zip         17.65 kB\ndist/pyodide/pyodide.mjs            17.72 kB\ndist/pyodide/pyodide.asm.mjs     1,250.25 kB\ndist/pyodide/python_stdlib.zip   2,545.55 kB\ndist/pyodide/pyodide.asm.wasm    9,597.89 kB │ gzip: 3,613.49 kB\ndist/assets/index-Dk8fK2vV.css      51.27 kB │ gzip:     9.71 kB\ndist/assets/runtime-Duse52ex.js     26.33 kB │ gzip:     9.42 kB │ map:  34.44 kB\ndist/assets/index-D2g1u9NO.js      193.41 kB │ gzip:    65.06 kB │ map: 638.08 kB\n\n✓ built in 146ms\n",
+        "entry": "index-D2g1u9NO.js",
+        "sha256": "1a696a83e527fff9bdd25e2155f48ec4d3a9b1b4db7d2799b4a7da0400534093"
+      },
+      "restoredTest": {
+        "command": "/Users/gmcas/repos/crypto-lab-ot-gate/node_modules/.bin/vitest run src/challenge/ot-game.test.ts -t validates the query budget and result type fail-closed --reporter=dot",
+        "status": 0,
+        "output": "\n RUN  v5.0.4 /Users/gmcas/repos/crypto-lab-ot-gate\n\n------·-\n\n Test Files  1 passed (1)\n      Tests  1 passed | 7 skipped (8)\n   Start at  07:35:02\n   Duration  90ms (tests 49%, import 36%, transform 11%, worker 4%)\n\n"
+      }
+    },
+    {
+      "id": "remove-sticky-failure",
+      "from": "    if (failure) throw failure;",
+      "to": "    if (failure && false) throw failure;",
+      "owner": "validates the query budget and result type fail-closed",
+      "mutatedBuild": {
+        "command": "npm run build",
+        "status": 0,
+        "output": "\n> crypto-lab-ot-gate@0.0.0 build\n> tsc --noEmit && vite build\n\nvite v8.3.4 building client environment for production...\ntransforming...\n✓ 55 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/pyodide/pyodide-lock.json       0.11 kB │ gzip:     0.11 kB\ndist/index.html                      6.45 kB │ gzip:     2.66 kB\ndist/ot-gate-python-kit.zip         17.65 kB\ndist/pyodide/pyodide.mjs            17.72 kB\ndist/pyodide/pyodide.asm.mjs     1,250.25 kB\ndist/pyodide/python_stdlib.zip   2,545.55 kB\ndist/pyodide/pyodide.asm.wasm    9,597.89 kB │ gzip: 3,613.49 kB\ndist/assets/index-Dk8fK2vV.css      51.27 kB │ gzip:     9.71 kB\ndist/assets/runtime-L2SFkiPe.js     26.33 kB │ gzip:     9.42 kB │ map:  34.44 kB\ndist/assets/index-CvDjw26n.js      193.40 kB │ gzip:    65.05 kB │ map: 638.06 kB\n\n✓ built in 145ms\n",
+        "entry": "index-CvDjw26n.js",
+        "sha256": "4a7987e98c23fe0c5219f71f0b0ea7758a61fc82295a498c46eca7310a304168"
+      },
+      "test": {
+        "command": "/Users/gmcas/repos/crypto-lab-ot-gate/node_modules/.bin/vitest run src/challenge/ot-game.test.ts -t validates the query budget and result type fail-closed --reporter=dot",
+        "status": 1,
+        "output": "\n RUN  v5.0.4 /Users/gmcas/repos/crypto-lab-ot-gate\n\n------x-\n\n Test Files  1 failed (1)\n      Tests  1 failed | 7 skipped (8)\n   Start at  07:35:03\n   Duration  97ms (tests 46%, import 34%, transform 17%, worker 4%)\n\n\n⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯\n\n FAIL  src/challenge/ot-game.test.ts > OT Gate Challenge contract > validates the query budget and result type fail-closed\nAssertionError: promise resolved \"{ mode: 'honest', …(2) }\" instead of rejecting\n\n- Expected\n+ Received\n\n- Error {\n-   \"message\": \"rejected promise\",\n+ {\n+   \"A\": Uint8Array [\n+     94,\n+     200,\n+     250,\n+     212,\n+     246,\n+     136,\n+     122,\n+     199,\n+     7,\n+     209,\n+     201,\n+     36,\n+     189,\n+     158,\n+     148,\n+     219,\n+     98,\n+     102,\n+     32,\n+     31,\n+     244,\n+     114,\n+     106,\n+     239,\n+     144,\n+     163,\n+     27,\n+     89,\n+     128,\n+     3,\n+     161,\n+     210,\n+   ],\n+   \"B\": Uint8Array [\n+     250,\n+     196,\n+     176,\n+     140,\n+     72,\n+     238,\n+     121,\n+     64,\n+     28,\n+     160,\n+     96,\n+     122,\n+     152,\n+     124,\n+     241,\n+     140,\n+     234,\n+     178,\n+     165,\n+     18,\n+     91,\n+     173,\n+     204,\n+     45,\n+     31,\n+     197,\n+     75,\n+     28,\n+     68,\n+     0,\n+     209,\n+     220,\n+   ],\n+   \"mode\": \"honest\",\n  }\n\n ❯ src/challenge/ot-game.test.ts:64:50\n     62|     const malformed = createOtChallenge('honest');\n     63|     await expect(malformed.oracles.message(0)).rejects.toThrow(/messag…\n     64|     await expect(malformed.oracles.message(null)).rejects.toThrow(/mes…\n       |                                                  ^\n     65|     const repeated = createOtChallenge('honest');\n     66|     await repeated.oracles.message(null);\n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯\n\n"
+      },
+      "restoredBuild": {
+        "command": "npm run build",
+        "status": 0,
+        "output": "\n> crypto-lab-ot-gate@0.0.0 build\n> tsc --noEmit && vite build\n\nvite v8.3.4 building client environment for production...\ntransforming...\n✓ 55 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/pyodide/pyodide-lock.json       0.11 kB │ gzip:     0.11 kB\ndist/index.html                      6.45 kB │ gzip:     2.66 kB\ndist/ot-gate-python-kit.zip         17.65 kB\ndist/pyodide/pyodide.mjs            17.72 kB\ndist/pyodide/pyodide.asm.mjs     1,250.25 kB\ndist/pyodide/python_stdlib.zip   2,545.55 kB\ndist/pyodide/pyodide.asm.wasm    9,597.89 kB │ gzip: 3,613.49 kB\ndist/assets/index-Dk8fK2vV.css      51.27 kB │ gzip:     9.71 kB\ndist/assets/runtime-Duse52ex.js     26.33 kB │ gzip:     9.42 kB │ map:  34.44 kB\ndist/assets/index-D2g1u9NO.js      193.41 kB │ gzip:    65.06 kB │ map: 638.08 kB\n\n✓ built in 142ms\n",
+        "entry": "index-D2g1u9NO.js",
+        "sha256": "1a696a83e527fff9bdd25e2155f48ec4d3a9b1b4db7d2799b4a7da0400534093"
+      },
+      "restoredTest": {
+        "command": "/Users/gmcas/repos/crypto-lab-ot-gate/node_modules/.bin/vitest run src/challenge/ot-game.test.ts -t validates the query budget and result type fail-closed --reporter=dot",
+        "status": 0,
+        "output": "\n RUN  v5.0.4 /Users/gmcas/repos/crypto-lab-ot-gate\n\n------·-\n\n Test Files  1 passed (1)\n      Tests  1 passed | 7 skipped (8)\n   Start at  07:35:04\n   Duration  98ms (tests 57%, import 31%, transform 9%, worker 3%)\n\n"
+      }
+    },
+    {
+      "id": "invert-win-condition",
+      "from": "        won: guess === bit,",
+      "to": "        won: guess !== bit,",
+      "owner": "checker and rendered title agree for correct and incorrect answers",
+      "mutatedBuild": {
+        "command": "npm run build",
+        "status": 0,
+        "output": "\n> crypto-lab-ot-gate@0.0.0 build\n> tsc --noEmit && vite build\n\nvite v8.3.4 building client environment for production...\ntransforming...\n✓ 55 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/pyodide/pyodide-lock.json       0.11 kB │ gzip:     0.11 kB\ndist/index.html                      6.45 kB │ gzip:     2.67 kB\ndist/ot-gate-python-kit.zip         17.65 kB\ndist/pyodide/pyodide.mjs            17.72 kB\ndist/pyodide/pyodide.asm.mjs     1,250.25 kB\ndist/pyodide/python_stdlib.zip   2,545.55 kB\ndist/pyodide/pyodide.asm.wasm    9,597.89 kB │ gzip: 3,613.49 kB\ndist/assets/index-Dk8fK2vV.css      51.27 kB │ gzip:     9.71 kB\ndist/assets/runtime-7osMZzRZ.js     26.33 kB │ gzip:     9.43 kB │ map:  34.44 kB\ndist/assets/index-BcIA5A1g.js      193.41 kB │ gzip:    65.06 kB │ map: 638.08 kB\n\n✓ built in 143ms\n",
+        "entry": "index-BcIA5A1g.js",
+        "sha256": "995657470a3f923d97c41a948993a663c00e48626179a59a36a38b7f560ccaba"
+      },
+      "test": {
+        "command": "/Users/gmcas/repos/crypto-lab-ot-gate/node_modules/.bin/vitest run src/challenge/ot-game.test.ts -t checker and rendered title agree for correct and incorrect answers --reporter=dot",
+        "status": 1,
+        "output": "\n RUN  v5.0.4 /Users/gmcas/repos/crypto-lab-ot-gate\n\n-------x\n\n Test Files  1 failed (1)\n      Tests  1 failed | 7 skipped (8)\n   Start at  07:35:04\n   Duration  98ms (tests 45%, import 34%, transform 17%, worker 4%)\n\n\n⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯\n\n FAIL  src/challenge/ot-game.test.ts > OT Gate Challenge contract > checker and rendered title agree for correct and incorrect answers\nAssertionError: expected { won: false, …(5) } to match object { won: true, …(1) }\n(7 matching properties omitted from actual)\n\n- Expected\n+ Received\n\n  {\n    \"title\": \"Correct receiver choice\",\n-   \"won\": true,\n+   \"won\": false,\n  }\n\n ❯ src/challenge/ot-game.test.ts:75:21\n     73|   it('checker and rendered title agree for correct and incorrect answe…\n     74|     const correct = await createOtChallenge('honest', { randomBit: () …\n     75|     expect(correct).toMatchObject({ won: true, title: 'Correct receive…\n       |                     ^\n     76|     const wrong = await createOtChallenge('honest', { randomBit: () =>…\n     77|     expect(wrong).toMatchObject({ won: false, title: 'Incorrect receiv…\n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯\n\n"
+      },
+      "restoredBuild": {
+        "command": "npm run build",
+        "status": 0,
+        "output": "\n> crypto-lab-ot-gate@0.0.0 build\n> tsc --noEmit && vite build\n\nvite v8.3.4 building client environment for production...\ntransforming...\n✓ 55 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/pyodide/pyodide-lock.json       0.11 kB │ gzip:     0.11 kB\ndist/index.html                      6.45 kB │ gzip:     2.66 kB\ndist/ot-gate-python-kit.zip         17.65 kB\ndist/pyodide/pyodide.mjs            17.72 kB\ndist/pyodide/pyodide.asm.mjs     1,250.25 kB\ndist/pyodide/python_stdlib.zip   2,545.55 kB\ndist/pyodide/pyodide.asm.wasm    9,597.89 kB │ gzip: 3,613.49 kB\ndist/assets/index-Dk8fK2vV.css      51.27 kB │ gzip:     9.71 kB\ndist/assets/runtime-Duse52ex.js     26.33 kB │ gzip:     9.42 kB │ map:  34.44 kB\ndist/assets/index-D2g1u9NO.js      193.41 kB │ gzip:    65.06 kB │ map: 638.08 kB\n\n✓ built in 144ms\n",
+        "entry": "index-D2g1u9NO.js",
+        "sha256": "1a696a83e527fff9bdd25e2155f48ec4d3a9b1b4db7d2799b4a7da0400534093"
+      },
+      "restoredTest": {
+        "command": "/Users/gmcas/repos/crypto-lab-ot-gate/node_modules/.bin/vitest run src/challenge/ot-game.test.ts -t checker and rendered title agree for correct and incorrect answers --reporter=dot",
+        "status": 0,
+        "output": "\n RUN  v5.0.4 /Users/gmcas/repos/crypto-lab-ot-gate\n\n-------·\n\n Test Files  1 passed (1)\n      Tests  1 passed | 7 skipped (8)\n   Start at  07:35:05\n   Duration  89ms (tests 44%, import 39%, transform 12%, worker 4%)\n\n"
+      }
+    },
+    {
+      "id": "invert-verdict-title",
+      "from": "        title: guess === bit ? 'Correct receiver choice' : 'Incorrect receiver choice',",
+      "to": "        title: guess !== bit ? 'Correct receiver choice' : 'Incorrect receiver choice',",
+      "owner": "checker and rendered title agree for correct and incorrect answers",
+      "mutatedBuild": {
+        "command": "npm run build",
+        "status": 0,
+        "output": "\n> crypto-lab-ot-gate@0.0.0 build\n> tsc --noEmit && vite build\n\nvite v8.3.4 building client environment for production...\ntransforming...\n✓ 55 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/pyodide/pyodide-lock.json       0.11 kB │ gzip:     0.11 kB\ndist/index.html                      6.45 kB │ gzip:     2.67 kB\ndist/ot-gate-python-kit.zip         17.65 kB\ndist/pyodide/pyodide.mjs            17.72 kB\ndist/pyodide/pyodide.asm.mjs     1,250.25 kB\ndist/pyodide/python_stdlib.zip   2,545.55 kB\ndist/pyodide/pyodide.asm.wasm    9,597.89 kB │ gzip: 3,613.49 kB\ndist/assets/index-Dk8fK2vV.css      51.27 kB │ gzip:     9.71 kB\ndist/assets/runtime-CXkZAleZ.js     26.33 kB │ gzip:     9.43 kB │ map:  34.44 kB\ndist/assets/index-BW90_e3K.js      193.41 kB │ gzip:    65.06 kB │ map: 638.08 kB\n\n✓ built in 153ms\n",
+        "entry": "index-BW90_e3K.js",
+        "sha256": "859b7786d65474342e3859c0c7f1dcbd9a19cce459ad959580d36d766c3d147f"
+      },
+      "test": {
+        "command": "/Users/gmcas/repos/crypto-lab-ot-gate/node_modules/.bin/vitest run src/challenge/ot-game.test.ts -t checker and rendered title agree for correct and incorrect answers --reporter=dot",
+        "status": 1,
+        "output": "\n RUN  v5.0.4 /Users/gmcas/repos/crypto-lab-ot-gate\n\n-------x\n\n Test Files  1 failed (1)\n      Tests  1 failed | 7 skipped (8)\n   Start at  07:35:06\n   Duration  96ms (tests 45%, import 34%, transform 17%, worker 4%)\n\n\n⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯\n\n FAIL  src/challenge/ot-game.test.ts > OT Gate Challenge contract > checker and rendered title agree for correct and incorrect answers\nAssertionError: expected { won: true, …(5) } to match object { won: true, …(1) }\n(7 matching properties omitted from actual)\n\n- Expected\n+ Received\n\n  {\n-   \"title\": \"Correct receiver choice\",\n+   \"title\": \"Incorrect receiver choice\",\n    \"won\": true,\n  }\n\n ❯ src/challenge/ot-game.test.ts:75:21\n     73|   it('checker and rendered title agree for correct and incorrect answe…\n     74|     const correct = await createOtChallenge('honest', { randomBit: () …\n     75|     expect(correct).toMatchObject({ won: true, title: 'Correct receive…\n       |                     ^\n     76|     const wrong = await createOtChallenge('honest', { randomBit: () =>…\n     77|     expect(wrong).toMatchObject({ won: false, title: 'Incorrect receiv…\n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯\n\n"
+      },
+      "restoredBuild": {
+        "command": "npm run build",
+        "status": 0,
+        "output": "\n> crypto-lab-ot-gate@0.0.0 build\n> tsc --noEmit && vite build\n\nvite v8.3.4 building client environment for production...\ntransforming...\n✓ 55 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/pyodide/pyodide-lock.json       0.11 kB │ gzip:     0.11 kB\ndist/index.html                      6.45 kB │ gzip:     2.66 kB\ndist/ot-gate-python-kit.zip         17.65 kB\ndist/pyodide/pyodide.mjs            17.72 kB\ndist/pyodide/pyodide.asm.mjs     1,250.25 kB\ndist/pyodide/python_stdlib.zip   2,545.55 kB\ndist/pyodide/pyodide.asm.wasm    9,597.89 kB │ gzip: 3,613.49 kB\ndist/assets/index-Dk8fK2vV.css      51.27 kB │ gzip:     9.71 kB\ndist/assets/runtime-Duse52ex.js     26.33 kB │ gzip:     9.42 kB │ map:  34.44 kB\ndist/assets/index-D2g1u9NO.js      193.41 kB │ gzip:    65.06 kB │ map: 638.08 kB\n\n✓ built in 142ms\n",
+        "entry": "index-D2g1u9NO.js",
+        "sha256": "1a696a83e527fff9bdd25e2155f48ec4d3a9b1b4db7d2799b4a7da0400534093"
+      },
+      "restoredTest": {
+        "command": "/Users/gmcas/repos/crypto-lab-ot-gate/node_modules/.bin/vitest run src/challenge/ot-game.test.ts -t checker and rendered title agree for correct and incorrect answers --reporter=dot",
+        "status": 0,
+        "output": "\n RUN  v5.0.4 /Users/gmcas/repos/crypto-lab-ot-gate\n\n-------·\n\n Test Files  1 passed (1)\n      Tests  1 passed | 7 skipped (8)\n   Start at  07:35:06\n   Duration  89ms (tests 43%, import 40%, transform 12%, worker 5%)\n\n"
+      }
+    }
+  ]
+}
