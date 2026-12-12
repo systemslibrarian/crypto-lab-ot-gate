@@ -807,8 +807,9 @@ test('cancelling a 100,000-transfer run clears partial counters and leaves no st
   await page.locator('input[name="ext-count"][value="100000"]').check();
   await page.locator('#ext-extend').click();
   await expect(page.locator('#ext-cancel')).toBeVisible();
-  await page.locator('#ext-cancel').click();
+  await page.locator('#ext-cancel').press('Enter');
   await expect(page.locator('#ext-status')).toContainText('Cancelled');
+  await expect(page.locator('#ext-extend')).toBeFocused();
   await expect(page.locator('#ext-verdict')).toBeHidden();
   await expect(page.locator('#ext-online-count')).toHaveText('—');
   await expect(page.locator('#ext-check')).toBeDisabled();

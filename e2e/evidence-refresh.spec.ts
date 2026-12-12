@@ -41,3 +41,32 @@ test('OT extension shows digest and payload widths and clears a verdict before r
   await expect.soft(details).toContainText('Only the first 16 bytes of each 32-byte digest mask the 16-byte payload');
   await scan(page, '#ot-extension');
 });
+
+test('keyboard focus survives extension, checking, and a receiver choice edit', async ({ page }) => {
+  await page.goto('./#ot-extension');
+  const base = page.locator('#ext-base');
+  const extend = page.locator('#ext-extend');
+  const check = page.locator('#ext-check');
+  const verdict = page.locator('#ext-verdict');
+
+  await base.press('Enter');
+  await expect(extend).toBeEnabled();
+  await expect(base).toBeFocused();
+  await extend.press('Enter');
+  await expect(check).toBeEnabled();
+  await expect(extend).toBeFocused();
+  await check.press('Enter');
+  await expect(verdict).toContainText('ALL 1,000 CHOSEN MESSAGES RECOVERED');
+  await expect(check).toBeFocused();
+
+  const choices = page.locator('.ext-choice-bit');
+  const first = choices.first();
+  const wasPressed = await first.getAttribute('aria-pressed');
+  await first.press('Space');
+  await expect(first).toHaveAttribute('aria-pressed', wasPressed === 'true' ? 'false' : 'true');
+  await expect(first).toBeFocused();
+  await expect(verdict).toBeHidden();
+  await expect(check).toBeDisabled();
+  await page.keyboard.press('Tab');
+  await expect(choices.nth(1)).toBeFocused();
+});

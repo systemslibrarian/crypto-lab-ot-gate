@@ -167,6 +167,18 @@ function setRunning(running: boolean): void {
   el<HTMLButtonElement>('#ext-cancel').hidden = !running;
 }
 
+function focusedAction(selector: string): HTMLButtonElement | null {
+  const button = el<HTMLButtonElement>(selector);
+  return button === document.activeElement ? button : null;
+}
+
+function finishRun(action: HTMLButtonElement | null): void {
+  setRunning(false);
+  if (action && !action.disabled && document.activeElement === document.body) {
+    action.focus();
+  }
+}
+
 function discardBaseSetup(): void {
   baseSetup = null;
   revealSenderR = false;
@@ -179,12 +191,17 @@ function discardBaseSetup(): void {
 }
 
 function cancelRun(): void {
+  const cancelFocused = focusedAction('#ext-cancel');
   controller?.abort();
   controller = null;
   generation += 1;
   pending = null;
   clearOnlineResult();
   setRunning(false);
+  if (cancelFocused) {
+    const extend = el<HTMLButtonElement>('#ext-extend');
+    (extend.disabled ? el<HTMLButtonElement>('#ext-base') : extend).focus();
+  }
   status('Cancelled — partial counters cleared; no stale success remains.');
 }
 
@@ -244,6 +261,7 @@ async function runBaseSetup(): Promise<void> {
     setError('WebCrypto is unavailable. Base setup failed closed; there is no fallback cipher.');
     return;
   }
+  const action = focusedAction('#ext-base');
   const replacedSetup = baseSetup !== null;
   if (replacedSetup) retireResult('Previous extension verdict retired: a fresh base setup was requested.');
   discardBaseSetup();
@@ -274,12 +292,13 @@ async function runBaseSetup(): Promise<void> {
     setError(error instanceof Error ? error.message : 'Base OT setup failed.');
     status('Base setup stopped without producing keys.');
   } finally {
-    if (token === generation) setRunning(false);
+    if (token === generation) finishRun(action);
   }
 }
 
 async function runExtension(): Promise<void> {
   if (!baseSetup) return;
+  const action = focusedAction('#ext-extend');
   const setup = baseSetup;
   const broken = brokenMode;
   retireResult('Starting a fresh extension run…');
@@ -331,7 +350,7 @@ async function runExtension(): Promise<void> {
   } finally {
     if (token === generation) {
       controller = null;
-      setRunning(false);
+      finishRun(action);
     }
   }
 }
@@ -345,6 +364,7 @@ function showVerdict(selector: string, text: string, kind: 'success' | 'failure'
 
 async function checkRun(): Promise<void> {
   if (!pending || !baseSetup) return;
+  const action = focusedAction('#ext-check');
   const run = pending;
   clearVerdicts();
   setError('');
@@ -446,7 +466,7 @@ async function checkRun(): Promise<void> {
   } finally {
     if (token === generation) {
       controller = null;
-      setRunning(false);
+      finishRun(action);
     }
   }
 }
@@ -574,7 +594,8 @@ export function setupExtension(): void {
     const index = Number(button.dataset.index);
     choices[index] = choices[index] === 1 ? 2 : 1;
     retireResult(`Previous verdict retired: receiver choice ${index + 1} changed.`);
-    renderChoiceButtons();
+    button.setAttribute('aria-pressed', String(choices[index] === 2));
+    button.querySelector<HTMLElement>('.ext-choice-value')!.textContent = String(choices[index]);
     setRunning(false);
   });
 
