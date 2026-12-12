@@ -14,6 +14,14 @@ export interface OtChallengeView {
   readonly B: Uint8Array;
 }
 
+export function sampleFairBit(
+  fill: (target: Uint8Array<ArrayBuffer>) => void = (target) => { crypto.getRandomValues(target); },
+): 0 | 1 {
+  const target = new Uint8Array(new ArrayBuffer(1));
+  fill(target);
+  return (target[0]! & 1) as 0 | 1;
+}
+
 export function buildMessageView(
   mode: OtChallengeMode,
   bit: 0 | 1,
@@ -41,7 +49,7 @@ export function createOtChallenge(
     readonly sampleReceiverScalar?: () => bigint;
   } = {},
 ): StudentGame<0 | 1> {
-  const bit = (options.randomBit ?? (() => (crypto.getRandomValues(new Uint8Array(1))[0]! & 1) as 0 | 1))();
+  const bit = (options.randomBit ?? sampleFairBit)();
   const senderScalar = (options.sampleSenderScalar ?? (() => randomScalar(true)))();
   const receiverScalar = (options.sampleReceiverScalar ?? (() => randomScalar(false)))();
   const view = buildMessageView(mode, bit, senderScalar, receiverScalar);

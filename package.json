@@ -10,7 +10,8 @@
     "test": "vitest run && node --test scripts/mutation-report.test.mjs",
     "test:workflow": "node --test scripts/workflow-controls.test.mjs",
     "test:a11y": "playwright test",
-    "test:mutations": "node scripts/mutation-extension.mjs"
+    "test:mutations": "node scripts/mutation-extension.mjs",
+    "test:challenge-mutations": "node scripts/challenge-mutation-evidence.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.13.0",

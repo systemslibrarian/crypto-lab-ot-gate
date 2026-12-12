@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { ed25519 } from '@noble/curves/ed25519.js';
-import { buildMessageView, createOtChallenge } from './ot-game';
+import { buildMessageView, createOtChallenge, sampleFairBit } from './ot-game';
 import fixtures from '../../python/fixtures/vectors.json';
 
 const Point = ed25519.Point;
@@ -17,6 +17,16 @@ describe('OT Gate Challenge contract', () => {
       );
       expect({ mode: view.mode, A: toHex(view.A), B: toHex(view.B) }, fixture.name).toEqual(fixture.view);
     }
+  });
+
+  it('validates construction modes and hidden choice bits', () => {
+    expect(() => buildMessageView('unknown' as 'honest', 0, 7n, 11n)).toThrow(/Unknown OT Challenge mode/);
+    expect(() => buildMessageView('honest', 2 as 0, 7n, 11n)).toThrow(/hidden choice/);
+  });
+
+  it('samples both fair-bit outcomes from the low random bit', () => {
+    expect(sampleFairBit((target) => { target[0] = 2; return target; })).toBe(0);
+    expect(sampleFairBit((target) => { target[0] = 3; return target; })).toBe(1);
   });
 
   it('honest sender messages are torsion-free for both hidden choices', () => {
