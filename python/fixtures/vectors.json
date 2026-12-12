@@ -1,0 +1,50 @@
+[
+  {
+    "name": "honest-choice-zero",
+    "mode": "honest",
+    "bit": 0,
+    "sender_scalar": "7",
+    "receiver_scalar": "11",
+    "view": {
+      "mode": "honest",
+      "A": "b862409fb5c4c4123df2abf7462b88f041ad36dd6864ce872fd5472be363c5b1",
+      "B": "1337036ac32d8f30d4589c3c1c595812ce0fff40e37c6f5a97ab213f318290ad"
+    }
+  },
+  {
+    "name": "honest-choice-one",
+    "mode": "honest",
+    "bit": 1,
+    "sender_scalar": "7",
+    "receiver_scalar": "11",
+    "view": {
+      "mode": "honest",
+      "A": "b862409fb5c4c4123df2abf7462b88f041ad36dd6864ce872fd5472be363c5b1",
+      "B": "4ab075e0903e4e35b096d4d64e0e81bca5c3968aeae8e87d98d80b7e8426112e"
+    }
+  },
+  {
+    "name": "torsion-choice-zero",
+    "mode": "malicious-sender",
+    "bit": 0,
+    "sender_scalar": "7",
+    "receiver_scalar": "11",
+    "view": {
+      "mode": "malicious-sender",
+      "A": "26e8958fc2b227b045c3f489f2ef98f0d5dfac05d3c63339b13802886d53fc05",
+      "B": "1337036ac32d8f30d4589c3c1c595812ce0fff40e37c6f5a97ab213f318290ad"
+    }
+  },
+  {
+    "name": "torsion-choice-one",
+    "mode": "malicious-sender",
+    "bit": 1,
+    "sender_scalar": "7",
+    "receiver_scalar": "11",
+    "view": {
+      "mode": "malicious-sender",
+      "A": "26e8958fc2b227b045c3f489f2ef98f0d5dfac05d3c63339b13802886d53fc05",
+      "B": "5b94d525f09dbb3f8bec71da454b8a76c21f9edc1a6b2c8a2650090c0c6a2bd6"
+    }
+  }
+]

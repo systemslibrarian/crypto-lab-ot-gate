@@ -1,0 +1,69 @@
+{
+  "papers": {
+    "simplest": {
+      "doi": "10.1007/978-3-319-22174-8_3",
+      "cite": "Tung Chou and Claudio Orlandi, “The Simplest Protocol for Oblivious Transfer,” Lecture Notes in Computer Science, 2015, pp. 40–58",
+      "short": "Chou and Orlandi (2015)",
+      "library": "EP2015-0267",
+      "checkedUtc": "2026-12-12"
+    },
+    "iknp": {
+      "doi": "10.1007/978-3-540-45146-4_9",
+      "cite": "Yuval Ishai, Joe Kilian, Kobbi Nissim and Erez Petrank, “Extending Oblivious Transfers Efficiently,” Lecture Notes in Computer Science, 2003, pp. 145–161",
+      "short": "Ishai et al. (2003)",
+      "library": "CL14647",
+      "checkedUtc": "2026-12-12"
+    },
+    "revisited": {
+      "doi": "10.1016/j.ipl.2020.105975",
+      "cite": "Ziya Alper Genç, Vincenzo Iovino and Alfredo Rial, ““The simplest protocol for oblivious transfer” revisited,” Information Processing Letters, vol. 161, 2020, p. 105975",
+      "short": "Genç, Iovino and Rial (2020)",
+      "library": "EP2017-0370",
+      "checkedUtc": "2026-12-12"
+    },
+    "rfc7748": {
+      "doi": "10.17487/rfc7748",
+      "cite": "A. Langley, M. Hamburg and S. Turner, “Elliptic Curves for Security,” RFC 7748, 2016",
+      "short": "RFC 7748 (2016)",
+      "library": "CL18696",
+      "checkedUtc": "2026-12-12"
+    },
+    "gcm": {
+      "doi": "10.6028/NIST.SP.800-38D",
+      "cite": "M J Dworkin, “Recommendation for block cipher modes of operation : GaloisCounter Mode (GCM) and GMAC,” NIST Special Publication 800-38D, 2007",
+      "short": "NIST SP 800-38D (2007)",
+      "library": "CL11469",
+      "checkedUtc": "2026-12-12"
+    }
+  },
+  "exhibits": {
+    "protocol": [
+      { "paper": "simplest", "why": "Read the protocol and the corrected transcript-salted random-oracle input used by the real construction." },
+      { "paper": "revisited", "why": "The paper identifies the gap in the original CDH-only UC proof and states the stronger proof setting needed for the claimed security." },
+      { "paper": "rfc7748", "why": "Sections 5–6 define the separate X25519 interface and its all-zero and input-processing rules; this lab instead needs Edwards point addition." }
+    ],
+    "security": [
+      { "paper": "simplest", "why": "The receiver-choice distribution and the protocol’s stated adversary model supply the baseline for the security exhibits." },
+      { "paper": "revisited", "why": "Use the revised proof analysis when interpreting what the live correctness and decryption checks do not establish." },
+      { "paper": "gcm", "why": "Sections 5 and 8 require authenticated decryption and unique IVs under each key, matching the lab’s nonce and rejection caveats." }
+    ],
+    "extension": [
+      { "paper": "iknp", "why": "The semi-honest OT-extension construction explains how a small base set expands to many transfers; malicious security needs an added consistency mechanism." }
+    ],
+    "challenge": [
+      { "paper": "simplest", "why": "The prime-order-group protocol explains the exact one-half honest-world baseline for the public receiver point." },
+      { "paper": "rfc7748", "why": "The interface-specific validation rules motivate keeping this Edwards torsion experiment distinct from X25519 all-zero checks." },
+      { "paper": "revisited", "why": "The revised proof boundary is why a passing honest-mode experiment is not presented as a complete protocol proof." }
+    ],
+    "implementation": [
+      { "paper": "gcm", "why": "The authenticated-encryption requirements support the page’s explicit unique-IV and authentication-failure conditions." }
+    ]
+  },
+  "labels": {
+    "protocol": "Simplest OT protocol",
+    "security": "Correctness and security",
+    "extension": "OT extension",
+    "challenge": "Challenge",
+    "implementation": "Implementation caveats"
+  }
+}

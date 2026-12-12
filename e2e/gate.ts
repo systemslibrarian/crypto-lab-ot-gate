@@ -101,6 +101,11 @@ export async function boot(page: Page, theme: 'dark' | 'light'): Promise<void> {
     await page.evaluate(() => matchMedia('(prefers-reduced-motion: reduce)').matches),
     'reduced-motion emulation must actually be in effect'
   ).toBe(true);
+  // Production intentionally pins the visitor-facing page to dark mode, but
+  // the lab still ships complete light-theme tokens. Force only the declared
+  // theme attribute here so both palettes are audited without injecting CSS or
+  // altering any rendered content.
+  await page.locator('html').evaluate((root, value) => root.setAttribute('data-theme', value), theme);
   await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
 
   await expect(page.locator('#btn-sender-init')).toBeVisible();
@@ -419,4 +424,24 @@ export async function driveAllStates(
   await expect(page.locator('#ext-extend')).toBeDisabled();
   await expect(page.locator('#ext-base-count')).toHaveText('—');
   await scan(page, `${label} / compromised base setup discarded`);
+
+  // The Challenge has its own deferred runtime and dynamic result/error
+  // regions. Drive both rendered states so the production accessibility gate
+  // covers the code editor, measured result, and fail-closed recovery copy.
+  await page.locator('#student-code').fill(
+    'def adversary(oracle) -> int:\n    oracle.message(None)\n    return 0\n'
+  );
+  await page.locator('#student-trials').fill('10');
+  await page.locator('#student-run').click();
+  await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'complete', {
+    timeout: 180_000,
+  });
+  await scan(page, `${label} / Challenge complete`);
+
+  await page.locator('#student-code').fill('def adversary(oracle) -> int:\n    return 2\n');
+  await page.locator('#student-run').click();
+  await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'error', {
+    timeout: 180_000,
+  });
+  await scan(page, `${label} / Challenge error`);
 }

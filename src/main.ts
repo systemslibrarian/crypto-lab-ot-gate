@@ -1,6 +1,9 @@
 import {andosSection, setupAndos} from './andos';
 import {extensionPanel, setupExtension} from './ui-ext';
+import 'crypto-lab-hidden-bit/experiments/style.css';
 import './style.css';
+import { readingSectionMarkup } from './reading';
+import { mountOtChallenge } from './student-challenge';
 import {
   senderInit,
   receiverChoose,
@@ -50,6 +53,9 @@ function header(): string {
         <p class="cl-hero-why-text">Oblivious transfer is a building block for secure two-party computation. An application must also define what its outputs reveal and meet the security assumptions of its full protocol.</p>
       </aside>
     </header>
+    <aside class="challenge-callout" aria-label="Challenge entry">
+      <a href="#challenge">🎯 Challenge — write your own attack in Python and measure it →</a>
+    </aside>
   </div>`;
 }
 
@@ -294,7 +300,7 @@ function sectionB(): string {
             </div>
             <div class="audit-box">
               <div class="audit-question">Unchosen-message privacy in the model:</div>
-              <div class="audit-answer">The receiver sees the unchosen message’s UTF-8 byte length. Access to its plaintext is protected under the demo’s computational Diffie–Hellman (CDH) assumption in the Edwards25519 prime-order subgroup and its hash and encryption assumptions.</div>
+              <div class="audit-answer">The receiver sees the unchosen message’s UTF-8 byte length. This execution checks authenticated decryption rejection, not a complete security proof. Genç, Iovino and Rial identify a gap in the original CDH-only UC proof and repair the proof in a stronger gap-style setting alongside the hash and encryption assumptions.</div>
             </div>
           </div>
         </div>
@@ -362,14 +368,18 @@ function sectionC(): string {
       </div>
 
       <div class="subsection">
-        <h3>C3. What Breaks if Diffie-Hellman Is Broken</h3>
-        <p>The reference protocol’s sender-security argument uses the
-           <strong>computational Diffie–Hellman</strong> assumption in the random-oracle
-           model. Losing that assumption threatens the confidentiality of the sender’s
-           messages. With a sender point in the prime-order subgroup and a fresh uniform
+        <h3>C3. The Proof Boundary</h3>
+        <p>The original protocol paper gave a CDH-based argument in the random-oracle
+           model, but the later proof review found that CDH alone did not support its
+           claimed UC proof and supplied a repair in a stronger gap-style setting.
+           Losing the relevant Diffie–Hellman hardness threatens the confidentiality of
+           the sender’s messages. With a sender point in the prime-order subgroup and a fresh uniform
            receiver scalar, both choices give the same distribution for the point the
            receiver sends. This argument covers that protocol message. The surrounding
-           implementation still needs input validation and side-channel review.
+           implementation still needs group validation, authenticated encryption with a
+           unique IV under each key, and side-channel review. X25519 all-zero checks are
+           interface-specific; this Edwards construction instead validates its own point
+           and subgroup boundary.
            This Edwards25519 adaptation is classical.</p>
         <p class="warning-note">Post-quantum OT exists under lattice-based (LWE) or
            code-based assumptions, but it is not yet standardized and involves
@@ -1155,7 +1165,24 @@ function escapeHtml(s: string): string {
 function mount(): void {
   const app = $('#app');
   app.innerHTML =
-    '<main>' + header() + sectionA() + sectionB() + sectionC() + sectionD() + andosSection() + '</main>' + footer();
+    '<main>' + header() + sectionA() + sectionB() + sectionC() + sectionD() + andosSection()
+    + '<section id="challenge" class="section challenge-host" aria-label="Challenge"></section></main>'
+    + '<section id="lecture-reading" aria-labelledby="lecture-reading-title"></section>' + footer();
+
+  mountOtChallenge($('#challenge'));
+  const reading = $('#lecture-reading');
+  const fragment = new DOMParser().parseFromString(`<body>${readingSectionMarkup()}</body>`, 'text/html');
+  reading.replaceChildren(...Array.from(fragment.body.childNodes));
+
+  const activateLinkedPanel = (): void => {
+    const alias = location.hash === '#student-adversary' || location.hash === '#attack-challenge';
+    const sharedProgram = location.hash.startsWith('#share=');
+    if (!alias && !sharedProgram && location.hash !== '#challenge') return;
+    if (alias) history.replaceState(null, '', '#challenge');
+    requestAnimationFrame(() => $('#challenge').scrollIntoView({ block: 'start' }));
+  };
+  activateLinkedPanel();
+  window.addEventListener('hashchange', activateLinkedPanel);
 
   setupCopyButtons();
   setupAndos();

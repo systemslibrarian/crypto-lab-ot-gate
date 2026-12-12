@@ -586,7 +586,8 @@ test('choice-hiding distinguishes the random-guess baseline from the subgroup ar
   await expect(page.locator('#section-b')).toContainText('describe Simplest OT over a prime-order group');
   await expect(page.locator('#section-b')).toContainText('specifies the separate X25519 interface');
   await expect(lesson).toContainText('This argument covers that protocol message');
-  await expect(lesson).toContainText('input validation and side-channel review');
+  await expect(lesson).toContainText('group validation');
+  await expect(lesson).toContainText('side-channel review');
   await expect(lesson).toContainText('a short match can finish above or below it by chance');
   await page.locator('#btn-ddh-auto').click();
   const result = page.locator('.ddh-auto-note');

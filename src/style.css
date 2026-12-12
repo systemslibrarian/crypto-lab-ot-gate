@@ -25,6 +25,7 @@
   --text-muted: #9ca2b6;
   --accent: #7c8aff;
   --accent-hover: #9da6ff;
+  --challenge-accent-ink: #0f1117;
   --border: #2d2f3d;
   /* Control boundaries only (WCAG 2.1 SC 1.4.11). The message textareas are
      filled with --surface, the same colour as the card they sit in, so the
@@ -63,6 +64,7 @@
   --text-muted: #5b616f;
   --accent: #4f46e5;
   --accent-hover: #4338ca;
+  --challenge-accent-ink: #ffffff;
   --border: #dfe2e8;
   /* Light-theme control boundary (WCAG 2.1 SC 1.4.11) — same reasoning as dark.
      #7f8290 is --border's own cool grey, darkened: 3.82:1 on --surface,
@@ -261,6 +263,50 @@ sub { font-size: 0.75em; }
 .cl-hero-why-label{display:block;font-size:.68rem;font-weight:700;letter-spacing:.14em;color:var(--text-muted);}
 .cl-hero-why-text{margin:.35rem 0 0;font-size:.95rem;line-height:1.5;color:var(--text);}
 @media (max-width:640px){.cl-hero{flex-direction:column;}.cl-hero-why{flex-basis:auto;width:100%;}.cl-hero-main{flex-basis:auto;min-width:0;}}
+
+.challenge-callout {
+  margin: 0 0 1.5rem;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.challenge-callout a {
+  display: block;
+  padding: .8rem 1rem;
+  color: var(--text);
+  font-weight: 700;
+  line-height: 1.5;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.challenge-host.student-workspace {
+  --bg: var(--background);
+  --bg-raised: var(--surface);
+  --surface-2: var(--surface-alt);
+  --surface-3: var(--code-bg);
+  --text-dim: var(--text-muted);
+  --accent-ink: var(--challenge-accent-ink);
+  --neutral: var(--text-muted);
+  --neutral-bg: var(--surface);
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: clamp(1rem, 3vw, 1.5rem);
+}
+
+/* The lab's global strong token must not override the shared verdict's
+   state-specific ink on alarm/pass surfaces. */
+.challenge-host.student-workspace .verdict strong {
+  color: inherit;
+}
+
+#lecture-reading {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1rem 1.5rem 2rem;
+}
 
 /* ── Cards & panels ────────────────────────────────────────────────── */
 
