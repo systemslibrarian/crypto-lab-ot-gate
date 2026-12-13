@@ -237,6 +237,13 @@ test('the privacy audit does not downgrade the choice-hiding claim the page make
   await page.goto('.');
   await runProtocol(page, 0);
 
+  const intro = page.locator('#section-a');
+  await expect(intro).toContainText('same distribution for either choice');
+  await expect(intro).toContainText('sender point is in the prime-order subgroup');
+  await expect(intro).toContainText('fresh uniform scalar');
+  await expect(intro).toContainText('Input validation and side channels');
+  await expect(intro.getByRole('img', { name: /OT visual/ })).toHaveAccessibleName(/its byte length is visible/);
+
   const audit = await page.locator('#privacy-audit').innerText();
   expect(audit).toContain("Choice privacy in the subgroup model:");
   expect(audit, 'the subgroup point distributions are identical').not.toMatch(

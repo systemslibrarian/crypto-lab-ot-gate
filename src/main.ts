@@ -74,15 +74,14 @@ function sectionA(): string {
            <strong>M<sub>1</sub></strong>. A receiver wants exactly one — say
            M<sub>b</sub> where b&nbsp;∈&nbsp;{0,&thinsp;1}. The constraints:</p>
         <ul>
-          <li>The receiver obtains M<sub>b</sub></li>
           <li>The receiver obtains only the selected plaintext under the demo’s assumptions. The unpadded encrypted payloads reveal both messages’ UTF-8 byte lengths.</li>
-          <li>The sender learns <em>nothing</em> about b (which message was chosen)</li>
+          <li>The point B sent to the sender has the same distribution for either choice when the sender point is in the prime-order subgroup and the receiver samples a fresh uniform scalar. This claim covers the protocol message. Input validation and side channels matter in implementations.</li>
         </ul>
         <p>This seems impossible: if the receiver sends b to the sender, the sender
            learns the choice. If the sender sends both messages, the receiver gets
            both. OT solves this with cryptography.</p>
 
-        <div class="ot-visual" role="img" aria-label="OT visual: Sender holds M0 and locked M1. Receiver with choice b=0 receives M0. M1 stays hidden.">
+        <div class="ot-visual" role="img" aria-label="OT visual: The receiver chooses M0 and obtains its plaintext. The unchosen M1 plaintext stays hidden under the demo’s assumptions; its byte length is visible.">
           <div class="ot-visual-sender">
             <div class="ot-visual-label" style="color:var(--sender-color)">Sender</div>
             <div class="ot-visual-msg unlocked">M<sub>0</sub></div>
