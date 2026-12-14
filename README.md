@@ -28,7 +28,7 @@ See the [Applied Cryptography reading path](https://crypto-lab.systemslibrarian.
 
 ## When to Use It
 
-- Use OT as the base primitive when building MPC protocols that evaluate arbitrary boolean or arithmetic circuits — OT extension generates the required volume of OTs efficiently.
+- OT is one building block for MPC protocols that evaluate arbitrary Boolean or arithmetic circuits. [IKNP §3, Figure 1](https://iacr.org/archive/crypto2003/27290145/27290145.pdf#page=8) describes the sender's paired inputs and the receiver's choice bits. With private channels and a suitable honest majority, general-purpose MPC can also be built from secret sharing ([Ben-Or, Goldwasser and Wigderson, 1988, p. 1](https://www.math.ias.edu/~avi/PUBLICATIONS/MYPAPERS/GBW88/GBW88.pdf)).
 - Use an OT-extension-based private set intersection protocol when two parties need to find common elements without revealing their full sets — efficient PSI research includes this construction family.
 - Do not use base OT (without extension) when millions of OTs are required — the elliptic curve cost is prohibitive. Use IKNP OT extension instead.
 - Do not use this protocol in post-quantum threat models — discrete log on Edwards25519, and with it CDH, is broken by Shor's algorithm. Post-quantum OT from lattice assumptions exists but is not standardized.

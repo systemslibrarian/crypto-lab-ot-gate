@@ -5,6 +5,8 @@ import { scan } from './gate';
 test('OT extension shows digest and payload widths and clears a verdict before rechecking', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 850 });
   await page.goto('.');
+  await expect(page.locator('#section-d')).toContainText('each receiver choice selects one of the sender’s two messages');
+  await expect(page.locator('#section-d')).toContainText(/information-theoretic protocols can\s+evaluate general circuits using secret sharing/);
   await expect(page.locator('#ext-check')).toBeDisabled();
   await page.locator('#ext-base').click();
   await expect(page.locator('#ext-extend')).toBeEnabled();

@@ -398,10 +398,10 @@ function sectionD(): string {
         <h3>D1. OT Extension (IKNP 2003)</h3>
         <p>Base OT on elliptic curves requires public-key work for every transfer,
            while MPC protocols for practical functions need many OTs. OT extension
-           (Ishai, Kilian, Nissim, Petrank 2003) solves this: from k base OTs,
-           generate m&nbsp;≫&nbsp;k random OTs using only symmetric operations
-           (hash functions and XOR). The ratio is roughly 128 base OTs →
-           millions of extended OTs.</p>
+           (<a href="https://iacr.org/archive/crypto2003/27290145/27290145.pdf#page=8">Ishai, Kilian, Nissim and Petrank, §3 and Figure 1</a>)
+           uses k base OTs and symmetric operations for m transfers, with m much larger than k.
+           In this exercise, each receiver choice selects one of the sender’s two messages.
+           The exercise uses 128 base OTs, then measures the selected number of extended transfers.</p>
         <p>The experiment below measures this browser and projects the base-OT
            alternative from that measured rate; it does not assume a timing.</p>
         ${extensionPanel()}
@@ -444,11 +444,13 @@ function sectionD(): string {
           </a>
           <div class="xref-item current">
             <strong>ot-gate (this demo)</strong>
-            The primitive that makes general-purpose MPC possible
+            A building block for general-purpose MPC
           </div>
         </div>
-        <p>OT is the primitive that enables MPC to compute <em>arbitrary</em>
-           functions, not just additions and threshold operations.</p>
+        <p>OT can build secure protocols for arbitrary circuits, including in two-party computation.
+           With private channels and a suitable honest majority, information-theoretic protocols can
+           evaluate general circuits using secret sharing, as in
+           <a href="https://www.math.ias.edu/~avi/PUBLICATIONS/MYPAPERS/GBW88/GBW88.pdf">Ben-Or, Goldwasser and Wigderson (1988)</a>.</p>
       </div>
     </div>
   </section>`;
