@@ -284,6 +284,13 @@ test('channel privacy: the ciphertext preview exposes UTF-8 byte lengths', async
   const preview = page.locator('#demo-channel .channel-msg .direction').last();
   await expect(preview).toContainText('Ciphertext previews, IVs omitted.');
   await expect(preview).toContainText(`Payloads: ${Buffer.byteLength(left)} and ${Buffer.byteLength(right)} UTF-8 bytes`);
+  const size = page.locator('#ot-gcm-byte-count');
+  await expect(size).toContainText('16-byte authentication tag');
+  await expect(size).toContainText('Sealed lengths: 19 and 22 bytes');
+  await expect(size).toContainText('separate 12-byte IV');
+  const sender = page.locator('#sender-output');
+  expect((await hexByLabel(sender, /E0 \(encrypted M0\)/)).length / 2).toBe(Buffer.byteLength(left) + 16);
+  expect((await hexByLabel(sender, /E1 \(encrypted M1\)/)).length / 2).toBe(Buffer.byteLength(right) + 16);
   await expect(page.locator('#privacy-audit')).toContainText('unchosen message’s UTF-8 byte length');
   await scan(page, 'honest transfer and channel preview at 390px');
 });

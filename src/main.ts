@@ -835,6 +835,7 @@ async function onReceiverChoose(): Promise<void> {
     $('#sender-output').innerHTML +=
       hexBlock(`${k0Chip} k<sub>0</sub> = H(a·B)`, enc.k0Hex, { ariaLabel: 'k₀ k0 = H(a·B)' }) +
       hexBlock(`${k1Chip} k<sub>1</sub> = H(a·(B−A))`, enc.k1Hex, { ariaLabel: 'k₁ k1 = H(a·(B−A))' }) +
+      `<p id="ot-gcm-byte-count" class="note">The copied sealed values contain ciphertext and a 16-byte authentication tag. Sealed lengths: ${enc.e0.ciphertext.length} and ${enc.e1.ciphertext.length} bytes. Each has a separate ${enc.e0.iv.length}-byte IV, omitted from these previews and copies.</p>` +
       hexBlock('E<sub>0</sub> (encrypted M<sub>0</sub>)', e0Hex, {
         display: truncHex(e0Hex, 64),
         ariaLabel: 'E0 (encrypted M0)',
