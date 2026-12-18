@@ -10,6 +10,29 @@ test('choice privacy distinguishes evidence from the uniform guessing baseline',
   await expect(section.locator('.audit-answer').first()).toContainText('A sender with prior information about the choice can still use that information.');
 });
 
+test('the ordinary sender and receiver actions retain keyboard focus', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 850 });
+  await page.goto('./#section-b');
+  const sender = page.locator('#btn-sender-init');
+  const receiver = page.locator('#btn-receiver-choose');
+  await page.locator('#m0-input').fill('Library\n📚');
+  await page.locator('#m1-input').fill('é');
+  await sender.press('Enter');
+  await expect(sender).toBeFocused();
+  await expect(receiver).toBeEnabled();
+  await expect(sender).toBeFocused();
+
+  await page.locator('#choice-1').check();
+  await receiver.press('Space');
+  await expect(receiver).toBeFocused();
+  await expect(page.locator('#receiver-output .recovered-text')).toHaveText('é');
+  await expect(receiver).toBeFocused();
+  await expect(receiver).toBeDisabled();
+  await expect(page.locator('#ot-gcm-byte-count')).toContainText('Sealed lengths: 28 and 18 bytes');
+  await expect(sender).toBeEnabled();
+  await scan(page, '#section-b');
+});
+
 test('choice-hiding match keeps the next action reachable by keyboard', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 850 });
   await page.goto('./#section-c');

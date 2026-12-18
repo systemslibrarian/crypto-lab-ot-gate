@@ -712,6 +712,7 @@ function handleDemoError(
   narrate('The protocol hit an error and stopped. Press the reset button to start over.');
   senderBtn.textContent = 'Reset & Re-initialize';
   senderBtn.disabled = false;
+  if (document.activeElement === receiverBtn) senderBtn.focus();
   receiverBtn.disabled = true;
   setDemoInputsDisabled(false);
 }
@@ -719,6 +720,8 @@ function handleDemoError(
 async function onSenderInit(): Promise<void> {
   const senderBtn = $('#btn-sender-init') as HTMLButtonElement;
   const receiverBtn = $('#btn-receiver-choose') as HTMLButtonElement;
+
+  if (senderBtn.getAttribute('aria-disabled') === 'true') return;
 
   // Guard: both messages must be present before the sender can commit them.
   const valid = validateMessages();
@@ -728,9 +731,10 @@ async function onSenderInit(): Promise<void> {
   }
   clearError();
 
-  // Disable buttons during async work to prevent race conditions
-  senderBtn.disabled = true;
+  // Keep the initiating control focused while initialization is in flight.
+  senderBtn.setAttribute('aria-disabled', 'true');
   receiverBtn.disabled = true;
+  receiverBtn.removeAttribute('aria-disabled');
   setDemoInputsDisabled(true);
 
   // Reset state
@@ -767,12 +771,12 @@ async function onSenderInit(): Promise<void> {
     highlightPanel('receiver');
     narrate('Sender ready. Now pick which message you want (b = 0 or b = 1) and press “Make Selection”.');
 
-    // Re-enable buttons
-    senderBtn.disabled = false;
     receiverBtn.disabled = false;
     setDemoInputsDisabled(false);
   } catch (err) {
     handleDemoError(err, senderBtn, receiverBtn);
+  } finally {
+    senderBtn.removeAttribute('aria-disabled');
   }
 }
 
@@ -782,6 +786,8 @@ async function onReceiverChoose(): Promise<void> {
   const senderBtn = $('#btn-sender-init') as HTMLButtonElement;
   const receiverBtn = $('#btn-receiver-choose') as HTMLButtonElement;
 
+  if (receiverBtn.disabled || receiverBtn.getAttribute('aria-disabled') === 'true') return;
+
   // Messages can be edited after init — re-validate before encrypting.
   const valid = validateMessages();
   if (!valid.ok) {
@@ -790,9 +796,10 @@ async function onReceiverChoose(): Promise<void> {
   }
   clearError();
 
-  // Disable buttons during async work to prevent race conditions
+  // The completed selection is one-shot. Leave focus on its control until
+  // the learner moves on or starts a new sender setup.
   senderBtn.disabled = true;
-  receiverBtn.disabled = true;
+  receiverBtn.setAttribute('aria-disabled', 'true');
   // Keep the displayed messages and choice bound to the evidence this run
   // produces. A reset clears the evidence before these controls unlock again.
   setDemoInputsDisabled(true);
