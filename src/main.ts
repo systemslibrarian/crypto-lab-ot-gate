@@ -961,7 +961,9 @@ function correctnessRow(
 async function onCorrectnessCheck(): Promise<void> {
   const btn = $('#btn-correctness') as HTMLButtonElement;
   const out = $('#correctness-results');
-  btn.disabled = true;
+  if (btn.getAttribute('aria-busy') === 'true') return;
+  btn.setAttribute('aria-busy', 'true');
+  btn.setAttribute('aria-disabled', 'true');
   out.innerHTML =
     '<p class="check-status"><span class="spinner" aria-hidden="true"></span> Running the full protocol for b=0 and b=1…</p>';
 
@@ -998,7 +1000,8 @@ async function onCorrectnessCheck(): Promise<void> {
         <span>The correctness check couldn’t run in your browser. Please try again.</span>
       </div>`;
   } finally {
-    btn.disabled = false;
+    btn.removeAttribute('aria-busy');
+    btn.removeAttribute('aria-disabled');
   }
 }
 

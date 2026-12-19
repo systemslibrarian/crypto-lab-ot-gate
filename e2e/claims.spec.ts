@@ -1,4 +1,5 @@
 import { expect, test, type Locator, type Page } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
 import { createHash } from 'node:crypto';
 import { scan } from './gate';
 
@@ -440,7 +441,20 @@ test('every copy button names its own block in plain words, with no markup', asy
 
 test('the correctness check reports the run it actually performed', async ({ page }) => {
   await page.goto('.');
-  await page.locator('#btn-correctness').click();
+  const button = page.getByRole('button', { name: 'Verify Correctness' });
+  await page.evaluate(() => {
+    const encrypt = crypto.subtle.encrypt.bind(crypto.subtle);
+    let seals = 0;
+    crypto.subtle.encrypt = (...args) => {
+      document.body.dataset.testSeals = String(++seals);
+      return encrypt(...args);
+    };
+  });
+  await button.press('Enter');
+  await expect(button).toBeFocused();
+  await expect(button).toHaveAttribute('aria-busy', 'true');
+  await expect(button).toHaveAttribute('aria-disabled', 'true');
+  await page.keyboard.press('Enter');
   await expect(page.locator('#correctness-results .check-verdict')).toBeVisible({
     timeout: 30_000,
   });
@@ -471,7 +485,13 @@ test('the correctness check reports the run it actually performed', async ({ pag
   const text = await out.innerText();
   expect(text).not.toContain('Decryption did not match');
   expect(text).not.toContain('unexpectedly decryptable');
-  await expect(page.locator('#btn-correctness')).toBeEnabled();
+  await expect(button).toBeEnabled();
+  await expect(button).toBeFocused();
+  await expect(button).not.toHaveAttribute('aria-busy', 'true');
+  await expect(page.locator('body')).toHaveAttribute('data-test-seals', '4');
+  const scan = await new AxeBuilder({ page }).include('#btn-correctness').include('#correctness-results')
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+  expect(scan.violations).toEqual([]);
 });
 
 // ---------------------------------------------------------------- C2
