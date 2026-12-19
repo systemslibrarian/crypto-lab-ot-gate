@@ -891,12 +891,15 @@ async function onReceiverChoose(): Promise<void> {
         { ariaLabel: `k${b === 0 ? '₀' : '₁'} kb = H(r·A) — matches the sender's k${b} (same green chip)` },
       ) +
       `<div class="decrypted-msg">
-        <span aria-hidden="true">✅ </span><strong>Decrypted M<sub>${b}</sub>:</strong> <span class="recovered-text">${escapeHtml(decrypted)}</span>
+        <span aria-hidden="true">✅ </span><strong>Decrypted M<sub>${b}</sub>:</strong> <span class="recovered-text"></span>
       </div>
       <div class="redacted-container" role="img" aria-label="Unchosen ciphertext rejected under the receiver key in this run">
         <div class="redacted-content" aria-hidden="true">${bytesToHex(unchosen.ciphertext)}</div>
         <div class="redacted-label"><span aria-hidden="true">🔒 </span>Unchosen ciphertext rejected in this run</div>
       </div>`;
+
+    // Keep the authenticated text out of the HTML parser, which drops U+0000.
+    $('#receiver-output .recovered-text').textContent = decrypted;
 
     // ── Done ─────────────────────────────────────────────────────────
     setSteps(0, 4);

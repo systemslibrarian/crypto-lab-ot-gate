@@ -56,3 +56,26 @@ test('choice-hiding match keeps the next action reachable by keyboard', async ({
   await expect(page.locator('#ddh-round')).toHaveText('0');
   await expect(slots).toHaveCount(0);
 });
+
+test('ordinary transfer preserves the exact recovered text and its UTF-8 length', async ({ page }) => {
+  await page.goto('./#section-b');
+  const sender = page.locator('#btn-sender-init');
+  const receiver = page.locator('#btn-receiver-choose');
+  const message = '  A\u0000é\n📚  ';
+  await page.locator('#m0-input').fill(message);
+  await page.locator('#m1-input').fill('Z');
+  await sender.press('Enter');
+  await expect(receiver).toBeEnabled();
+  await page.locator('#choice-0').check();
+  await receiver.press('Enter');
+
+  const recovered = page.locator('#receiver-output .recovered-text');
+  await expect(recovered).toBeVisible();
+  expect(await recovered.textContent()).toBe(message);
+  const lengths = page.locator('#ot-gcm-byte-count');
+  await expect(lengths).toContainText(`Sealed lengths: ${Buffer.byteLength(message) + 16} and 17 bytes`);
+  await expect(lengths).toContainText('12-byte IV');
+  await expect(sender).toBeEnabled();
+  await sender.press('Enter');
+  await expect(recovered).toHaveCount(0);
+});
