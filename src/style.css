@@ -803,9 +803,12 @@ input[type='radio'] {
   border-color: var(--accent);
   background: var(--surface-alt);
 }
-.copy-btn.copied {
-  color: var(--success);
-  border-color: var(--success);
+.copy-status:not(:empty) {
+  display: block;
+  margin-top: 0.35rem;
+  font-family: system-ui, sans-serif;
+  color: var(--text);
+  word-break: normal;
 }
 
 /* ── Redacted / hidden message ─────────────────────────────────────── */

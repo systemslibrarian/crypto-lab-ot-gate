@@ -551,31 +551,33 @@ function hexBlock(
         <button class="copy-btn" type="button" data-copy="${value}" aria-label="Copy ${ariaLabel} value">Copy</button>
       </div>
       <span class="hex-value" aria-hidden="true">${shown}</span>
+      <span class="copy-status" role="status"></span>
     </div>`;
 }
 
 // One delegated handler for every copy button, current or future.
 function setupCopyButtons(): void {
-  $('#app').addEventListener('click', (e) => {
+  const pending = new WeakSet<HTMLButtonElement>();
+  $('#app').addEventListener('click', async (e) => {
     const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('.copy-btn');
-    if (!btn) return;
-    const value = btn.dataset.copy ?? '';
-    void navigator.clipboard
-      ?.writeText(value)
-      .then(() => {
-        const label = btn.getAttribute('aria-label') ?? 'Copy';
-        btn.textContent = 'Copied!';
-        btn.setAttribute('aria-label', 'Copied');
-        btn.classList.add('copied');
-        window.setTimeout(() => {
-          btn.textContent = 'Copy';
-          btn.setAttribute('aria-label', label);
-          btn.classList.remove('copied');
-        }, 1200);
-      })
-      .catch(() => {
-        /* clipboard blocked (insecure context / permissions) — no-op */
-      });
+    if (!btn || pending.has(btn)) return;
+    const status = btn.closest('.hex-block')?.querySelector('.copy-status');
+    if (!status) return;
+    const clipboard = navigator.clipboard;
+    if (!clipboard) {
+      status.textContent = 'Clipboard access is unavailable in this browser context.';
+      return;
+    }
+    pending.add(btn);
+    status.textContent = 'Copying…';
+    try {
+      await clipboard.writeText(btn.dataset.copy ?? '');
+      status.textContent = 'Copied.';
+    } catch {
+      status.textContent = 'Copy failed. Check your clipboard permissions and try again.';
+    } finally {
+      pending.delete(btn);
+    }
   });
 }
 
