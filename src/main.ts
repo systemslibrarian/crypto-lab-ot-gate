@@ -378,7 +378,7 @@ function sectionC(): string {
            membership check or reject the identity. A real protocol needs checks
            appropriate to its group and interface. X25519 is a separate interface.
            This Edwards25519 adaptation is classical.</p>
-        <p class="warning-note">Post-quantum OT exists under lattice-based (LWE) or
+        <p class="warning-note">Quantum computers already exist. A much larger, fault-tolerant machine could threaten the public-key assumptions in this transfer. Post-quantum OT exists under lattice-based (LWE) or
            code-based assumptions, but it is not yet standardized and involves
            significantly larger parameters.</p>
       </div>
