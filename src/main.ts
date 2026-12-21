@@ -669,7 +669,9 @@ function clearError(): void {
   el.textContent = '';
   el.hidden = true;
   for (const id of ['m0-input', 'm1-input']) {
-    document.getElementById(id)?.removeAttribute('aria-invalid');
+    const input = document.getElementById(id)!;
+    input.removeAttribute('aria-invalid');
+    input.removeAttribute('aria-describedby');
   }
 }
 
@@ -685,16 +687,17 @@ function validateMessages(): {
   const m1El = document.getElementById('m1-input') as HTMLTextAreaElement;
   const m0 = m0El.value;
   const m1 = m1El.value;
-  m0El.removeAttribute('aria-invalid');
-  m1El.removeAttribute('aria-invalid');
+  clearError();
 
   if (m0.trim() === '') {
     m0El.setAttribute('aria-invalid', 'true');
+    m0El.setAttribute('aria-describedby', 'demo-error');
     showError('Message M₀ can’t be empty — enter some text for the sender’s first message.');
     return { ok: false, m0, m1, focus: m0El };
   }
   if (m1.trim() === '') {
     m1El.setAttribute('aria-invalid', 'true');
+    m1El.setAttribute('aria-describedby', 'demo-error');
     showError('Message M₁ can’t be empty — enter some text for the sender’s second message.');
     return { ok: false, m0, m1, focus: m1El };
   }
@@ -731,7 +734,6 @@ async function onSenderInit(): Promise<void> {
     valid.focus?.focus();
     return;
   }
-  clearError();
 
   // Keep the initiating control focused while initialization is in flight.
   senderBtn.setAttribute('aria-disabled', 'true');
@@ -796,7 +798,6 @@ async function onReceiverChoose(): Promise<void> {
     valid.focus?.focus();
     return;
   }
-  clearError();
 
   // The completed selection is one-shot. Leave focus on its control until
   // the learner moves on or starts a new sender setup.
@@ -1204,6 +1205,12 @@ function mount(): void {
   setupExtension();
 
   // B2 demo events
+  for (const id of ['m0-input', 'm1-input']) {
+    const input = document.getElementById(id) as HTMLTextAreaElement;
+    input.addEventListener('input', () => {
+      if (input.getAttribute('aria-invalid') === 'true' && input.value.trim() !== '') clearError();
+    });
+  }
   $('#btn-sender-init').addEventListener('click', () => void onSenderInit());
   $('#btn-receiver-choose').addEventListener('click', () => void onReceiverChoose());
 

@@ -306,16 +306,25 @@ test('an empty message is refused by name and no protocol runs', async ({ page }
   await expect(page.locator('#demo-error')).toBeVisible();
   await expect(page.locator('#demo-error')).toContainText('Message M₀ can’t be empty');
   await expect(page.locator('#m0-input')).toHaveAttribute('aria-invalid', 'true');
+  await expect(page.locator('#m0-input')).toBeFocused();
+  await expect(page.locator('#m0-input')).toHaveAccessibleDescription(/Message M₀ can’t be empty/);
+  await page.locator('#m1-input').fill('Unrelated draft');
+  await expect(page.locator('#m0-input')).toHaveAccessibleDescription(/Message M₀ can’t be empty/);
   await expect(page.locator('#m1-input')).not.toHaveAttribute('aria-invalid', 'true');
   await expect(page.locator('#demo-channel .channel-msg')).toHaveCount(0);
   await expect(page.locator('#sender-output')).toBeEmpty();
   await expect(page.locator('#btn-receiver-choose')).toBeDisabled();
 
   await page.locator('#m0-input').fill(M0);
+  await expect(page.locator('#m0-input')).not.toHaveAttribute('aria-invalid');
+  await expect(page.locator('#m0-input')).not.toHaveAttribute('aria-describedby');
+  await expect(page.locator('#demo-error')).toBeHidden();
   await page.locator('#m1-input').fill('');
   await page.locator('#btn-sender-init').click();
   await expect(page.locator('#demo-error')).toContainText('Message M₁ can’t be empty');
   await expect(page.locator('#m1-input')).toHaveAttribute('aria-invalid', 'true');
+  await expect(page.locator('#m1-input')).toBeFocused();
+  await expect(page.locator('#m1-input')).toHaveAccessibleDescription(/Message M₁ can’t be empty/);
   await expect(page.locator('#m0-input')).not.toHaveAttribute('aria-invalid', 'true');
   await expect(page.locator('#demo-channel .channel-msg')).toHaveCount(0);
 
@@ -339,6 +348,8 @@ test('emptying a message after setup blocks encryption instead of encrypting not
 
   await expect(page.locator('#demo-error')).toContainText('Message M₁ can’t be empty');
   await expect(page.locator('#m1-input')).toHaveAttribute('aria-invalid', 'true');
+  await expect(page.locator('#m1-input')).toBeFocused();
+  await expect(page.locator('#m1-input')).toHaveAccessibleDescription(/Message M₁ can’t be empty/);
   await expect(page.locator('#receiver-output')).toBeEmpty();
   await expect(page.locator('#privacy-audit')).toBeHidden();
   await expect(page.locator('#key-reconcile')).toBeHidden();
