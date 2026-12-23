@@ -11,9 +11,11 @@ All DOI metadata was verified against Crossref on the same date.
   the later qualification. EP2017-0370 explains that the claimed CDH-only UC
   proof has a gap and gives a repair in a stronger gap-style setting. The page
   and README now state both the original claim and the corrected proof boundary.
-- The page's implementation boundary now says that RFC 7748's X25519 all-zero
-  check is interface-specific and is not a substitute for the Edwards point and
-  subgroup validation used by this lab. This follows CL18696 §§5–6.
+- [RFC 7748 §6.1](https://www.rfc-editor.org/rfc/rfc7748.html#section-6.1)
+  describes an optional all-zero check on the X25519 shared output. The ordinary
+  browser transfer uses locally generated Edwards25519 subgroup points. Its
+  decoder checks point encoding and curve membership. The lesson states that
+  the ordinary path has no separate subgroup membership or identity check.
 - The page and README now state NIST SP 800-38D's authenticated-decryption and
   per-key IV-uniqueness conditions, while distinguishing the lab's 96-bit
   random sampling from a proof that no collision occurs.
