@@ -3,6 +3,10 @@
 The same game as the Challenge on the OT Gate page, on your own computer.
 You need Python 3.11 or newer and nothing else.
 
+Run only your own or trusted Python files. The kit starts each program with
+your local account’s permissions, including access to files and the network
+that your account can use.
+
 ## Start here
 
 ```bash
@@ -44,9 +48,9 @@ Every game draws a new fair choice bit and a new secret receiver number r.
 
 ## Rules
 
-As on the page, your program runs in a separate Python process and gets an
-oracle with one method, `message`, and nothing else. The game, its choice bit
-and its secret numbers stay in the `run_game.py` process.
+The native kit runs your code in a child Python process. The runner keeps the
+game state in its own process and exchanges exercise messages through the
+`message` oracle. The child process keeps your local account’s permissions.
 
 - One `message(None)` call per game. A second call or any other argument ends
   the game.

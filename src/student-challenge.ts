@@ -137,7 +137,7 @@ export function mountOtChallenge(panel: HTMLElement): void {
       { label: 'b = 1', title: 'Receiver chose message 1', description: 'The receiver sends B = A + rG.' },
     ],
     runtimeHint:
-      'Python runs in a separate worker. A game that takes longer than 4 seconds is stopped, and the next Run starts a new worker and new games.',
+      'In the browser, Python runs in a separate worker. A game that takes longer than 4 seconds is stopped, and the next Run starts a new worker and new games. The downloaded kit runs Python with your local account’s permissions. Run only your own or trusted Python files.',
     traceHint:
       'The record shows your one message call. It shows the choice bit only after your program has returned its guess.',
     languages: ['python'],
@@ -145,5 +145,8 @@ export function mountOtChallenge(panel: HTMLElement): void {
     maxTrials: 200,
     pythonKit: { href: 'ot-gate-python-kit.zip', label: 'Download the Python kit' },
     exportFilename: 'ot-gate-choice-distinguishing-experiment.json',
+  });
+  panel.querySelectorAll('#student-python-kit a, #student-python-fallback a').forEach(link => {
+    link.setAttribute('aria-describedby', 'student-runtime-help');
   });
 }
