@@ -1,4 +1,12 @@
-"""Dependency-free mirror of the OT Gate distinguishing experiment."""
+"""The OT Gate Challenge game for the take-home kit, without other packages.
+
+The page plays the same game in the browser (src/challenge/ot-game.ts). This
+copy does its own Edwards25519 arithmetic in plain Python. It is for this
+classroom game only.
+
+Your program never gets an OTGame object: run_game.py keeps it in its own
+process and gives your program an oracle with one method, message.
+"""
 
 import secrets
 
@@ -14,9 +22,18 @@ IDENTITY = (0, 1)
 TORSION_BYTES = bytes.fromhex("26e8958fc2b227b045c3f489f2ef98f0d5dfac05d3c63339b13802886d53fc05")
 MODES = ("honest", "malicious-sender")
 
+# The same words as the page (src/challenge/ot-game.ts); fixtures/messages.json holds both.
+CALL_WITH_NONE = "Call message(None)."
+ONE_CALL = "This game allows one message(None) call."
+CLOSED = "This game is already closed."
+ANSWER = "adversary(oracle) must return the integer 0 or 1."
+WON = "Correct receiver choice"
+LOST = "Incorrect receiver choice"
+QUERY_OUTPUT = "mode, A and B (two 32-byte point encodings)"
+
 
 class GameError(Exception):
-    """A fail-closed game-contract violation."""
+    """The program broke a rule of the game. The game ends as an error, never as a win or a loss."""
 
 
 def decode_point(point_bytes):
@@ -124,18 +141,35 @@ def build_message_view(mode, bit, sender_scalar, receiver_scalar):
     return {"mode": mode, "A": encode_point(a_point), "B": encode_point(b_point)}
 
 
+class Outcome:
+    """The result of one finished game, as the page shows it."""
+
+    def __init__(self, bit, guess, mode, queries):
+        self.won = guess == bit
+        self.bit = bit
+        self.guess = guess
+        self.mode = mode
+        self.queries = queries
+        self.title = WON if self.won else LOST
+        self.detail = f"Your guess was {guess}; the receiver choice was {bit}."
+
+
 class OTGame:
-    """One fresh fair-bit game with one immutable public message view."""
+    """One fresh game: a fair hidden choice bit and one public message (mode, A, B).
+
+    bit, sender_scalar and receiver_scalar are only for tests. Without them, every
+    game draws all three with the secrets module.
+    """
 
     def __init__(self, mode="honest", bit=None, sender_scalar=None, receiver_scalar=None):
         if mode not in MODES:
             raise GameError("Unknown OT Challenge mode.")
-        self.mode = mode
-        self.bit = secrets.randbelow(2) if bit is None else bit
+        self._mode = mode
+        self._bit = secrets.randbelow(2) if bit is None else bit
         sender_scalar = secrets.randbelow(L - 1) + 1 if sender_scalar is None else sender_scalar
         receiver_scalar = secrets.randbelow(L) if receiver_scalar is None else receiver_scalar
-        self._view = build_message_view(mode, self.bit, sender_scalar, receiver_scalar)
-        self._queried = False
+        self._view = build_message_view(mode, self._bit, sender_scalar, receiver_scalar)
+        self._queries = []
         self._closed = False
         self._failure = None
 
@@ -148,23 +182,25 @@ class OTGame:
         if self._failure is not None:
             raise self._failure
         if self._closed:
-            raise GameError("This game is already closed.")
+            raise GameError(CLOSED)
 
     def message(self, argument):
+        """The one oracle call: message(None) returns {"mode": ..., "A": 32 bytes, "B": 32 bytes}."""
         self._check_open()
         if argument is not None:
-            self._fail(GameError("Call message(None)."))
-        if self._queried:
-            self._fail(GameError("This game allows one message(None) call."))
-        self._queried = True
+            self._fail(GameError(CALL_WITH_NONE))
+        if self._queries:
+            self._fail(GameError(ONE_CALL))
+        self._queries.append({"method": "message", "input": "no input", "output": QUERY_OUTPUT})
         return dict(self._view)
 
     def finish(self, answer):
+        """Score the program's answer. The first broken rule ends the game as an error."""
         self._check_open()
         if type(answer) is not int or answer not in (0, 1):
-            self._fail(GameError("adversary(oracle) must return the integer 0 or 1."))
+            self._fail(GameError(ANSWER))
         self._closed = True
-        return answer == self.bit
+        return Outcome(self._bit, answer, self._mode, [dict(query) for query in self._queries])
 
 
 def fixture_view(case):

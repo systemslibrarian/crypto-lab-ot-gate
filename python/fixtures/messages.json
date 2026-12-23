@@ -1,0 +1,10 @@
+{
+  "source": "The words that the page game (src/challenge/ot-game.ts) and the kit game (python/labkit/game.py) both use. Both test suites read this file.",
+  "callWithNone": "Call message(None).",
+  "oneCall": "This game allows one message(None) call.",
+  "closed": "This game is already closed.",
+  "answer": "adversary(oracle) must return the integer 0 or 1.",
+  "won": "Correct receiver choice",
+  "lost": "Incorrect receiver choice",
+  "queryOutput": "mode, A and B (two 32-byte point encodings)"
+}

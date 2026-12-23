@@ -77,7 +77,7 @@ export function createOtChallenge(
         transcript.push({
           method: 'message',
           input: 'no input',
-          output: 'mode and canonical 32-byte Edwards encodings A and B',
+          output: 'mode, A and B (two 32-byte point encodings)',
         });
         return structuredClone(view) as unknown as WireValue;
       },

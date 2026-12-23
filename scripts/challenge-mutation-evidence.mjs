@@ -78,6 +78,72 @@ const mutations = [
     to: "        title: guess !== bit ? 'Correct receiver choice' : 'Incorrect receiver choice',",
     owner: 'checker and rendered title agree for correct and incorrect answers',
   },
+  {
+    id: 'fixed-default-bit',
+    from: '  const bit = (options.randomBit ?? sampleFairBit)();',
+    to: '  const bit = (options.randomBit ?? (() => 0 as const))();',
+    owner: 'draws a fresh fair bit and fresh scalars in every default game',
+  },
+  {
+    id: 'zero-default-randomness',
+    from: '  fill: (target: Uint8Array<ArrayBuffer>) => void = (target) => { crypto.getRandomValues(target); },',
+    to: '  fill: (target: Uint8Array<ArrayBuffer>) => void = (target) => { target.fill(0); },',
+    owner: 'draws a fresh fair bit and fresh scalars in every default game',
+  },
+  {
+    id: 'fixed-sender-scalar',
+    from: '  const senderScalar = (options.sampleSenderScalar ?? (() => randomScalar(true)))();',
+    to: '  const senderScalar = (options.sampleSenderScalar ?? (() => 7n))();',
+    owner: 'draws a fresh fair bit and fresh scalars in every default game',
+  },
+  {
+    id: 'fixed-receiver-scalar',
+    from: '  const receiverScalar = (options.sampleReceiverScalar ?? (() => randomScalar(false)))();',
+    to: '  const receiverScalar = (options.sampleReceiverScalar ?? (() => 11n))();',
+    owner: 'draws a fresh fair bit and fresh scalars in every default game',
+  },
+  {
+    id: 'identity-instead-of-torsion',
+    from: 'const TORSION = Point.fromHex(ED25519_TORSION_SUBGROUP[3]!);',
+    to: 'const TORSION = Point.fromHex(ED25519_TORSION_SUBGROUP[0]!);',
+    owner: 'malicious sender mode carries a choice-dependent torsion component',
+  },
+  {
+    id: 'leak-hidden-bit-in-view',
+    from: '        return structuredClone(view) as unknown as WireValue;',
+    to: '        return structuredClone({ ...view, bit }) as unknown as WireValue;',
+    owner: 'returns copied public encodings and keeps the hidden bit private',
+  },
+  {
+    id: 'finished-game-stays-open',
+    from: '      const guess = readGuess(answer);\n      closed = true;',
+    to: '      const guess = readGuess(answer);\n      void closed;',
+    owner: 'uses the same refusal and result words as the Python kit',
+  },
+  {
+    id: 'dispose-keeps-game-open',
+    from: '    dispose: () => {\n      closed = true;',
+    to: '    dispose: () => {\n      void closed;',
+    owner: 'uses the same refusal and result words as the Python kit',
+  },
+  {
+    id: 'detail-names-the-guess-twice',
+    from: '        detail: `Your guess was ${guess}; the receiver choice was ${bit}.`,',
+    to: '        detail: `Your guess was ${guess}; the receiver choice was ${guess}.`,',
+    owner: 'uses the same refusal and result words as the Python kit',
+  },
+  {
+    id: 'drop-transcript',
+    from: '        queries: transcript.map((entry) => ({ ...entry })),',
+    to: '        queries: [],',
+    owner: 'uses the same refusal and result words as the Python kit',
+  },
+  {
+    id: 'swap-distinguishing-record',
+    from: '        distinguishing: { bit, guess },',
+    to: '        distinguishing: { bit: guess, guess: bit },',
+    owner: 'records the hidden bit and the guess in their own fields',
+  },
 ];
 
 function run(command, args) {

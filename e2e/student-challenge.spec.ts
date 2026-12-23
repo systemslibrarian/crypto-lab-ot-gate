@@ -113,6 +113,21 @@ test.describe.serial('shared Python Challenge', () => {
     expect(wins).toBeLessThanOrEqual(20);
   });
 
+  test('the worked subgroup test is the control: against an honest sender it always answers 0', async ({ page }) => {
+    await enter(page);
+    await select(page, 'honest');
+    await page.locator('#student-worked summary').click();
+    await page.locator('#student-load-worked').click();
+    await expect(page.locator('#student-code')).toHaveValue(/multiply\(decode\(view\["B"\]\), L\) == \(0, 1\)/);
+    // Binomial(24, 1/2): fewer than 4 or more than 20 wins has chance below 0.0003.
+    const wins = await runBatch(page, 24);
+    expect(wins).toBeGreaterThanOrEqual(4);
+    expect(wins).toBeLessThanOrEqual(20);
+    await expect(page.locator('#student-bit1-guess1')).toHaveText('0');
+    await expect(page.locator('#student-bit0-guess1')).toHaveText('0');
+    await expect(page.locator('#student-card')).toContainText('Can any program be right in more than half of the games?');
+  });
+
   test('edits retire results, no-op events preserve them, reruns are fresh, and duplicate runs are ignored', async ({ page }) => {
     await enter(page);
     await select(page, 'malicious-sender');
@@ -143,6 +158,8 @@ test.describe.serial('shared Python Challenge', () => {
       ['def adversary(oracle) -> int:\n    return 2\n', 'must return the number 0 or 1'],
       ['def adversary(oracle) -> int:\n    oracle.message(0)\n    return 0\n', 'message(None)'],
       ['def adversary(oracle) -> int:\n    oracle.message(None)\n    oracle.message(None)\n    return 0\n', 'one message'],
+      ['def adversary(oracle) -> int:\n    oracle.message()\n    return 0\n', 'message(None)'],
+      ['def adversary(oracle) -> int:\n    return oracle.bit\n', "has no method 'bit'"],
       ["def adversary(oracle) -> int:\n    raise ValueError('student boom')\n", 'student boom'],
     ] as const) {
       await page.locator('#student-code').fill(source);
@@ -150,6 +167,11 @@ test.describe.serial('shared Python Challenge', () => {
       await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'error', { timeout: 180_000 });
       await expect(page.locator('#student-state')).toContainText(message);
     }
+    // Python's True and False count as 1 and 0, on the page as in the kit.
+    await page.locator('#student-code').fill('def adversary(oracle) -> int:\n    oracle.message(None)\n    return True\n');
+    expect(await runBatch(page, 10)).toBeGreaterThanOrEqual(0);
+    await expect(page.locator('#student-bit0-guess0')).toHaveText('0');
+    await expect(page.locator('#student-bit1-guess0')).toHaveText('0');
     await page.locator('#student-code').fill('def adversary(oracle) -> int:\n    while True:\n        pass\n');
     await page.locator('#student-run').click();
     await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'error', { timeout: 180_000 });

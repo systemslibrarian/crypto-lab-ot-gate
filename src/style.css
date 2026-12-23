@@ -302,6 +302,12 @@ sub { font-size: 0.75em; }
   color: inherit;
 }
 
+/* The lab's inline-code chip must not box the worked solution or the game
+   record, and code fonts must not join ->, == or <= into one sign. */
+#challenge pre code { padding: 0; border: 0; background: none; font-size: inherit; }
+#challenge .student-query code { padding: 0; border: 0; background: none; border-radius: 0; }
+#challenge, #challenge :is(#student-code, input, select, pre, code) { font-variant-ligatures: none; }
+
 #lecture-reading {
   max-width: 1100px;
   margin: 0 auto;

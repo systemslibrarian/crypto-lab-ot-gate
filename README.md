@@ -4,7 +4,7 @@
 
 crypto-lab-ot-gate demonstrates a 1-of-2 Oblivious Transfer adaptation of the Simplest OT protocol (Chou-Orlandi 2015) over Edwards25519. A sender holds two messages M0 and M1. A receiver selects one message using a choice bit b ∈ {0,1} and receives M_b. For honest protocol execution, the sender cannot infer b from the uniformly distributed point. The receiver cannot access the unselected plaintext under the lab’s assumptions. Both unpadded ciphertexts reveal their messages’ UTF-8 byte lengths, and the channel display previews the ciphertexts with the IVs omitted. The sender displays the byte count of each sealed value, which includes the 16-byte GCM tag. Each IV is a separate 12 bytes. The protocol uses one round of Edwards25519 Diffie-Hellman exchange followed by AES-256-GCM encryption of both messages under keys derived from the shared secrets. For a sender point in the prime-order subgroup and a fresh uniform receiver scalar, the point the receiver sends has the same distribution for either choice. This argument covers that protocol message. Implementation-level privacy also depends on input validation and side channels. The ordinary transfer uses locally generated subgroup points. The point decoder checks encoding and curve membership, and the ordinary transfer has no separate subgroup membership or identity check. The original paper gave a CDH-based argument in the random-oracle model; Genç, Iovino and Rial later identified a gap in the claimed CDH-only UC proof and supplied a repair in a stronger gap-style setting. Chou and Orlandi describe Simplest OT over a prime-order group. This lab uses Edwards25519 points, and RFC 7748 defines the separate X25519 interface. OT is complete for two-party computation — any function computable securely by two parties can be built from OT as the sole primitive.
 
-The final **Challenge** asks students to write `def adversary(oracle) -> int:` in Python. In the honest prime-subgroup game, the public receiver point carries no information about the fair choice bit and a constant-bit negative control stays at success probability one half. In the deliberately invalid malicious-sender game, a torsion-component test recovers the choice exactly. The browser runs Python in a deadline-enforced Worker; the downloadable dependency-free kit mirrors the same oracle and fixture vectors.
+The final **Challenge** asks students to write `def adversary(oracle) -> int:` in Python. The program plays the sender: one call `oracle.message(None)` returns the 32-byte encodings of the points A and B (and the exercise name), and the program returns its guess, 0 or 1, of the receiver's fair choice bit. A game is won when the guess equals the choice. With the honest sender (A in the prime-order subgroup), B has the same distribution for both choices, so every program wins half of the games on average. With the malicious sender, A is a fixed point of order 8 and the receiver does not check it; testing whether L·B is the identity (L is the order of the prime-order subgroup) gives the choice in every game. The worked solution is that test; against the honest sender it always answers 0 and wins half of the games. Python runs in the browser with 4 seconds per game. The downloadable kit (Python 3.11 or newer, no packages) plays the same games, with the same rules and the same words, and runs the program in a separate process so that it cannot read the game.
 
 The lab now also runs IKNP-style OT extension as presented in [Boneh–Shoup v0.6 §23.7](https://crypto.stanford.edu/~dabo/cryptobook/BonehShoup_0_6.pdf) on top of its Chou–Orlandi base OTs: 128 reversed-role public-key OTs become N measured transfers using AES-128-CTR, SHA-256, and XOR. The extension receiver expands its two keys per base OT into 256 columns, and the extension sender expands its one selected key per base OT into 128 columns. Each transfer yields two sender pads and one chosen receiver pad. This construction is semi-honest only; the deliberately broken mode reproduces the book's corrupt-receiver attack.
 
@@ -47,7 +47,7 @@ Four teaching visuals sit on top of the real protocol (they never fake a value):
 2. **Color-coded value chips** — the sender's `k₀`/`k₁` and the receiver's derived key carry matching green/red chips. The colors are learner annotations based on both roles' values. The receiver displays its choice separately and sends only the point B to the sender.
 3. **Choice-hiding match** — the visualizer is a 10-round game with a running accuracy tally against the dashed 1-in-3 baseline, plus a "let the computer guess 1000×" button that runs 1000 real challenges and plots the measured ~33% hit rate. The computer guesses without inspecting the points, which gives an expected hit rate of one in three. A short match can finish above or below that baseline by chance. Choice hiding follows from the subgroup argument: adding A permutes the prime-order subgroup, so shifting a uniform point by A preserves its distribution.
 4. **OT extension, run** — perform 128 real Chou–Orlandi base OTs, expand 1,000, 10,000, or 100,000 transfers, inspect a 16×16 matrix window, and check the chosen output and the other candidate against their known fixture messages. The XOR-masked extension payloads carry no authentication tag. The hash inspector shows both 32-byte SHA-256 digests; the 16-byte lesson payload uses only the first 16 bytes of the corresponding digest. At the displayed 16-byte payload size, each transfer adds 16 bytes of receiver correction and two 16-byte masked sender payloads, before base OT and framing. The comparison separates local browser timing after base setup from extrapolated base-only time. Both roles run on one device. Turning on the visibly broken equation-23.23 mode recovers the sender's real 128-bit secret and opens both messages in every later transfer.
-5. **Challenge** — distinguish the receiver's fair choice from canonical public Edwards encodings. The honest prime-subgroup mode supplies the one-half baseline; the malicious-sender mode substitutes a pure torsion point so the subgroup test succeeds exactly.
+5. **Challenge** — write a Python program that guesses the receiver's choice bit from A and B. Against the honest sender no program does better than one half; against the malicious sender, whose A is a point of order 8, a test for membership in the prime-order subgroup is right in every game.
 
 The extension's transfer indices belong to one base setup. Each subsequent batch using that setup starts at an AES block boundary, so the gap after indices 1–1,000 represents unused padding. Fresh base OTs reset the index to 1.
 
@@ -121,13 +121,15 @@ npm test          # Vitest crypto tests + mutation-report rejection fixtures
 npm run test:workflow # executable least-privilege and fail-closed CI policy
 npm run test:a11y # Playwright claims + Challenge/Further-reading + WCAG A/AA gates
 npm run test:mutations # Clean committed tree required; ten replayable source mutations
+npm run test:challenge-mutations # the Challenge game's 22 deliberate mistakes, each caught by its own test
 ```
 
 The browser panel links `ot-gate-python-kit.zip`. After extracting it, run:
 
 ```bash
-python run_game.py solutions/honest_baseline.py --mode honest --trials 1000
-python run_game.py solutions/torsion_test.py --mode malicious-sender --trials 100
+python run_game.py starters/adversary.py
+python run_game.py solutions/torsion_test.py --mode malicious-sender
+python run_game.py solutions/torsion_test.py --mode honest --trials 200
 python -m unittest discover -s tests
 ```
 
@@ -141,10 +143,10 @@ tests, browser/startup failures, signals and runner errors are rejected. Node
 regression fixtures exercise those rejections; any nonzero exit alone is
 insufficient.
 
-The December 2026 Challenge rollout's clean local gate contains 60 Vitest
-tests, 6 mutation-report rejection tests, 8 workflow-policy tests, 4 native
-Python-kit tests, and 54 production-browser tests. The Challenge's 11
-win-critical source mutations and the pre-existing extension's 10 source
+The clean local gate contains 69 Vitest tests (one of them runs the 21
+Python-kit tests when `python3` is installed), 6 mutation-report rejection
+tests, 8 workflow-policy tests and 58 production-browser tests. The
+Challenge's 22 source mutations and the pre-existing extension's 10 source
 mutations are also required to be killed and restored.
 
 ## How to Run Locally

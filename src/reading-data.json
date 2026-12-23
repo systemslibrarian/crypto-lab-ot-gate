@@ -51,9 +51,9 @@
       { "paper": "iknp", "why": "The semi-honest OT-extension construction explains how a small base set expands to many transfers; malicious security needs an added consistency mechanism." }
     ],
     "challenge": [
-      { "paper": "simplest", "why": "The prime-order-group protocol explains the exact one-half honest-world baseline for the public receiver point." },
-      { "paper": "rfc7748", "why": "The interface-specific validation rules motivate keeping this Edwards torsion experiment distinct from X25519 all-zero checks." },
-      { "paper": "revisited", "why": "The revised proof boundary is why a passing honest-mode experiment is not presented as a complete protocol proof." }
+      { "paper": "simplest", "why": "The protocol of this Challenge. It is defined for a group of prime order, as in the honest exercise." },
+      { "paper": "rfc7748", "why": "Section 4.1 gives edwards25519, the order of its prime-order subgroup (the number L in the worked solution) and the cofactor 8. Section 6.1 describes a different check that belongs to X25519 only: reject an all-zero shared secret." },
+      { "paper": "revisited", "why": "A later look at the security proof of the same protocol. A good result in the honest exercise is a measurement, not a proof that the whole protocol is secure." }
     ],
     "implementation": [
       { "paper": "gcm", "why": "The authenticated-encryption requirements support the page’s explicit unique-IV and authentication-failure conditions." }
