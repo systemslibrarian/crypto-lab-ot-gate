@@ -1,0 +1,83 @@
+{
+  "checkedUtc": "2026-12-12",
+  "scope": "One bibliographic record per DOI in src/reading.json, taken from the citations and the 12 December 2026 Crossref check already recorded in this repository. No new lookup was made when this file was written.",
+  "records": [
+    {
+      "doi": "10.1007/978-3-319-22174-8_3",
+      "title": "The Simplest Protocol for Oblivious Transfer",
+      "authors": [
+        "Tung Chou",
+        "Claudio Orlandi"
+      ],
+      "year": 2015,
+      "venue": "Lecture Notes in Computer Science",
+      "pages": "40-58",
+      "catalogId": "EP2015-0267",
+      "citation": "Tung Chou and Claudio Orlandi, “The Simplest Protocol for Oblivious Transfer,” Lecture Notes in Computer Science, 2015, pp. 40–58.",
+      "metadataSource": "Crossref, as recorded in this repository on 12 December 2026 (docs/accuracy-pass.md)",
+      "checkedUtc": "2026-12-12"
+    },
+    {
+      "doi": "10.1007/978-3-540-45146-4_9",
+      "title": "Extending Oblivious Transfers Efficiently",
+      "authors": [
+        "Yuval Ishai",
+        "Joe Kilian",
+        "Kobbi Nissim",
+        "Erez Petrank"
+      ],
+      "year": 2003,
+      "venue": "Lecture Notes in Computer Science",
+      "pages": "145-161",
+      "catalogId": "CL14647",
+      "citation": "Yuval Ishai, Joe Kilian, Kobbi Nissim and Erez Petrank, “Extending Oblivious Transfers Efficiently,” Lecture Notes in Computer Science, 2003, pp. 145–161.",
+      "metadataSource": "Crossref, as recorded in this repository on 12 December 2026 (docs/accuracy-pass.md)",
+      "checkedUtc": "2026-12-12"
+    },
+    {
+      "doi": "10.1016/j.ipl.2020.105975",
+      "title": "“The simplest protocol for oblivious transfer” revisited",
+      "authors": [
+        "Ziya Alper Genç",
+        "Vincenzo Iovino",
+        "Alfredo Rial"
+      ],
+      "year": 2020,
+      "venue": "Information Processing Letters",
+      "volume": "161",
+      "pages": "105975",
+      "catalogId": "EP2017-0370",
+      "citation": "Ziya Alper Genç, Vincenzo Iovino and Alfredo Rial, ““The simplest protocol for oblivious transfer” revisited,” Information Processing Letters, vol. 161, 2020, p. 105975.",
+      "metadataSource": "Crossref, as recorded in this repository on 12 December 2026 (docs/accuracy-pass.md)",
+      "checkedUtc": "2026-12-12"
+    },
+    {
+      "doi": "10.17487/rfc7748",
+      "title": "Elliptic Curves for Security",
+      "authors": [
+        "A. Langley",
+        "M. Hamburg",
+        "S. Turner"
+      ],
+      "year": 2016,
+      "venue": "RFC 7748",
+      "catalogId": "CL18696",
+      "citation": "A. Langley, M. Hamburg and S. Turner, “Elliptic Curves for Security,” RFC 7748, 2016.",
+      "metadataSource": "Crossref, as recorded in this repository on 12 December 2026 (docs/accuracy-pass.md)",
+      "checkedUtc": "2026-12-12"
+    },
+    {
+      "doi": "10.6028/NIST.SP.800-38D",
+      "title": "Recommendation for block cipher modes of operation : GaloisCounter Mode (GCM) and GMAC",
+      "authors": [
+        "M J Dworkin"
+      ],
+      "year": 2007,
+      "venue": "NIST Special Publication 800-38D",
+      "catalogId": "CL11469",
+      "citation": "M J Dworkin, “Recommendation for block cipher modes of operation : GaloisCounter Mode (GCM) and GMAC,” NIST Special Publication 800-38D, 2007.",
+      "metadataSource": "Crossref, as recorded in this repository on 12 December 2026 (docs/accuracy-pass.md)",
+      "checkedUtc": "2026-12-12"
+    }
+  ]
+}

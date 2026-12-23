@@ -158,20 +158,33 @@ npm install
 npm run dev
 ```
 
-## Primary Sources
+## Further reading
 
-- **Simplest OT protocol and Challenge:** Tung Chou and Claudio Orlandi, “The Simplest Protocol for Oblivious Transfer,” *Lecture Notes in Computer Science*, 2015, pp. 40–58. [doi:10.1007/978-3-319-22174-8_3](https://doi.org/10.1007/978-3-319-22174-8_3)
-- **OT extension:** Yuval Ishai, Joe Kilian, Kobbi Nissim and Erez Petrank, “Extending Oblivious Transfers Efficiently,” *Lecture Notes in Computer Science*, 2003, pp. 145–161. [doi:10.1007/978-3-540-45146-4_9](https://doi.org/10.1007/978-3-540-45146-4_9)
-- **Security proof boundary:** Ziya Alper Genç, Vincenzo Iovino and Alfredo Rial, ““The simplest protocol for oblivious transfer” revisited,” *Information Processing Letters*, vol. 161, 2020, p. 105975. [doi:10.1016/j.ipl.2020.105975](https://doi.org/10.1016/j.ipl.2020.105975)
-- **Curve-interface boundary:** A. Langley, M. Hamburg and S. Turner, “Elliptic Curves for Security,” RFC 7748, 2016. [doi:10.17487/rfc7748](https://doi.org/10.17487/rfc7748)
-- **Authenticated-encryption caveats:** M J Dworkin, “Recommendation for block cipher modes of operation : GaloisCounter Mode (GCM) and GMAC,” NIST Special Publication 800-38D, 2007. [doi:10.6028/NIST.SP.800-38D](https://doi.org/10.6028/NIST.SP.800-38D)
+<!-- BEGIN GENERATED FURTHER READING -->
 
-## Related Demos
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
 
-- [crypto-lab-garbled-gate](https://systemslibrarian.github.io/crypto-lab-garbled-gate/) — garbled circuits, which use oblivious transfer to deliver input labels.
-- [crypto-lab-silent-tally](https://systemslibrarian.github.io/crypto-lab-silent-tally/) — Shamir-based MPC secure sum.
-- [crypto-lab-frost-threshold](https://systemslibrarian.github.io/crypto-lab-frost-threshold/) — threshold signatures.
-- [crypto-lab-oblivious-shelf](https://systemslibrarian.github.io/crypto-lab-oblivious-shelf/) — IT-PIR for library query privacy.
+- **Simplest OT protocol, Correctness and security, Challenge.** Tung Chou and Claudio Orlandi, “The Simplest Protocol for Oblivious Transfer,” Lecture Notes in Computer Science, 2015, pp. 40–58. [doi:10.1007/978-3-319-22174-8_3](https://doi.org/10.1007/978-3-319-22174-8_3). Simplest OT protocol: Read the protocol and the corrected transcript-salted random-oracle input used by the real construction. Correctness and security: The receiver-choice distribution and the protocol’s stated adversary model supply the baseline for the security exhibits. Challenge: The protocol of this Challenge. It is defined for a group of prime order, as in the honest exercise.
+- **OT extension.** Yuval Ishai, Joe Kilian, Kobbi Nissim and Erez Petrank, “Extending Oblivious Transfers Efficiently,” Lecture Notes in Computer Science, 2003, pp. 145–161. [doi:10.1007/978-3-540-45146-4_9](https://doi.org/10.1007/978-3-540-45146-4_9). OT extension: The semi-honest OT-extension construction explains how a small base set expands to many transfers; malicious security needs an added consistency mechanism.
+- **Simplest OT protocol, Correctness and security, Challenge.** Ziya Alper Genç, Vincenzo Iovino and Alfredo Rial, ““The simplest protocol for oblivious transfer” revisited,” Information Processing Letters, vol. 161, 2020, p. 105975. [doi:10.1016/j.ipl.2020.105975](https://doi.org/10.1016/j.ipl.2020.105975). Simplest OT protocol: The paper identifies the gap in the original CDH-only UC proof and states the stronger proof setting needed for the claimed security. Correctness and security: Use the revised proof analysis when interpreting what the live correctness and decryption checks do not establish. Challenge: A later look at the security proof of the same protocol. A good result in the honest exercise is a measurement, not a proof that the whole protocol is secure.
+- **Simplest OT protocol, Challenge.** A. Langley, M. Hamburg and S. Turner, “Elliptic Curves for Security,” RFC 7748, 2016. [doi:10.17487/rfc7748](https://doi.org/10.17487/rfc7748). Simplest OT protocol: Sections 5–6 define the separate X25519 interface and its all-zero and input-processing rules; this lab instead needs Edwards point addition. Challenge: Section 4.1 gives edwards25519, the order of its prime-order subgroup (the number L in the worked solution) and the cofactor 8. Section 6.1 describes a different check that belongs to X25519 only: reject an all-zero shared secret.
+- **Correctness and security, Implementation caveats.** M J Dworkin, “Recommendation for block cipher modes of operation : GaloisCounter Mode (GCM) and GMAC,” NIST Special Publication 800-38D, 2007. [doi:10.6028/NIST.SP.800-38D](https://doi.org/10.6028/NIST.SP.800-38D). Correctness and security: Sections 5 and 8 require authenticated decryption and unique IVs under each key, matching the lab’s nonce and rejection caveats. Implementation caveats: The authenticated-encryption requirements support the page’s explicit unique-IV and authentication-failure conditions.
+
+<!-- END GENERATED FURTHER READING -->
+
+The list lives in `src/reading.json` and is written here and into the page by
+`npm run reading:write`; `docs/doi-verification.json` holds one bibliographic record per DOI.
+
+## Related demos
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [Garbled Gate](https://systemslibrarian.github.io/crypto-lab-garbled-gate/)
+- [Silent Tally](https://systemslibrarian.github.io/crypto-lab-silent-tally/)
+- [FROST Threshold](https://systemslibrarian.github.io/crypto-lab-frost-threshold/)
+- [Oblivious Shelf](https://systemslibrarian.github.io/crypto-lab-oblivious-shelf/)
+
+<!-- END GENERATED RELATED DEMOS -->
 
 ---
 

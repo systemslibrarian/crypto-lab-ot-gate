@@ -2,7 +2,7 @@ import {andosSection, setupAndos} from './andos';
 import {extensionPanel, setupExtension} from './ui-ext';
 import 'crypto-lab-hidden-bit/experiments/style.css';
 import './style.css';
-import { readingSectionMarkup } from './reading';
+import { trackExhibitStrip } from './strip';
 import { mountOtChallenge } from './student-challenge';
 import {
   senderInit,
@@ -56,7 +56,30 @@ function header(): string {
     <aside class="challenge-callout" aria-label="Challenge entry">
       <a href="#challenge">🎯 Challenge — write your own attack in Python and measure it →</a>
     </aside>
+    ${exhibitStrip()}
   </div>`;
+}
+
+/** The exhibit strip: a numbered jump menu to sections A to E and the Challenge, in page order. */
+const EXHIBITS: ReadonlyArray<{ id: string; title: string }> = [
+  { id: 'section-a', title: 'What is Oblivious Transfer?' },
+  { id: 'section-b', title: 'The Simplest OT Protocol' },
+  { id: 'section-c', title: 'OT Correctness &amp; Security' },
+  { id: 'section-d', title: 'OT in the MPC Ecosystem' },
+  { id: 'andos', title: 'All-or-nothing disclosure' },
+  { id: 'challenge', title: 'Challenge' },
+];
+
+function exhibitStrip(): string {
+  const items = EXHIBITS.map(
+    ({ id, title }, i) =>
+      `<li><a class="exhibit-strip-item" href="#${id}"><span class="exhibit-strip-num" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span> ${title}</a></li>`,
+  ).join('\n        ');
+  return `<nav class="exhibit-strip" aria-label="Exhibits">
+      <ol role="list">
+        ${items}
+      </ol>
+    </nav>`;
 }
 
 // ── Section A ────────────────────────────────────────────────────────
@@ -454,20 +477,6 @@ function sectionD(): string {
       </div>
     </div>
   </section>`;
-}
-
-function footer(): string {
-  return `
-  <footer class="site-footer">
-    <div class="container">
-      <p>Related demos:
-        <a href="https://systemslibrarian.github.io/crypto-lab-garbled-gate/" target="_blank" rel="noopener">crypto-lab-garbled-gate</a> ·
-        <a href="https://systemslibrarian.github.io/crypto-lab-silent-tally/" target="_blank" rel="noopener">crypto-lab-silent-tally</a> ·
-        <a href="https://systemslibrarian.github.io/crypto-lab-frost-threshold/" target="_blank" rel="noopener">crypto-lab-frost-threshold</a> ·
-        <a href="https://systemslibrarian.github.io/crypto-lab-oblivious-shelf/" target="_blank" rel="noopener">crypto-lab-oblivious-shelf</a></p>
-      <p>Part of the <a href="https://systemslibrarian.github.io/crypto-lab/" target="_blank" rel="noopener">crypto-lab</a> portfolio</p>
-    </div>
-  </footer>`;
 }
 
 // ═══════════════════════════════════════════════════════════════════════
@@ -1182,13 +1191,10 @@ function mount(): void {
   const app = $('#app');
   app.innerHTML =
     '<main>' + header() + sectionA() + sectionB() + sectionC() + sectionD() + andosSection()
-    + '<section id="challenge" class="section challenge-host" aria-label="Challenge"></section></main>'
-    + '<section id="lecture-reading" aria-labelledby="lecture-reading-title"></section>' + footer();
+    + '<section id="challenge" class="section challenge-host" aria-label="Challenge"></section></main>';
 
   mountOtChallenge($('#challenge'));
-  const reading = $('#lecture-reading');
-  const fragment = new DOMParser().parseFromString(`<body>${readingSectionMarkup()}</body>`, 'text/html');
-  reading.replaceChildren(...Array.from(fragment.body.childNodes));
+  trackExhibitStrip();
 
   const activateLinkedPanel = (): void => {
     const alias = location.hash === '#student-adversary' || location.hash === '#attack-challenge';

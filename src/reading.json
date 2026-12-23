@@ -1,0 +1,42 @@
+[
+  {
+    "label": "Simplest OT protocol, Correctness and security, Challenge",
+    "citation": "Tung Chou and Claudio Orlandi, “The Simplest Protocol for Oblivious Transfer,” Lecture Notes in Computer Science, 2015, pp. 40–58.",
+    "doi": "10.1007/978-3-319-22174-8_3",
+    "catalogId": "EP2015-0267",
+    "checkedUtc": "2026-12-12",
+    "note": "Simplest OT protocol: Read the protocol and the corrected transcript-salted random-oracle input used by the real construction. Correctness and security: The receiver-choice distribution and the protocol’s stated adversary model supply the baseline for the security exhibits. Challenge: The protocol of this Challenge. It is defined for a group of prime order, as in the honest exercise."
+  },
+  {
+    "label": "OT extension",
+    "citation": "Yuval Ishai, Joe Kilian, Kobbi Nissim and Erez Petrank, “Extending Oblivious Transfers Efficiently,” Lecture Notes in Computer Science, 2003, pp. 145–161.",
+    "doi": "10.1007/978-3-540-45146-4_9",
+    "catalogId": "CL14647",
+    "checkedUtc": "2026-12-12",
+    "note": "OT extension: The semi-honest OT-extension construction explains how a small base set expands to many transfers; malicious security needs an added consistency mechanism."
+  },
+  {
+    "label": "Simplest OT protocol, Correctness and security, Challenge",
+    "citation": "Ziya Alper Genç, Vincenzo Iovino and Alfredo Rial, ““The simplest protocol for oblivious transfer” revisited,” Information Processing Letters, vol. 161, 2020, p. 105975.",
+    "doi": "10.1016/j.ipl.2020.105975",
+    "catalogId": "EP2017-0370",
+    "checkedUtc": "2026-12-12",
+    "note": "Simplest OT protocol: The paper identifies the gap in the original CDH-only UC proof and states the stronger proof setting needed for the claimed security. Correctness and security: Use the revised proof analysis when interpreting what the live correctness and decryption checks do not establish. Challenge: A later look at the security proof of the same protocol. A good result in the honest exercise is a measurement, not a proof that the whole protocol is secure."
+  },
+  {
+    "label": "Simplest OT protocol, Challenge",
+    "citation": "A. Langley, M. Hamburg and S. Turner, “Elliptic Curves for Security,” RFC 7748, 2016.",
+    "doi": "10.17487/rfc7748",
+    "catalogId": "CL18696",
+    "checkedUtc": "2026-12-12",
+    "note": "Simplest OT protocol: Sections 5–6 define the separate X25519 interface and its all-zero and input-processing rules; this lab instead needs Edwards point addition. Challenge: Section 4.1 gives edwards25519, the order of its prime-order subgroup (the number L in the worked solution) and the cofactor 8. Section 6.1 describes a different check that belongs to X25519 only: reject an all-zero shared secret."
+  },
+  {
+    "label": "Correctness and security, Implementation caveats",
+    "citation": "M J Dworkin, “Recommendation for block cipher modes of operation : GaloisCounter Mode (GCM) and GMAC,” NIST Special Publication 800-38D, 2007.",
+    "doi": "10.6028/NIST.SP.800-38D",
+    "catalogId": "CL11469",
+    "checkedUtc": "2026-12-12",
+    "note": "Correctness and security: Sections 5 and 8 require authenticated decryption and unique IVs under each key, matching the lab’s nonce and rejection caveats. Implementation caveats: The authenticated-encryption requirements support the page’s explicit unique-IV and authentication-failure conditions."
+  }
+]

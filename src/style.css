@@ -235,13 +235,18 @@ sub { font-size: 0.75em; }
 
 /* ── Layout ────────────────────────────────────────────────────────── */
 
-.container {
+/* The content column. #app (with <main>), Further reading, Related demos and the footer all
+   sit in it, so the end of the page shares the exhibits' left and right edges. The .container
+   wrappers inside the sections carry no width of their own. */
+.page-column {
   max-width: 1100px;
   margin: 0 auto;
   padding: 0 1.5rem;
 }
 
 .section {
+  /* A strip link lands the section's top just under the sticky top bar. */
+  scroll-margin-top: 5rem;
   padding: 2.5rem 0;
   border-bottom: 1px solid var(--border);
 }
@@ -282,6 +287,63 @@ sub { font-size: 0.75em; }
   text-underline-offset: 3px;
 }
 
+/* ── Exhibit strip ─────────────────────────────────────────────────── */
+
+/* The jump menu every lab shares: sections A to E as 01 to 05, then the Challenge.
+   --strip-line is the cell boundary: dark 3.87:1 on the page, 3.51:1 on a cell and 3.13:1 on a
+   hovered cell; light 3.63:1, 3.82:1 and 3.39:1. Each cell draws its own top and left line; the
+   list draws the right and bottom edge, so every cell keeps a 3:1 edge. */
+.exhibit-strip { --strip-line: var(--border-strong); margin: 1.25rem 0; }
+.exhibit-strip > ol {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-right: 1px solid var(--strip-line);
+  border-bottom: 1px solid var(--strip-line);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.exhibit-strip > ol > li { display: flex; margin: 0; }
+.exhibit-strip-item {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  min-width: 0;
+  min-height: 3.25rem;
+  margin: 0;
+  padding: .65rem .7rem;
+  border: 0;
+  border-top: 1px solid var(--strip-line);
+  border-left: 1px solid var(--strip-line);
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: .8rem;
+  line-height: 1.25;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+.exhibit-strip-num { display: block; margin-bottom: .2rem; color: var(--text-muted); font-size: .68rem; letter-spacing: .08em; }
+.exhibit-strip-item:hover { background: color-mix(in srgb, var(--accent) 8%, var(--surface)); color: var(--text); }
+.exhibit-strip-item:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.exhibit-strip-item[aria-current="true"] { border-bottom-color: var(--accent); }
+@media (max-width: 760px) {
+  .exhibit-strip > ol { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* An odd last cell takes the whole row. */
+  .exhibit-strip > ol > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+
+/* ── Challenge panel ───────────────────────────────────────────────── */
+
 .challenge-host.student-workspace {
   --bg: var(--background);
   --bg-raised: var(--surface);
@@ -291,8 +353,8 @@ sub { font-size: 0.75em; }
   --accent-ink: var(--challenge-accent-ink);
   --neutral: var(--text-muted);
   --neutral-bg: var(--surface);
-  max-width: 1100px;
-  margin: 0 auto;
+  /* The normal gap between sections: this one is a filled panel, so its own padding is inside. */
+  margin: 2.5rem 0 0;
   padding: clamp(1rem, 3vw, 1.5rem);
 }
 
@@ -307,12 +369,6 @@ sub { font-size: 0.75em; }
 #challenge pre code { padding: 0; border: 0; background: none; font-size: inherit; }
 #challenge .student-query code { padding: 0; border: 0; background: none; border-radius: 0; }
 #challenge, #challenge :is(#student-code, input, select, pre, code) { font-variant-ligatures: none; }
-
-#lecture-reading {
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 1rem 1.5rem 2rem;
-}
 
 /* ── Cards & panels ────────────────────────────────────────────────── */
 
@@ -1145,17 +1201,42 @@ td { color: var(--text); }
   margin-bottom: 0.25rem;
 }
 
-/* ── Footer ────────────────────────────────────────────────────────── */
+/* ── The end of the page: Further reading, Related demos, the verse ── */
 
-.site-footer {
-  padding: 2rem 0;
-  text-align: center;
-  color: var(--text-muted);
-  font-size: 0.85rem;
-  border-top: 1px solid var(--border);
+/* The shared rules every lab uses (--text-dim is --text-muted here). */
+#further-reading,
+.related-demos,
+.scripture-footer { box-sizing: border-box; }
+#further-reading {
+  margin: 2.5rem 0 1.5rem;
+  padding: 1.25rem 1.25rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
 }
-
-.site-footer a { color: var(--accent); }
+#further-reading h2,
+.related-demos h2 { margin: 0 0 .5rem; font-size: 1.3rem; line-height: 1.3; }
+#further-reading > p { margin: 0 0 .85rem; color: var(--text-muted); line-height: 1.55; }
+#further-reading ul { display: grid; gap: .65rem; margin: 0; padding-left: 1.25rem; }
+#further-reading li { margin: 0; line-height: 1.55; overflow-wrap: anywhere; }
+.related-demos { margin: 0 0 1.5rem; }
+.related-demos ul { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; list-style: none; }
+.related-demos li { margin: 0; }
+.related-demos a {
+  display: inline-block;
+  padding: .4rem .75rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--accent);
+  text-decoration: none;
+}
+.related-demos a:hover,
+.related-demos a:focus-visible { border-color: var(--accent); text-decoration: underline; }
+.scripture-footer { margin: 0; padding: 1.25rem 0 2.5rem; border-top: 1px solid var(--border); color: var(--text-muted); text-align: center; }
+.scripture-footer p { margin: .35rem 0; line-height: 1.55; }
+@media (max-width: 480px) {
+  #further-reading { padding: 1rem .9rem .85rem; }
+}
 
 /* ── Spinner ───────────────────────────────────────────────────────── */
 
@@ -1512,7 +1593,7 @@ td { color: var(--text); }
   h1 { font-size: 1.4rem; }
   h2 { font-size: 1.25rem; }
 
-  .container { padding: 0 1rem; }
+  .page-column { padding: 0 1rem; }
 
   .section { padding: 2rem 0; }
 
@@ -1553,7 +1634,6 @@ td { color: var(--text); }
 }
 
 /* ANDOS controls use the same measured boundary contrast as protocol inputs. */
-#andos { scroll-margin-top: 1rem; }
 #andos .controls { display:flex; flex-wrap:wrap; gap:.7rem; margin:1rem 0; }
 #andos .btn { border-color:var(--border-strong); white-space:normal; text-align:left; }
 #andos pre { white-space:pre-wrap; overflow-wrap:anywhere; max-width:100%; }
