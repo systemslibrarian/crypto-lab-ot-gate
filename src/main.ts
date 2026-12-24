@@ -86,7 +86,7 @@ function exhibitStrip(): string {
 
 function sectionA(): string {
   return `
-  <section id="section-a" class="section" aria-labelledby="heading-a">
+  <section id="section-a" class="section" tabindex="-1" aria-labelledby="heading-a">
     <div class="container">
       <h2 id="heading-a">A. What is Oblivious Transfer?</h2>
       <p><a href="#andos">Try the all-or-nothing disclosure exercise: choose an archive capsule →</a></p>
@@ -167,7 +167,7 @@ function sectionA(): string {
 
 function sectionB(): string {
   return `
-  <section id="section-b" class="section" aria-labelledby="heading-b">
+  <section id="section-b" class="section" tabindex="-1" aria-labelledby="heading-b">
     <div class="container">
       <h2 id="heading-b">B. The Simplest OT Protocol</h2>
 
@@ -332,7 +332,7 @@ function sectionB(): string {
 
 function sectionC(): string {
   return `
-  <section id="section-c" class="section" aria-labelledby="heading-c">
+  <section id="section-c" class="section" tabindex="-1" aria-labelledby="heading-c">
     <div class="container">
       <h2 id="heading-c">C. OT Correctness &amp; Security</h2>
 
@@ -413,7 +413,7 @@ function sectionC(): string {
 
 function sectionD(): string {
   return `
-  <section id="section-d" class="section" aria-labelledby="heading-d">
+  <section id="section-d" class="section" tabindex="-1" aria-labelledby="heading-d">
     <div class="container">
       <h2 id="heading-d">D. OT in the MPC Ecosystem</h2>
 
