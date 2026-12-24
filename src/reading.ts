@@ -8,7 +8,9 @@ import readingList from './reading.json';
 
 /** One record of src/reading.json, the page's Further reading list. scripts/reading-sync.mjs
  * writes that list into index.html and README.md (npm run reading:write). Relevant sections were
- * read before its notes were written. Crossref metadata was checked on 12 December 2026. */
+ * read before the notes of the five original sources were written, and their Crossref metadata was
+ * checked on 12 December 2026. The three papers added on 24 December 2026 were checked against
+ * OpenAlex (docs/doi-verification.json). */
 export interface ReadingRecord {
   readonly label: string;
   readonly citation: string;

@@ -16,12 +16,36 @@
     "note": "OT extension: The semi-honest OT-extension construction explains how a small base set expands to many transfers; malicious security needs an added consistency mechanism."
   },
   {
+    "label": "All-or-nothing disclosure",
+    "citation": "Gilles Brassard, Claude Crépeau and Jean-Marc Robert, “All-or-Nothing Disclosure of Secrets,” Advances in Cryptology – CRYPTO ’86, Lecture Notes in Computer Science, vol. 263, 1987, pp. 234–238.",
+    "doi": "10.1007/3-540-47721-7_17",
+    "catalogId": "CM725",
+    "checkedUtc": "2026-12-24",
+    "note": "All-or-nothing disclosure: The source of Section E: a sender holds several secrets, and the receiver obtains the one it chooses without revealing which and without learning the others; the section runs the two-secret case with this lab's OT, not the paper's own construction."
+  },
+  {
     "label": "Simplest OT protocol, Correctness and security, Challenge",
     "citation": "Ziya Alper Genç, Vincenzo Iovino and Alfredo Rial, ““The simplest protocol for oblivious transfer” revisited,” Information Processing Letters, vol. 161, 2020, p. 105975.",
     "doi": "10.1016/j.ipl.2020.105975",
     "catalogId": "EP2017-0370",
     "checkedUtc": "2026-12-12",
     "note": "Simplest OT protocol: The paper identifies the gap in the original CDH-only UC proof and states the stronger proof setting needed for the claimed security. Correctness and security: Use the revised proof analysis when interpreting what the live correctness and decryption checks do not establish. Challenge: A later look at the security proof of the same protocol. A good result in the honest exercise is a measurement, not a proof that the whole protocol is secure."
+  },
+  {
+    "label": "Challenge",
+    "citation": "Cas Cremers and Dennis Jackson, “Prime, Order Please! Revisiting Small Subgroup and Invalid Curve Attacks on Protocols using Diffie-Hellman,” IEEE 32nd Computer Security Foundations Symposium (CSF), 2019.",
+    "doi": "10.1109/csf.2019.00013",
+    "catalogId": "CL279",
+    "checkedUtc": "2026-12-24",
+    "note": "Challenge: Shows the gap between proofs that assume a prime-order Diffie-Hellman group and implementations that use, or can be pushed into, groups with small subgroups, with attacks on low-order points and mitigations such as excluding low-order elements; the Challenge's malicious sender uses this gap, sending an unchecked point of order 8 on Edwards25519 to learn the receiver's choice."
+  },
+  {
+    "label": "OT extension",
+    "citation": "Marcel Keller, Emmanuela Orsini and Peter Scholl, “Actively Secure OT Extension with Optimal Overhead,” Advances in Cryptology – CRYPTO 2015, Lecture Notes in Computer Science, 2015, pp. 724–741.",
+    "doi": "10.1007/978-3-662-47989-6_35",
+    "catalogId": "EP2015-0546",
+    "checkedUtc": "2026-12-24",
+    "note": "OT extension: An OT extension secure against actively malicious parties; Section D names its consistency check (KOS15) as what the lab's semi-honest IKNP extension lacks, which is why the broken mode's corrupt receiver can recover the sender's secret."
   },
   {
     "label": "Simplest OT protocol, Challenge",

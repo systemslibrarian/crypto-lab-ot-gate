@@ -12,21 +12,35 @@ const REGION_IDS: Readonly<Record<string, string>> = {
   'Simplest OT protocol': 'section-b',
   'Correctness and security': 'section-c',
   'OT extension': 'ot-extension',
+  'All-or-nothing disclosure': 'andos',
   Challenge: 'challenge',
   // Section C3 states the unique-IV, validation and side-channel conditions.
   'Implementation caveats': 'section-c',
 };
 
 describe('Further reading data', () => {
-  it('pins all five verified DOI records', () => {
+  it('pins all eight verified DOI records, catalog IDs and check dates in order', () => {
     expect(READING_LIST.map((record) => record.doi)).toEqual([
       '10.1007/978-3-319-22174-8_3',
       '10.1007/978-3-540-45146-4_9',
+      '10.1007/3-540-47721-7_17',
       '10.1016/j.ipl.2020.105975',
+      '10.1109/csf.2019.00013',
+      '10.1007/978-3-662-47989-6_35',
       '10.17487/rfc7748',
       '10.6028/NIST.SP.800-38D',
     ]);
-    expect(READING_LIST).toHaveLength(5);
+    expect(READING_LIST).toHaveLength(8);
+    expect(READING_LIST.map((record) => [record.catalogId, record.checkedUtc])).toEqual([
+      ['EP2015-0267', '2026-12-12'],
+      ['CL14647', '2026-12-12'],
+      ['CM725', '2026-12-24'],
+      ['EP2017-0370', '2026-12-12'],
+      ['CL279', '2026-12-24'],
+      ['EP2015-0546', '2026-12-24'],
+      ['CL18696', '2026-12-12'],
+      ['CL11469', '2026-12-12'],
+    ]);
   });
 
   it('names only real page or Challenge regions', () => {

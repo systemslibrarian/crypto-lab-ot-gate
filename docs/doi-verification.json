@@ -1,6 +1,6 @@
 {
-  "checkedUtc": "2026-12-12",
-  "scope": "One bibliographic record per DOI in src/reading.json, taken from the citations and the 12 December 2026 Crossref check already recorded in this repository. No new lookup was made when this file was written.",
+  "checkedUtc": "2026-12-24",
+  "scope": "One bibliographic record per DOI in src/reading.json, taken from the citations and the 12 December 2026 Crossref check already recorded in this repository. No new lookup was made when this file was written. Records whose metadataSource is an OpenAlex address were added on 24 December 2026 from that OpenAlex lookup. OpenAlex dates the CRYPTO ’86 paper 2007, the year of its online edition; its year here is that of the printed proceedings, 1987.",
   "records": [
     {
       "doi": "10.1007/978-3-319-22174-8_3",
@@ -78,6 +78,50 @@
       "citation": "M J Dworkin, “Recommendation for block cipher modes of operation : GaloisCounter Mode (GCM) and GMAC,” NIST Special Publication 800-38D, 2007.",
       "metadataSource": "Crossref, as recorded in this repository on 12 December 2026 (docs/accuracy-pass.md)",
       "checkedUtc": "2026-12-12"
+    },
+    {
+      "doi": "10.1007/3-540-47721-7_17",
+      "title": "All-or-Nothing Disclosure of Secrets",
+      "authors": [
+        "Gilles Brassard",
+        "Claude Crépeau",
+        "Jean-Marc Robert"
+      ],
+      "year": 1987,
+      "venue": "Advances in Cryptology – CRYPTO ’86 (Lecture Notes in Computer Science, vol. 263, pp. 234–238), Springer",
+      "catalogId": "CM725",
+      "citation": "Gilles Brassard, Claude Crépeau and Jean-Marc Robert, “All-or-Nothing Disclosure of Secrets,” Advances in Cryptology – CRYPTO ’86, Lecture Notes in Computer Science, vol. 263, 1987, pp. 234–238.",
+      "checkedUtc": "2026-12-24",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/3-540-47721-7_17"
+    },
+    {
+      "doi": "10.1109/csf.2019.00013",
+      "title": "Prime, Order Please! Revisiting Small Subgroup and Invalid Curve Attacks on Protocols using Diffie-Hellman",
+      "authors": [
+        "Cas Cremers",
+        "Dennis Jackson"
+      ],
+      "year": 2019,
+      "venue": "IEEE Computer Security Foundations Symposium (CSF) 2019, Institute of Electrical and Electronics Engineers",
+      "catalogId": "CL279",
+      "citation": "Cas Cremers and Dennis Jackson, “Prime, Order Please! Revisiting Small Subgroup and Invalid Curve Attacks on Protocols using Diffie-Hellman,” IEEE 32nd Computer Security Foundations Symposium (CSF), 2019.",
+      "checkedUtc": "2026-12-24",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1109/csf.2019.00013"
+    },
+    {
+      "doi": "10.1007/978-3-662-47989-6_35",
+      "title": "Actively Secure OT Extension with Optimal Overhead",
+      "authors": [
+        "Marcel Keller",
+        "Emmanuela Orsini",
+        "Peter Scholl"
+      ],
+      "year": 2015,
+      "venue": "Advances in Cryptology – CRYPTO 2015 (Lecture Notes in Computer Science, pp. 724–741), Springer",
+      "catalogId": "EP2015-0546",
+      "citation": "Marcel Keller, Emmanuela Orsini and Peter Scholl, “Actively Secure OT Extension with Optimal Overhead,” Advances in Cryptology – CRYPTO 2015, Lecture Notes in Computer Science, 2015, pp. 724–741.",
+      "checkedUtc": "2026-12-24",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-662-47989-6_35"
     }
   ]
 }
