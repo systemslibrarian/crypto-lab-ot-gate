@@ -253,6 +253,10 @@ sub { font-size: 0.75em; }
 
 .section:last-child { border-bottom: none; }
 
+/* The strip's own margin already sets the first section apart. */
+#section-a { padding-top: .75rem; }
+#heading-a { margin-top: 0; }
+
 .subsection { margin-top: 2rem; }
 
 /* ── Header ────────────────────────────────────────────────────────── */
