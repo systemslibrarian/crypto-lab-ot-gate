@@ -1190,7 +1190,7 @@ function escapeHtml(s: string): string {
 function mount(): void {
   const app = $('#app');
   app.innerHTML =
-    '<main>' + header() + sectionA() + sectionB() + sectionC() + sectionD() + andosSection()
+    '<main id="lesson-content" tabindex="-1">' + header() + sectionA() + sectionB() + sectionC() + sectionD() + andosSection()
     + '<section id="challenge" class="section challenge-host" aria-label="Challenge"></section></main>';
 
   mountOtChallenge($('#challenge'));
