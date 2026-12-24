@@ -5,6 +5,7 @@ Run them with:  python -m unittest discover -s tests
 
 import json
 import os
+import random
 import subprocess
 import sys
 import tempfile
@@ -96,7 +97,7 @@ class GameRules(unittest.TestCase):
 
     def test_subgroup_test_wins_against_the_malicious_sender_and_its_inverse_loses(self):
         for bit in (0, 1):
-            for receiver_scalar in range(10):
+            for receiver_scalar in range(20):
                 guess = subgroup_test(game("malicious-sender", bit, receiver_scalar).message(None))
                 self.assertEqual(guess, bit)
                 outcome = game("malicious-sender", bit, receiver_scalar).finish(guess)
@@ -108,6 +109,16 @@ class GameRules(unittest.TestCase):
         for bit in (0, 1):
             for receiver_scalar in range(10):
                 self.assertEqual(subgroup_test(game("honest", bit, receiver_scalar).message(None)), 0)
+
+    def test_honest_games_are_won_about_half_the_time(self):
+        source = random.Random("ot-gate/honest-baseline")
+        trials = 1000
+        wins = 0
+        for _ in range(trials):
+            played = OTGame("honest", bit=source.randrange(2), sender_scalar=7,
+                            receiver_scalar=source.randrange(1_000_000))
+            wins += int(played.finish(subgroup_test(played.message(None))).won)
+        self.assertLess(abs(wins / trials - 0.5), 0.05)
 
     def test_win_rule_is_guess_equals_bit(self):
         for bit in (0, 1):

@@ -143,9 +143,9 @@ tests, browser/startup failures, signals and runner errors are rejected. Node
 regression fixtures exercise those rejections; any nonzero exit alone is
 insufficient.
 
-The clean local gate contains 69 Vitest tests (one of them runs the 21
+The clean local gate contains 69 Vitest tests (one of them runs the 22
 Python-kit tests when `python3` is installed), 6 mutation-report rejection
-tests, 8 workflow-policy tests and 58 production-browser tests. The
+tests, 8 workflow-policy tests and 59 production-browser tests. The
 Challenge's 22 source mutations and the pre-existing extension's 10 source
 mutations are also required to be killed and restored.
 
@@ -185,6 +185,13 @@ The list lives in `src/reading.json` and is written here and into the page by
 - [Oblivious Shelf](https://systemslibrarian.github.io/crypto-lab-oblivious-shelf/)
 
 <!-- END GENERATED RELATED DEMOS -->
+
+### How the related labs connect to this one
+
+- **Garbled Gate:** garbled circuits, which use oblivious transfer to deliver input labels.
+- **Silent Tally:** Shamir-based MPC secure sum.
+- **FROST Threshold:** threshold signatures.
+- **Oblivious Shelf:** IT-PIR for library query privacy.
 
 ---
 
