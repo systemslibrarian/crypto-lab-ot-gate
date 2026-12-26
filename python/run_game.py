@@ -8,9 +8,10 @@
 --mode honest (the default) is the page's "Honest sender: A in the prime-order subgroup".
 --mode malicious-sender is the page's "Malicious sender: small-order point A".
 
-As on the page, your program runs in a separate Python process. It gets an
-`oracle` with one method, message, and nothing else: the hidden choice bit and
-both secret numbers stay in this process. Each game may take at most 4 seconds.
+Your program runs in a separate Python process. The runner holds the game
+state and exposes the message oracle. The Python file you select retains
+your local account's file and network permissions. Run only your own or
+trusted Python files. Each game may take at most 4 seconds.
 The first broken rule ends the game and the whole batch, even when your program
 catches the error, and it is never counted as a loss.
 """
