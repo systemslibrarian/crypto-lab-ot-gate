@@ -961,7 +961,7 @@ for (const failure of ['chosen mismatch', 'unexpected unchosen open'] as const) 
     await page.locator('#btn-sender-init').click();
     await expect(page.locator('#btn-receiver-choose')).toBeEnabled();
     await page.locator('#choice-0').check();
-    await page.locator('#btn-receiver-choose').click();
+    await page.locator('#btn-receiver-choose').press('Enter');
     await expect(page.locator('#demo-error')).toBeVisible();
     await expect(page.locator('#demo-error')).toContainText(
       failure === 'chosen mismatch' ? 'Chosen plaintext did not match' : 'Unchosen ciphertext unexpectedly opened',
@@ -971,5 +971,7 @@ for (const failure of ['chosen mismatch', 'unexpected unchosen open'] as const) 
     await expect(page.locator('#sr-status')).toContainText('Transfer check failed');
     await expect(page.locator('#receiver-output')).not.toContainText('Synthetic placeholder');
     await expect(page.locator('#btn-sender-init')).toBeEnabled();
+    await expect(page.locator('#btn-sender-init')).toBeFocused();
+    await expect(page.locator('#demo-error')).toContainText('Reset & Re-initialize');
   });
 }

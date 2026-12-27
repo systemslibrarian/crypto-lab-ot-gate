@@ -651,11 +651,6 @@ function renderReconcile(rec: ReturnType<typeof reconcileKeys>): void {
       </div>
     </div>`;
 
-  announce(
-    rec.sharedMatches
-      ? `Key reconciliation: the receiver's r times A and the sender's ${rec.senderPointExpr} both reduce to the same point a r G, so their keys match. The sender's other key lands elsewhere.`
-      : 'Key reconciliation mismatch — this should not happen.',
-  );
 }
 
 function addChannelMsg(label: string, hex: string): void {
@@ -887,13 +882,25 @@ async function onReceiverChoose(): Promise<void> {
       const result = decrypted !== expected
         ? 'Chosen plaintext did not match the message selected for this run.'
         : 'Unchosen ciphertext unexpectedly opened with the receiver key.';
-      showError(result);
+      showError(`${result} Press “Reset & Re-initialize” to try again.`);
       setSteps(0, 3);
       highlightPanel(null);
       narrate('Transfer check failed. Reset to run a fresh transfer.');
       senderBtn.textContent = 'Reset & Re-initialize';
       senderBtn.disabled = false;
+      if (document.activeElement === receiverBtn) senderBtn.focus();
       return;
+    }
+
+    const rec = reconcileKeys(
+      currentSender.a,
+      receiver.r,
+      currentSender.ABytes,
+      receiver.BBytes,
+      b,
+    );
+    if (!rec.sharedMatches || rec.chosenKeyHex !== receiver.keyHex) {
+      throw new Error('The sender and receiver key calculations did not reconcile.');
     }
 
     $('#receiver-output').innerHTML +=
@@ -916,19 +923,7 @@ async function onReceiverChoose(): Promise<void> {
     // ── Done ─────────────────────────────────────────────────────────
     setSteps(0, 4);
     highlightPanel(null);
-    narrate(
-      `Transfer checks passed for this run — the receiver read M${b}. Opening the other ciphertext with the receiver key failed.`,
-      true,
-    );
-
     // Key reconciliation — show the two independent routes meeting at arG.
-    const rec = reconcileKeys(
-      currentSender.a,
-      receiver.r,
-      currentSender.ABytes,
-      receiver.BBytes,
-      b,
-    );
     renderReconcile(rec);
 
     // Privacy audit
@@ -940,6 +935,10 @@ async function onReceiverChoose(): Promise<void> {
     // Re-enable sender button for reset, keep receiver disabled until next init
     senderBtn.textContent = 'Reset & Re-initialize';
     senderBtn.disabled = false;
+    narrate(
+      `Transfer checks passed for this run — the receiver read M${b}. Opening the other ciphertext with the receiver key failed. Both routes derived the same chosen key.`,
+      true,
+    );
   } catch (err) {
     handleDemoError(err, senderBtn, receiverBtn);
   }

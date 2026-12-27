@@ -41,6 +41,8 @@ See the [Applied Cryptography reading path](https://crypto-lab.systemslibrarian.
 
 Enter two messages as the sender and select your choice as the receiver. The walkthrough computes real Edwards25519 values and AES-256-GCM ciphertexts with a simplified teaching KDF. The privacy audit explains the modeled view of each party. The run checks the chosen plaintext and whether opening the other ciphertext under the receiver key fails. Its privacy claims depend on the stated assumptions.
 
+If the ordinary transfer check fails, the walkthrough withholds the completion verdict and offers Reset & Re-initialize. When the receiver’s selection button has focus, keyboard focus moves to that reset action. On success, the same status announces the recovered choice and the key agreement.
+
 Four teaching visuals sit on top of the real protocol (they never fake a value):
 
 1. **Key-reconciliation panel** — after the receiver decrypts, the demo shows the two *independent* routes to the shared secret side by side: the receiver's `r·A` and the sender's `a·B` (or `a·(B−A)` when b=1). Both are computed from real curve math and shown landing on the *same* point `arG` (highlighted green), while the sender's other key lands elsewhere (red) — making the commutativity the whole protocol rests on visible instead of algebraic.

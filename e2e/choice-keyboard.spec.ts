@@ -26,6 +26,8 @@ test('the ordinary sender and receiver actions retain keyboard focus', async ({ 
   await receiver.press('Space');
   await expect(receiver).toBeFocused();
   await expect(page.locator('#receiver-output .recovered-text')).toHaveText('é');
+  await expect(page.locator('#sr-status')).toContainText('the receiver read M1');
+  await expect(page.locator('#sr-status')).toContainText('Both routes derived the same chosen key.');
   await expect(receiver).toBeFocused();
   await expect(receiver).toBeDisabled();
   await expect(page.locator('#ot-gcm-byte-count')).toContainText('Sealed lengths: 28 and 18 bytes');
