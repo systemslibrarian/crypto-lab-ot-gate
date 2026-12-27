@@ -499,11 +499,12 @@ function announce(msg: string): void {
 }
 
 // Update the visible status line AND the screen-reader live region together.
-function narrate(msg: string, done = false): void {
+// `spoken` lets the live region carry a fuller sentence than the visible line.
+function narrate(msg: string, done = false, spoken = msg): void {
   const status = $('#demo-status');
   status.textContent = msg;
   status.classList.toggle('complete', done);
-  announce(msg);
+  announce(spoken);
 }
 
 // Drive the visual progress stepper. `active` is the in-flight step (0 = none),
@@ -935,9 +936,13 @@ async function onReceiverChoose(): Promise<void> {
     // Re-enable sender button for reset, keep receiver disabled until next init
     senderBtn.textContent = 'Reset & Re-initialize';
     senderBtn.disabled = false;
+    const passed = `Transfer checks passed for this run — the receiver read M${b}. Opening the other ciphertext with the receiver key failed. Both routes derived the same chosen key.`;
+    // One final announcement: the recovered choice first, then the key
+    // reconciliation the panel above shows, so it is the last thing narrated.
     narrate(
-      `Transfer checks passed for this run — the receiver read M${b}. Opening the other ciphertext with the receiver key failed. Both routes derived the same chosen key.`,
+      passed,
       true,
+      `${passed} Key reconciliation: the receiver's r times A and the sender's ${rec.senderPointExpr} both reduce to the same point a r G, so their keys match. The sender's other key lands elsewhere.`,
     );
   } catch (err) {
     handleDemoError(err, senderBtn, receiverBtn);
