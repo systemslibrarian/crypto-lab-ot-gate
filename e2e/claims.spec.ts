@@ -74,6 +74,14 @@ async function runProtocol(page: Page, b: 0 | 1): Promise<void> {
 
 // ---------------------------------------------------------------- live demo
 
+test('the page description names the Edwards25519 teaching adaptation', async ({ page }) => {
+  await page.goto('.');
+  const description = page.locator('meta[name="description"]');
+  await expect(description).toHaveAttribute('content', /teaching adaptation.*Edwards25519/);
+  await expect(page.locator('.cl-hero-sub')).toContainText('Edwards25519');
+  await expect(page.locator('#section-b')).toContainText('RFC 7748 specifies the separate X25519 interface.');
+});
+
 for (const b of [0, 1] as const) {
   test(`b=${b}: the receiver's key is the sender's k${b} and unlocks exactly M${b}`, async ({
     page,
